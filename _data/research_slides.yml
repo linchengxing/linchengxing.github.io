@@ -71,7 +71,7 @@ pages:
       steps:
         - num: "01"
           title: 三维表征与任务泛化
-          target: patchmixing
+          target: ssl-motivation
           text: PM-MAE / EP-MAE（点云自监督）→ Pony.ai（自动驾驶视觉基础模型）→ DeformPIC / TETRIS（点云上下文与任务表征）。
         - num: "02"
           title: 人形机器人长程导航
@@ -87,7 +87,7 @@ pages:
       steps:
         - num: "01"
           title: 3D Representation & Generalization
-          target: patchmixing
+          target: ssl-motivation
           text: Point cloud SSL (PM-MAE, EP-MAE) → autonomous driving vision models (Pony.ai) → 3D ICL & task representations (DeformPIC, TETRIS).
         - num: "02"
           title: Humanoid Navigation Systems
@@ -97,6 +97,42 @@ pages:
           title: VLN Representation & Memory
           target: guidednav
           text: Training-only spatial guidance (GuidedNav), test-time parametric memory (NavTTT), and event-augmented memory (MemNav).
+
+  - id: ssl-motivation
+    zh:
+      title: 自监督表征学习
+      venue: Motivation
+      subtitle: 为何从三维与视觉自监督预训练出发？
+      steps:
+        - num: "01"
+          title: 标注成本与数据规模
+          target: patchmixing
+          text: 三维点云与自动驾驶场景中高质量标注成本高昂，自监督学习可充分利用海量无标注几何与视觉数据。
+        - num: "02"
+          title: 跨任务可迁移表征
+          target: ep-mae
+          text: 掩码建模与特征空间预测可学习通用结构先验，在分类、检测与少样本等下游任务上稳定迁移。
+        - num: "03"
+          title: 预训练效率与部署约束
+          target: pony-distill
+          text: 围绕表征质量（PM-MAE）、预训练开销（EP-MAE）与自动驾驶轻量化蒸馏（Pony.ai）依次推进。
+    en:
+      title: Self-Supervised Representation Learning
+      venue: Motivation
+      subtitle: Why start with 3D and visual self-supervised pretraining?
+      steps:
+        - num: "01"
+          title: Annotation Bottleneck
+          target: patchmixing
+          text: High-quality 3D and driving labels are expensive; self-supervision leverages abundant unlabeled geometric and visual data.
+        - num: "02"
+          title: Transferable Priors
+          target: ep-mae
+          text: Masked modeling and latent feature prediction learn generalizable representations transferable across downstream tasks.
+        - num: "03"
+          title: Efficiency & Deployment
+          target: pony-distill
+          text: Tackling representation quality (PM-MAE), pretraining cost (EP-MAE), and lightweight distillation (Pony.ai).
 
   - id: patchmixing
     cols: "1.45fr 1.15fr"
@@ -192,6 +228,42 @@ pages:
       caption: Masked feature prediction and progressive distillation pipeline
       table_title: Autonomous Driving Perception Gains
       columns: ["Task", "Gain ↑"]
+
+  - id: icl-motivation
+    zh:
+      title: 点云上下文学习
+      venue: Motivation
+      subtitle: 从“每任务单独微调”，走向“单模型凭示例泛化到多任务”
+      steps:
+        - num: "01"
+          title: 微调范式的局限
+          target: deformpic
+          text: 预训练表征仍需为每个下游任务单独设计任务头并微调，缺乏统一的三维多任务通用接口。
+        - num: "02"
+          title: MPM-ICL 的结构缺陷
+          target: deformpic
+          text: 现有掩码点云建模从空白 token 重建目标坐标，缺乏几何先验且存在训练-推理目标失配（DeformPIC）。
+        - num: "03"
+          title: 固定任务集的识别捷径
+          target: tetris
+          text: 在少量固定任务上有监督训练易退化为任务分类，难以泛化至未见任务（TETRIS）。
+    en:
+      title: Point Cloud In-Context Learning
+      venue: Motivation
+      subtitle: Moving from per-task fine-tuning to prompt-driven multi-task generalization
+      steps:
+        - num: "01"
+          title: Limits of Fine-Tuning
+          target: deformpic
+          text: Pretrained backbones still require per-task heads and fine-tuning rather than a unified, promptable 3D interface.
+        - num: "02"
+          title: Flaws of MPM-Based ICL
+          target: deformpic
+          text: Reconstructing targets from blank mask tokens lacks geometric priors and induces train–test mismatch (DeformPIC).
+        - num: "03"
+          title: Task-Recognition Shortcuts
+          target: tetris
+          text: Supervised training on a few fixed tasks collapses to task classification and fails on unseen tasks (TETRIS).
 
   - id: deformpic
     image: /assets/img/research-slides/deformpic-framework.png
