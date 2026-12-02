@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 385" width="650" height="385" font-family="'Helvetica Neue', Helvetica, Arial, 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="mn-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#222222"/>
+    </marker>
+    <marker id="mn-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9d3f6e"/>
+    </marker>
+  </defs>
+
+  <rect width="650" height="385" fill="#ffffff"/>
+
+  <!-- Section 1: Multimodal Observation -> Qwen3.5-4B -> Goal Tokens -->
+  <text x="10" y="20" font-size="11.5" font-weight="600" fill="#555555">1. Monocular RGB Observation → Structured Navigation Goal</text>
+
+  <!-- History frames + Current frame -->
+  <g transform="translate(12, 42)">
+    <rect x="0" y="6" width="14" height="44" rx="1" fill="#eeeeee" stroke="#999999" stroke-width="1"/>
+    <rect x="18" y="6" width="14" height="44" rx="1" fill="#eeeeee" stroke="#999999" stroke-width="1"/>
+    <rect x="36" y="6" width="14" height="44" rx="1" fill="#eeeeee" stroke="#999999" stroke-width="1"/>
+    <rect x="54" y="6" width="14" height="44" rx="1" fill="#eeeeee" stroke="#999999" stroke-width="1"/>
+    <rect x="76" y="0" width="52" height="56" rx="2" fill="#ffffff" stroke="#9d3f6e" stroke-width="1.5"/>
+    <text x="102" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#9d3f6e">I<tspan dy="3" font-size="9.5">t</tspan></text>
+    <text x="34" y="70" text-anchor="middle" font-size="10.5" fill="#666666">≤7 history</text>
+    <text x="102" y="70" text-anchor="middle" font-size="10.5" fill="#9d3f6e">current</text>
+  </g>
+
+  <!-- Text instruction box below frames -->
+  <rect x="12" y="128" width="128" height="38" rx="2" fill="#f7f7f7" stroke="#222222" stroke-width="1.2"/>
+  <text x="76" y="151" text-anchor="middle" font-size="12" font-weight="600" fill="#111111">Route Instruction</text>
+
+  <!-- Arrows into Qwen3.5-4B -->
+  <line x1="140" y1="70" x2="196" y2="70" stroke="#222222" stroke-width="1.2" marker-end="url(#mn-a)"/>
+  <path d="M 140 147 H 168 V 116 H 196" fill="none" stroke="#222222" stroke-width="1.2" marker-end="url(#mn-a)"/>
+
+  <!-- Qwen3.5-4B Core Backbone -->
+  <rect x="204" y="42" width="186" height="124" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+  <text x="297" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#111111">MELIOR-N</text>
+  <text x="297" y="99" text-anchor="middle" font-size="12" fill="#555555">Qwen3.5-4B Backbone</text>
+  <line x1="222" y1="114" x2="372" y2="114" stroke="#e5e5e5" stroke-width="1"/>
+  <rect x="216" y="124" width="162" height="30" rx="2" fill="#f7f7f7" stroke="#9d3f6e" stroke-width="1.2"/>
+  <text x="297" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="#9d3f6e">LM Head (+365 tokens)</text>
+
+  <!-- Output 1: Navigation Goal Tokens -->
+  <line x1="390" y1="74" x2="444" y2="74" stroke="#9d3f6e" stroke-width="1.4" marker-end="url(#mn-p)"/>
+  <rect x="452" y="42" width="186" height="66" rx="2" fill="#ffffff" stroke="#9d3f6e" stroke-width="1.6"/>
+  <text x="545" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d3f6e">Local Goal Tokens</text>
+  <text x="545" y="89" text-anchor="middle" font-size="11" fill="#555555">visible · polar · rotate · stop</text>
+
+  <!-- Output 2: General VQA Branch -->
+  <path d="M 390 139 H 444" fill="none" stroke="#666666" stroke-width="1.1" stroke-dasharray="4,2.5" marker-end="url(#mn-a)"/>
+  <rect x="452" y="120" width="186" height="46" rx="2" fill="#f7f7f7" stroke="#888888" stroke-width="1.1" stroke-dasharray="4,2.5"/>
+  <text x="545" y="141" text-anchor="middle" font-size="12" font-weight="600" fill="#444444">VQA Text Output</text>
+  <text x="545" y="157" text-anchor="middle" font-size="10.5" fill="#767676">Retains open-world semantics</text>
+
+  <!-- Divider -->
+  <line x1="10" y1="196" x2="640" y2="196" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- Section 2: Coordinate Parameterization & Closed-Loop Decoupling -->
+  <text x="10" y="220" font-size="11.5" font-weight="600" fill="#555555">2. Decoupled Execution Loop (Goal-Conditioned Control)</text>
+
+  <rect x="12" y="238" width="186" height="62" rx="2" fill="#ffffff" stroke="#9d3f6e" stroke-width="1.4"/>
+  <text x="105" y="263" text-anchor="middle" font-size="13" font-weight="600" fill="#9d3f6e">Predicted Goal Pose</text>
+  <text x="105" y="284" text-anchor="middle" font-size="11" fill="#555555">(u, v) · r (dist) · φ · ψ</text>
+
+  <line x1="198" y1="269" x2="232" y2="269" stroke="#222222" stroke-width="1.2" marker-end="url(#mn-a)"/>
+
+  <rect x="240" y="238" width="180" height="62" rx="2" fill="#f7f7f7" stroke="#222222" stroke-width="1.2"/>
+  <text x="330" y="263" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111111">Adapter &amp; Avoidance</text>
+  <text x="330" y="284" text-anchor="middle" font-size="11" fill="#666666">Odometry + local obstacle</text>
+
+  <line x1="420" y1="269" x2="454" y2="269" stroke="#222222" stroke-width="1.2" marker-end="url(#mn-a)"/>
+
+  <rect x="462" y="238" width="176" height="62" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
+  <text x="550" y="263" text-anchor="middle" font-size="13" font-weight="600" fill="#111111">Humanoid Locomotion</text>
+  <text x="550" y="284" text-anchor="middle" font-size="11" fill="#666666">Decoupled from gait shake</text>
+
+  <!-- Feedback loop arrow -->
+  <path d="M 550 300 V 338 H 105 V 306" fill="none" stroke="#666666" stroke-width="1.1" stroke-dasharray="4,2.5" marker-end="url(#mn-a)"/>
+  <text x="328" y="358" text-anchor="middle" font-size="11" fill="#666666">Re-observe &amp; update visual history (closed-loop replanning)</text>
+</svg>
