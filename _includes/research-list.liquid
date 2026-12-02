@@ -1,28 +1,36 @@
-<h2 id="publications">Publications</h2>
-<ol class="paper-list published-list">
+<div class="section-heading">
+  <h2 id="publications-heading">Publications</h2>
+  {% if page.permalink == '/' %}<a class="section-link" href="{{ '/publications/' | relative_url }}">View research index</a>{% endif %}
+</div>
+<div class="paper-list" aria-labelledby="publications-heading">
   {% for paper in site.data.research.published %}
-    <li>
-      <div class="paper-entry{% if paper.preview %} has-preview{% endif %}">
+    <article class="paper-entry{% unless paper.preview %} paper-entry--text-only{% endunless %}">
       {% if paper.preview %}
-        <a class="paper-preview" href="{{ paper.url }}">
+        <a class="paper-preview" href="{{ paper.url }}" aria-label="Read {{ paper.title | escape }}">
           <img src="{{ paper.preview | relative_url }}" alt="Overview of {{ paper.title | escape }}" width="{{ paper.preview_width }}" height="{{ paper.preview_height }}" loading="lazy" decoding="async">
         </a>
       {% endif %}
       <div class="paper-details">
-      <a class="paper-title" href="{{ paper.url }}">{{ paper.title | escape }}</a>
-      <p>{{ paper.authors | escape }}</p>
-      <p class="paper-meta"><strong class="pixel-label pixel-label--venue">{{ paper.venue | escape }}</strong> <span>{{ paper.role | escape }}</span>{% if paper.pdf %} <a href="{{ paper.pdf | relative_url }}">PDF</a>{% endif %}</p>
+        <h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
+        <p class="paper-authors">{{ paper.authors | escape | replace: 'Chengxing Lin', '<strong>Chengxing Lin</strong>' }}</p>
+        <p class="paper-venue">{{ paper.venue | escape }} <span class="text-separator">·</span> {{ paper.role | escape }}</p>
+        <div class="paper-links">
+          <a href="{{ paper.url }}">Paper</a>
+          {% if paper.pdf %}<a href="{{ paper.pdf | relative_url }}">PDF</a>{% endif %}
+        </div>
       </div>
-      </div>
-    </li>
+    </article>
   {% endfor %}
-</ol>
-<h2 id="in-progress">Manuscripts</h2>
-<ol class="paper-list submitted-list">
+</div>
+
+<div class="section-heading manuscript-heading">
+  <h2 id="in-progress">Manuscripts</h2>
+</div>
+<div class="manuscript-list" aria-labelledby="in-progress">
   {% for paper in site.data.research.submitted %}
-    <li>
-      <span class="paper-title">{{ paper.title | escape }}</span>
-      <p><span class="submission-status">submitting</span></p>
-    </li>
+    <article class="manuscript-entry">
+      <h3>{{ paper.title | escape }}</h3>
+      <span>Under review</span>
+    </article>
   {% endfor %}
-</ol>
+</div>

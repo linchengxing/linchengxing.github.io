@@ -1,0 +1,68 @@
+{% assign is_zh = false %}{% if page.lang == 'zh-CN' %}{% assign is_zh = true %}{% endif %}
+{% assign language = page.lang | slice: 0, 2 %}
+{% assign slides = site.data.research_slides.pages %}
+{% assign appendix = site.data.research_slides.appendix[language] %}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#fafafa">
+    <meta name="description" content="{{ page.title | escape }} · Chengxing Lin">
+    <title>{{ page.title | escape }} | Chengxing Lin</title>
+    {% if site.icon.size <= 4 %}
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>">
+    {% elsif site.icon != blank %}
+      <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/slides.css' | relative_url }}">
+    <script src="{{ '/assets/js/slides.js' | relative_url }}" defer></script>
+  </head>
+  <body class="slides-page">
+    <a class="skip-link" href="#deck">{% if is_zh %}跳到幻灯片{% else %}Skip to slides{% endif %}</a>
+    <header class="site-header deck-header">
+      <div class="site-header-inner">
+        <a class="site-name" href="{{ '/' | relative_url }}">Chengxing Lin</a>
+        <nav class="site-nav deck-header-nav" aria-label="{% if is_zh %}页面导航{% else %}Page navigation{% endif %}">
+          <a href="{{ '/' | relative_url }}">{% if is_zh %}主页{% else %}Home{% endif %}</a>
+          <a id="slides-language" href="{% if is_zh %}{{ '/slides/' | relative_url }}{% else %}{{ '/slides-zh/' | relative_url }}{% endif %}" hreflang="{% if is_zh %}en{% else %}zh-CN{% endif %}">{% if is_zh %}English{% else %}中文{% endif %}</a>
+          <button class="fullscreen-control" id="slides-fullscreen" type="button" hidden data-enter="{% if is_zh %}全屏{% else %}Fullscreen{% endif %}" data-exit="{% if is_zh %}退出全屏{% else %}Exit fullscreen{% endif %}">{% if is_zh %}全屏{% else %}Fullscreen{% endif %}</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="deck-shell" id="deck">
+      <div class="deck-stage" role="region" aria-label="{{ page.title | escape }}">
+        {{ content }}
+      </div>
+      <footer class="deck-footer">
+        <div class="deck-progress">
+          <span id="slide-count" aria-live="polite">01 / {% if slides.size < 10 %}0{% endif %}{{ slides.size }}</span>
+          <span class="deck-hint">{% if is_zh %}方向键翻页{% else %}Use arrow keys to navigate{% endif %}</span>
+        </div>
+        <nav class="deck-index" aria-label="{% if is_zh %}幻灯片导航{% else %}Slide navigation{% endif %}">
+          {% for slide in slides %}
+            <a href="#{{ slide.id }}" title="{{ slide[language].title | escape }}" aria-label="{{ forloop.index }} · {{ slide[language].title | escape }}"></a>
+          {% endfor %}
+        </nav>
+        <div class="deck-controls">
+          <button id="slide-previous" type="button" disabled>{% if is_zh %}上一页{% else %}Previous{% endif %}</button>
+          <button id="slide-next" type="button" disabled>{% if is_zh %}下一页{% else %}Next{% endif %}</button>
+        </div>
+      </footer>
+    </main>
+    {% if appendix %}
+    <dialog class="deck-appendix" id="navigation-appendix" aria-labelledby="appendix-title">
+      <header>
+        <h2 id="appendix-title">{{ appendix.title }}</h2>
+        <form method="dialog"><button type="submit" autofocus>{% if is_zh %}返回幻灯片{% else %}Back to slides{% endif %}</button></form>
+      </header>
+      {% for work in appendix.items %}
+        <div class="research-point"><h3>{{ work.title }}</h3><p>{{ work.text }}</p></div>
+      {% endfor %}
+    </dialog>
+    {% endif %}
+  </body>
+</html>

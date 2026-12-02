@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.permalink != '/' %}{{ page.title | capitalize | escape }} | {% endif %}Chengxing Lin</title>
+    <meta name="description" content="{{ site.description | strip_html | strip | escape }}">
+    <meta name="theme-color" content="#fafafa">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    {% if site.icon.size <= 4 %}
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>">
+    {% elsif site.icon != blank %}
+      <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="site-header-inner">
+        <a class="site-name" href="{{ '/' | relative_url }}">Chengxing Lin</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="{{ '/#research' | relative_url }}">Research</a>
+          <a href="{{ '/#publications' | relative_url }}">Publications</a>
+          <a href="{{ '/#experience' | relative_url }}">Experience</a>
+          <a href="{{ '/assets/pdf/Chengxing_Lin_Resume_EN_ZH.pdf' | relative_url }}" aria-label="CV in English and Chinese">CV</a>
+          <a href="{{ '/slides-zh/' | relative_url }}">Slides</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-content" id="main-content">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Chengxing Lin <span class="footer-separator">/</span> 林程星</span>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

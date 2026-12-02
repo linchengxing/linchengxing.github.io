@@ -1,0 +1,168 @@
+{% assign language = page.lang | slice: 0, 2 %}
+{% for slide in site.data.research_slides.pages %}
+  {% assign copy = slide[language] %}
+  <section class="slide slide-{{ slide.id }}{% if forloop.first %} slide-cover{% endif %}" id="{{ slide.id }}" aria-labelledby="{{ slide.id }}-title">
+    {% if forloop.first %}
+      <div class="cover-hero">
+        <div class="cover-main">
+          <h1 id="{{ slide.id }}-title">
+            {{ copy.name }}
+            {% if copy.secondary_name %}<span class="cover-secondary-name">{{ copy.secondary_name }}</span>{% endif %}
+          </h1>
+          {% if copy.affiliation %}<p class="cover-affiliation">{{ copy.affiliation }}</p>{% endif %}
+          {% if copy.focus %}<p class="cover-focus">{{ copy.focus }}</p>{% endif %}
+          <p class="cover-links">
+            <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>
+            <span>·</span>
+            <a href="https://linchengxing.github.io" target="_blank" rel="noopener">linchengxing.github.io</a>
+          </p>
+        </div>
+        {% if slide.portrait %}
+          <img class="cover-portrait" src="{{ slide.portrait | relative_url }}" alt="{{ copy.name | escape }}" width="768" height="1024">
+        {% endif %}
+      </div>
+
+      <div class="cover-background">
+        {% for group in copy.background %}
+          <section class="cover-group">
+            <h2>{{ group.title }}</h2>
+            <ul>
+              {% for entry in group.entries %}
+                <li class="cover-entry{% if entry.logo %} has-logo{% endif %}">
+                  {% if entry.logo %}<img class="cover-logo" src="{{ entry.logo | relative_url }}" alt="" width="28" height="28">{% endif %}
+                  <div class="cover-entry-body">
+                    <div class="cover-entry-head">
+                      <span class="cover-institution">{{ entry.institution }}</span>
+                      <span class="cover-dates">{{ entry.dates }}</span>
+                    </div>
+                    <p class="cover-role">{{ entry.role }}</p>
+                    {% if entry.detail %}<p class="cover-detail">{{ entry.detail }}</p>{% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      </div>
+
+    {% elsif slide.id == 'thanks' %}
+      <div class="closing-grid">
+        <div class="closing-main">
+          <h2 id="{{ slide.id }}-title">{{ copy.title }}</h2>
+          {% if copy.subtitle %}<p class="closing-subtitle">{{ copy.subtitle }}</p>{% endif %}
+          <dl class="closing-contact">
+            <dt>{{ copy.email_label }}</dt>
+            <dd><a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></dd>
+            <dt>{{ copy.homepage_label }}</dt>
+            <dd><a href="{{ slide.homepage | escape }}" target="_blank" rel="noopener">{{ slide.homepage | remove_first: 'https://' | escape }}</a></dd>
+            {% if slide.github %}
+              <dt>GitHub</dt>
+              <dd><a href="{{ slide.github | escape }}" target="_blank" rel="noopener">{{ slide.github | remove_first: 'https://' | escape }}</a></dd>
+            {% endif %}
+            {% if slide.cv %}
+              <dt>CV</dt>
+              <dd><a href="{{ slide.cv | relative_url }}" target="_blank" rel="noopener">{{ copy.cv_label | default: 'PDF' }}</a></dd>
+            {% endif %}
+          </dl>
+        </div>
+
+        {% if copy.summary_items %}
+          <aside class="closing-summary">
+            <h3>{{ copy.summary_title }}</h3>
+            <ul>
+              {% for item in copy.summary_items %}
+                <li>
+                  <span class="closing-work-name">{% if item.target %}<a href="#{{ item.target }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</span>
+                  <span class="closing-work-venue">{{ item.venue }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </aside>
+        {% endif %}
+      </div>
+
+    {% else %}
+      <header class="slide-header">
+        <div class="slide-title-row">
+          <h2 id="{{ slide.id }}-title">{{ copy.title }}</h2>
+          {% if copy.venue or slide.link %}
+            <span class="slide-venue">
+              {% if slide.link %}<a href="{{ slide.link }}" target="_blank" rel="noopener">{{ copy.venue | default: 'Paper' }} ↗</a>{% else %}{{ copy.venue }}{% endif %}
+            </span>
+          {% endif %}
+        </div>
+        {% if copy.subtitle %}<p class="slide-subtitle">{{ copy.subtitle }}</p>{% endif %}
+      </header>
+
+      <div class="slide-body">
+        {% if slide.images %}
+          <div class="figure-pair" style="--pair-cols: {{ slide.cols | default: '1.25fr 1fr' }};">
+            {% for img in slide.images %}
+              {% assign img_copy = copy.images[forloop.index0] %}
+              {% assign img_src = img.src %}
+              {% if language == 'en' and img.src_en %}{% assign img_src = img.src_en %}{% endif %}
+              <figure class="clean-figure">
+                <a href="{{ img_src | relative_url }}" target="_blank" rel="noopener" aria-label="{{ img_copy.caption | default: copy.title | escape }}">
+                  <img src="{{ img_src | relative_url }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ img_copy.alt | default: img_copy.caption | escape }}">
+                </a>
+                {% if img_copy.caption %}<figcaption>{{ img_copy.caption }}</figcaption>{% endif %}
+              </figure>
+            {% endfor %}
+          </div>
+
+        {% elsif slide.table and slide.image %}
+          <div class="figure-table-split" style="--split-cols: {{ slide.cols | default: '1.15fr 0.95fr' }};">
+            <figure class="clean-figure">
+              <a href="{{ slide.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.caption | default: copy.title | escape }}">
+                <img src="{{ slide.image | relative_url }}" width="{{ slide.width }}" height="{{ slide.height }}" alt="{{ copy.alt | escape }}">
+              </a>
+              {% if copy.figure_labels %}<div class="figure-labels">{% for label in copy.figure_labels %}<span>{{ label }}</span>{% endfor %}</div>{% endif %}
+              {% if copy.caption %}<figcaption>{{ copy.caption }}</figcaption>{% endif %}
+            </figure>
+
+            <div class="booktabs-wrap">
+              <table class="booktabs">
+                {% if copy.table_title %}<caption>{{ copy.table_title }}</caption>{% endif %}
+                <thead>
+                  <tr>{% for col in copy.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr>
+                </thead>
+                <tbody>
+                  {% for row in slide.table %}
+                    {% assign row_name = row.name %}
+                    {% if language == 'en' and row.name_en %}{% assign row_name = row.name_en %}{% endif %}
+                    <tr{% if row.highlight %} class="row-ours"{% endif %}>
+                      <th scope="row">{{ row_name }}{% if row.meta %} <span class="row-meta">{{ row.meta }}</span>{% endif %}</th>
+                      {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% if copy.table_note %}<p class="table-note">{{ copy.table_note }}</p>{% endif %}
+            </div>
+          </div>
+
+        {% elsif slide.image %}
+          <figure class="clean-figure single-figure">
+            <a href="{{ slide.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.caption | default: copy.title | escape }}">
+              <img src="{{ slide.image | relative_url }}" width="{{ slide.width }}" height="{{ slide.height }}" alt="{{ copy.alt | escape }}">
+            </a>
+            {% if copy.caption %}<figcaption>{{ copy.caption }}</figcaption>{% endif %}
+          </figure>
+
+        {% elsif copy.steps %}
+          <ol class="arc-list">
+            {% for step in copy.steps %}
+              <li>
+                <span class="arc-num">{{ step.num }}</span>
+                <div class="arc-content">
+                  <h3>{% if step.target %}<a href="#{{ step.target }}">{{ step.title }}</a>{% else %}{{ step.title }}{% endif %}</h3>
+                  <p>{{ step.text }}</p>
+                </div>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endfor %}

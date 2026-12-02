@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper was accepted by CVPR 2026! :tada::tada::tada:
+Our paper on [deformation-based in-context learning](https://arxiv.org/abs/2604.02845) was accepted to CVPR 2026.

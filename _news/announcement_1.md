@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper was accepted by IEEE TCSVT (CCF B, JCR Q1, IF=8.3)! :tada::tada::tada:
+Our paper on [PatchMixing masked autoencoders](https://ieeexplore.ieee.org/document/10538335) was accepted to IEEE TCSVT.
