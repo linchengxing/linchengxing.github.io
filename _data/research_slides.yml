@@ -25,7 +25,7 @@ pages:
             - institution: 智元机器人 (AgiBot)
               logo: /assets/img/affiliations/agibot.png
               role: 研究实习生 · 视觉语言导航（X-Nav）
-              detail: MELIOR-N 导航模型、855 万混合数据与灵犀 X2 实机部署
+              detail: MELIOR-N 导航目标预测模型、数据与训练闭环及灵犀 X2 部署
               dates: 2026.04 – 2026.11
             - institution: 小马智行 (Pony.ai)
               logo: /assets/img/affiliations/pony.png
@@ -56,7 +56,7 @@ pages:
             - institution: AgiBot
               logo: /assets/img/affiliations/agibot.png
               role: Research Intern · Vision-Language Navigation (X-Nav)
-              detail: MELIOR-N model, 8.55M corpus & Lingxi X2 deployment
+              detail: MELIOR-N goal predictor, data & SFT+RL pipeline, Lingxi X2 rollout
               dates: 2026.04 – 2026.11
             - institution: Pony.ai
               logo: /assets/img/affiliations/pony.png
@@ -67,75 +67,59 @@ pages:
   - id: overview
     zh:
       title: 研究概览
-      subtitle: 从三维表征与任务泛化，走向人形机器人长程导航与自适应记忆
+      subtitle: 从三维与视觉表征泛化，到开放世界具身导航与人形机器人落地
       steps:
-        - num: "01"
-          title: 三维表征与任务泛化
-          target: ssl-motivation
-          text: PM-MAE / EP-MAE（点云自监督）→ Pony.ai（自动驾驶视觉基础模型）→ DeformPIC / TETRIS（点云上下文与任务表征）。
-        - num: "02"
-          title: 人形机器人长程导航
-          target: x-nav
-          text: X-Nav：无先验地图、单目 RGB 室内外导航系统，基于 855 万混合数据执行 SFT + RL 训练，实机部署至灵犀 X2。
-        - num: "03"
-          title: 长程导航表征与记忆
-          target: guidednav
-          text: GuidedNav（训练期空间引导）、NavTTT（参数化记忆测试时演化）、MemNav（事件增强感知记忆）。
+        - num: "Part I"
+          title: 表征学习与任务泛化
+          target: part1-arc
+          text: 围绕特征空间自监督与轻量化（PM-MAE、EP-MAE、Pony.ai），进一步探索跨任务上下文泛化与自监督任务表征（DeformPIC、TETRIS）。
+        - num: "Part II"
+          title: 开放世界具身导航
+          target: part2-arc
+          text: 从策略表征塑造（GuidedNav）、事件记忆（MemNav）与测试时参数化记忆（NavTTT），走向人形机器人百米室内外实机落地（X-Nav）。
     en:
       title: Research Overview
-      subtitle: From 3D representation and task generalization to humanoid navigation and adaptive memory
+      subtitle: From 3D and visual generalization to open-world embodied navigation on humanoids
       steps:
-        - num: "01"
-          title: 3D Representation & Generalization
-          target: ssl-motivation
-          text: Point cloud SSL (PM-MAE, EP-MAE) → autonomous driving vision models (Pony.ai) → 3D ICL & task representations (DeformPIC, TETRIS).
-        - num: "02"
-          title: Humanoid Navigation Systems
-          target: x-nav
-          text: "X-Nav: map-free monocular RGB indoor-to-outdoor navigation with 8.55M SFT + RL training, deployed on Lingxi X2."
-        - num: "03"
-          title: VLN Representation & Memory
-          target: guidednav
-          text: Training-only spatial guidance (GuidedNav), test-time parametric memory (NavTTT), and event-augmented memory (MemNav).
+        - num: "Part I"
+          title: Representation & Task Generalization
+          target: part1-arc
+          text: Latent-space self-supervision and distillation (PM-MAE, EP-MAE, Pony.ai), extending to 3D in-context and task representation learning (DeformPIC, TETRIS).
+        - num: "Part II"
+          title: Open-World Embodied Navigation
+          target: part2-arc
+          text: From pre-action representations (GuidedNav), event memory (MemNav), and test-time parametric memory (NavTTT) to humanoid deployment (X-Nav).
 
-  - id: ssl-motivation
+  - id: part1-arc
     zh:
-      title: 自监督表征学习
-      venue: Motivation
-      subtitle: 为何从三维与视觉自监督预训练出发？
+      title: Part I · 表征学习与任务泛化
+      venue: High-Level Motivation
+      subtitle: 两个贯穿前期研究的核心问题：如何高效学习可迁移表征？如何让单模型泛化至未见任务？
       steps:
         - num: "01"
-          title: 标注成本与数据规模
+          title: 特征空间自监督与轻量化
           target: patchmixing
-          text: 三维点云与自动驾驶场景中高质量标注成本高昂，自监督学习可充分利用海量无标注几何与视觉数据。
+          text: 在特征空间而非原始坐标/像素做掩码预测并兼顾计算效率：3D 点云表征（PM-MAE → EP-MAE）到千万级自动驾驶视觉基础模型蒸馏（Pony.ai）。
         - num: "02"
-          title: 跨任务可迁移表征
-          target: ep-mae
-          text: 掩码建模与特征空间预测可学习通用结构先验，在分类、检测与少样本等下游任务上稳定迁移。
-        - num: "03"
-          title: 预训练效率与部署约束
-          target: pony-distill
-          text: 围绕表征质量（PM-MAE）、预训练开销（EP-MAE）与自动驾驶轻量化蒸馏（Pony.ai）依次推进。
+          title: 从“学数据表征”到“学任务表征”
+          target: deformpic
+          text: 超越逐任务微调范式——以显式几何形变对齐上下文学习目标（DeformPIC），再将自监督思想升维到任务本身以打破识别捷径（TETRIS）。
     en:
-      title: Self-Supervised Representation Learning
-      venue: Motivation
-      subtitle: Why start with 3D and visual self-supervised pretraining?
+      title: Part I · Representation & Task Generalization
+      venue: High-Level Motivation
+      subtitle: Two high-level questions driving my earlier work in 3D and visual learning
       steps:
         - num: "01"
-          title: Annotation Bottleneck
+          title: Efficient Latent-Space Self-Supervision
           target: patchmixing
-          text: High-quality 3D and driving labels are expensive; self-supervision leverages abundant unlabeled geometric and visual data.
+          text: Predicting masked targets in feature space rather than raw coordinates/pixels—from 3D point clouds (PM-MAE, EP-MAE) to 10M+ driving images (Pony.ai).
         - num: "02"
-          title: Transferable Priors
-          target: ep-mae
-          text: Masked modeling and latent feature prediction learn generalizable representations transferable across downstream tasks.
-        - num: "03"
-          title: Efficiency & Deployment
-          target: pony-distill
-          text: Tackling representation quality (PM-MAE), pretraining cost (EP-MAE), and lightweight distillation (Pony.ai).
+          title: From Data Representations to Task Representations
+          target: deformpic
+          text: Moving beyond per-task fine-tuning—explicit geometric deformation for 3D ICL (DeformPIC), then self-supervised task representations for unseen tasks (TETRIS).
 
   - id: patchmixing
-    cols: "1.45fr 1.15fr"
+    cols: "1.32fr 1.08fr"
     images:
       - src: /assets/img/research-slides/patchmixing-method.png
         width: 2840
@@ -148,7 +132,7 @@ pages:
     zh:
       title: PM-MAE
       venue: IEEE TCSVT 2024
-      subtitle: 以双样本 Patch 混合及教师-学生特征空间解混监督替代坐标重建，提升点云表征迁移
+      subtitle: 双样本 Patch 混合与教师-学生特征空间解混监督，替代传统坐标空间重建
       images:
         - caption: 双样本 Patch 混合与特征空间解混监督框架
         - caption: ScanObjectNN 与 ModelNet40 微调分类准确率
@@ -161,7 +145,7 @@ pages:
         - caption: Classification accuracy on ScanObjectNN & ModelNet40
 
   - id: ep-mae
-    cols: "1.65fr 1fr"
+    cols: "1.35fr 1fr"
     images:
       - src: /assets/img/research-slides/epmae-method.png
         width: 1426
@@ -215,7 +199,7 @@ pages:
     zh:
       title: 自动驾驶视觉基础模型
       venue: Pony.ai · 2024.10 – 2025.04
-      subtitle: 千万级无标注图像掩码特征预测（Qwen2-VL → ViT-B）与渐进蒸馏（ViT-B → ViT-S → ViT-Tiny）
+      subtitle: 将特征空间掩码预测拓展至千万级驾驶图像（Qwen2-VL → ViT-B），再渐进蒸馏至 ViT-Tiny
       alt: 掩码预测 Qwen2-VL 特征预训练 ViT-B，再渐进蒸馏至 ViT-S 与 ViT-Tiny。
       caption: 掩码特征预测预训练与渐进式蒸馏流程
       table_title: 自动驾驶下游分类准确率增益
@@ -223,47 +207,11 @@ pages:
     en:
       title: Autonomous Driving Vision Model
       venue: Pony.ai · Oct 2024 – Apr 2025
-      subtitle: Masked Qwen2-VL feature pretraining on 10M+ images and ViT-B → ViT-S → ViT-Tiny distillation
+      subtitle: Scaling latent masked feature prediction to 10M+ driving images (Qwen2-VL → ViT-B → ViT-Tiny)
       alt: Masked prediction of Qwen2-VL visual features followed by progressive distillation from ViT-B to ViT-S and ViT-Tiny.
       caption: Masked feature prediction and progressive distillation pipeline
       table_title: Autonomous Driving Perception Gains
       columns: ["Task", "Gain ↑"]
-
-  - id: icl-motivation
-    zh:
-      title: 点云上下文学习
-      venue: Motivation
-      subtitle: 从“每任务单独微调”，走向“单模型凭示例泛化到多任务”
-      steps:
-        - num: "01"
-          title: 微调范式的局限
-          target: deformpic
-          text: 预训练表征仍需为每个下游任务单独设计任务头并微调，缺乏统一的三维多任务通用接口。
-        - num: "02"
-          title: MPM-ICL 的结构缺陷
-          target: deformpic
-          text: 现有掩码点云建模从空白 token 重建目标坐标，缺乏几何先验且存在训练-推理目标失配（DeformPIC）。
-        - num: "03"
-          title: 固定任务集的识别捷径
-          target: tetris
-          text: 在少量固定任务上有监督训练易退化为任务分类，难以泛化至未见任务（TETRIS）。
-    en:
-      title: Point Cloud In-Context Learning
-      venue: Motivation
-      subtitle: Moving from per-task fine-tuning to prompt-driven multi-task generalization
-      steps:
-        - num: "01"
-          title: Limits of Fine-Tuning
-          target: deformpic
-          text: Pretrained backbones still require per-task heads and fine-tuning rather than a unified, promptable 3D interface.
-        - num: "02"
-          title: Flaws of MPM-Based ICL
-          target: deformpic
-          text: Reconstructing targets from blank mask tokens lacks geometric priors and induces train–test mismatch (DeformPIC).
-        - num: "03"
-          title: Task-Recognition Shortcuts
-          target: tetris
-          text: Supervised training on a few fixed tasks collapses to task classification and fails on unseen tasks (TETRIS).
 
   - id: deformpic
     image: /assets/img/research-slides/deformpic-framework.png
@@ -273,7 +221,7 @@ pages:
     zh:
       title: DeformPIC：基于形变的点云上下文学习
       venue: CVPR 2026
-      subtitle: 以示例条件化的显式几何形变消除 MPM 目标失配，计算量由 11.31G 降至 4.87G FLOPs
+      subtitle: 示例条件化的显式几何形变消除 MPM 训练-推理目标失配，计算量由 11.31G 降至 4.87G FLOPs
       alt: DeformPIC 解耦双网络架构：DEN 提取任务表征，DTN 经 AdaLN-Zero 调制对查询点云执行端到端形变。
       caption: DEN 提取动态任务表征，经 AdaLN-Zero 调制 DTN 对查询点云执行端到端形变
     en:
@@ -357,7 +305,7 @@ pages:
     zh:
       title: TETRIS：自监督点云任务表征学习
       venue: CVPR 2027 Under Review
-      subtitle: 在线算子组合自监督学习连续任务表征，PIC-Bench 未见任务总体误差由 31.6 降至 8.7
+      subtitle: 打破固定任务集上的识别捷径，在线算子组合自监督将 PIC-Bench 未见任务误差由 31.6 降至 8.7
       alt: 对比现有任务识别捷径与在线组合原子几何算子构建自监督任务表征。
       caption: 2–5 个原子几何算子在线组合构建自监督任务表征空间
       table_title: PIC-Bench 未见任务泛化 · CD (×1000, ↓)
@@ -365,89 +313,55 @@ pages:
     en:
       title: "TETRIS: Self-Supervised Task Representations"
       venue: CVPR 2027 Under Review
-      subtitle: Compositional self-supervision cuts PIC-Bench unseen-task CD from 31.6 to 8.7
+      subtitle: Breaking task-recognition shortcuts via compositional self-supervision (PIC-Bench CD 31.6 → 8.7)
       alt: Contrasting task-recognition shortcuts with online atomic operator composition for task representation learning.
       caption: Online composition of 2–5 atomic operators for task representations
       table_title: PIC-Bench Unseen-Task · CD (×1000, ↓)
       columns: ["Method", "Det.", "Amb.", "Overall"]
 
-  - id: x-nav
-    image: /assets/img/research-slides/x-navarch.png
-    width: 1200
-    height: 554
-    link: https://arxiv.org/abs/2611.17598
+  - id: part2-arc
     zh:
-      title: X-Nav：人形机器人室内外无地图导航系统
-      venue: AgiBot · arXiv:2611.17598
-      subtitle: 解耦高层多模态规划（X-Navarch）、单目 RGB 局部目标预测（MELIOR-N）与机载避障运控
-      alt: X-Nav 系统架构图：多模态规划器、MELIOR-N 与 MELIOR-X、交接校验与灵犀 X2 机载避障运控。
-      caption: X-Navarch 执行无地图指令分解、技能调度（MELIOR-N / MELIOR-X）与交接校验
+      title: Part II · 开放世界具身导航
+      venue: Research Progression
+      subtitle: 从单步表征、长程记忆演化，迈向人形机器人百米室内外系统落地
+      steps:
+        - num: "01"
+          title: 动作前空间表征（GuidedNav）
+          target: guidednav
+          text: 稀疏动作监督难以对齐子任务、地标与几何 → 训练期三路辅助引导，推理零额外开销。
+        - num: "02"
+          title: 选择性事件记忆（MemNav）
+          target: memnav
+          text: 均匀历史采样易漏关键事件且在线 3D 编码过慢 → 事件记忆池与自适应读取，提速 13.3×。
+        - num: "03"
+          title: 参数化隐式记忆（NavTTT）
+          target: navttt
+          text: 显式缓存仍受限于固定槽位容量 → 分层测试时训练在线更新 Fast Weight 承载长程历史。
+        - num: "04"
+          title: 人形机器人系统落地（X-Nav）
+          target: melior-n
+          text: 结构化导航目标预测（MELIOR-N）+ 855 万数据与 SFT/RL 训练，仿真 SOTA 并部署灵犀 X2。
     en:
-      title: "X-Nav: Long-Horizon Humanoid Navigation"
-      venue: AgiBot · arXiv:2611.17598
-      subtitle: Decoupled multimodal planning (X-Navarch), monocular RGB waypoint prediction (MELIOR-N), and control
-      alt: X-Nav system architecture with multimodal planner, MELIOR-N/X skills, hand-off review, and Lingxi X2 controller.
-      caption: X-Navarch performs map-free decomposition, skill dispatch, and hand-off verification
-
-  - id: x-nav-training
-    cols: "1.45fr 1fr"
-    images:
-      - src: /assets/img/research-slides/x-nav-data-pipeline.svg
-        width: 660
-        height: 410
-      - src: /assets/img/research-slides/agibot-training-mixture.svg
-        width: 520
-        height: 380
-    link: https://arxiv.org/abs/2611.17598
-    zh:
-      title: MELIOR 数据构建与两阶段训练
-      venue: AgiBot · arXiv:2611.17598
-      subtitle: 融合公开场景、场地数字孪生与真机采集（855 万样本），对 MELIOR-A/N 执行 SFT + RL 训练
-      images:
-        - caption: 三路数据引擎与 SFT + RL 训练流程
-        - caption: MELIOR-N SFT 配比（导航 73.79%，VQA 26.21%）
-    en:
-      title: MELIOR Data Pipeline & Two-Stage Training
-      venue: AgiBot · arXiv:2611.17598
-      subtitle: 8.55M corpus from public scenes, digital twins, and real rollouts trained via SFT + RL
-      images:
-        - caption: Three-route data engine and SFT + RL pipeline
-        - caption: MELIOR-N SFT mixture (73.79% nav, 26.21% VQA)
-
-  - id: deployment
-    cols: "1.4fr 0.72fr"
-    image: /assets/img/research-slides/x-nav-mission.jpg
-    width: 1866
-    height: 1068
-    table:
-      - name: DualVLN
-        cells: ["64.3", "58.5"]
-      - name: Qwen-RobotNav-4B
-        cells: ["66.9", "60.5"]
-      - name: LightNav-0
-        cells: ["68.5", "62.8"]
-      - name: MELIOR-A
-        cells: ["66.1", "59.3"]
-      - name: MELIOR-N
-        highlight: true
-        cells: ["70.5", "65.1"]
-    link: https://arxiv.org/abs/2611.17598
-    zh:
-      title: X-Nav：基准评测与灵犀 X2 实机验证
-      venue: AgiBot · arXiv:2611.17598
-      subtitle: MELIOR-N 在 R2R-CE 达 70.5% SR / 65.1% SPL，灵犀 X2 完成约 100 m 室内外无地图跨楼导航
-      alt: 灵犀 X2 从办公楼大厅穿越窄侧门、绕行动态与静态障碍并中途重规划，抵达室外相邻建筑目标点。
-      caption: 灵犀 X2 跨楼实机任务：室内大堂 → 窄侧门 → 室外道路 → 相邻建筑
-      table_title: R2R-CE Val-Unseen (%, ↑)
-      columns: ["Method", "SR", "SPL"]
-    en:
-      title: "X-Nav: Evaluation & Lingxi X2 Deployment"
-      venue: AgiBot · arXiv:2611.17598
-      subtitle: MELIOR-N reaches 70.5% SR / 65.1% SPL on R2R-CE and ~100 m indoor-to-outdoor deployment on Lingxi X2
-      alt: Lingxi X2 completing ~100 m indoor-to-outdoor mission across 8 milestones with dynamic and static obstacle avoidance.
-      caption: Lingxi X2 cross-building rollout from indoor lobby to outdoor store
-      table_title: R2R-CE Val-Unseen (%, ↑)
-      columns: ["Method", "SR", "SPL"]
+      title: Part II · Open-World Embodied Navigation
+      venue: Research Progression
+      subtitle: From pre-action representations and adaptive memory to real-world humanoid deployment
+      steps:
+        - num: "01"
+          title: Pre-Action Spatial Grounding (GuidedNav)
+          target: guidednav
+          text: Sparse action loss misses landmarks & geometry → training-only attention and spatial guidance.
+        - num: "02"
+          title: Selective Event Memory (MemNav)
+          target: memnav
+          text: Uniform sampling misses key events & 3D encoders are slow → event pool & adaptive reader (13.3× faster).
+        - num: "03"
+          title: Parametric Implicit Memory (NavTTT)
+          target: navttt
+          text: Explicit pools remain bounded by fixed slots → hierarchical test-time Fast Weight updates.
+        - num: "04"
+          title: Humanoid System Deployment (X-Nav)
+          target: melior-n
+          text: Structured goal prediction (MELIOR-N), 8.55M SFT + RL pipeline, SOTA simulation & ~100 m Lingxi X2 rollout.
 
   - id: guidednav
     cols: "1.32fr 0.95fr"
@@ -468,7 +382,7 @@ pages:
     zh:
       title: GuidedNav
       venue: CVPR 2027 Under Review
-      subtitle: 训练期动作前注意力与空间特征对齐损失塑造导航表征，推理零额外开销
+      subtitle: 针对稀疏动作监督下的空间失准，以训练期动作前注意力与空间对齐塑造表征，推理零开销
       alt: GuidedNav 训练期三路辅助引导：子任务注意力、地标注意力与长程/局部空间引导。
       caption: 训练期子任务、地标注意力与空间引导框架
       table_title: R2R-CE & RxR-CE Val-Unseen (%, ↑)
@@ -476,41 +390,9 @@ pages:
     en:
       title: GuidedNav
       venue: CVPR 2027 Under Review
-      subtitle: Training-only pre-action attention and spatial alignment with zero inference overhead
+      subtitle: Training-only pre-action attention and spatial alignment strengthen VLN representations at zero inference cost
       alt: GuidedNav training-only subtask attention, landmark attention, and spatial guidance.
       caption: Training-only subtask, landmark attention, and spatial guidance
-      table_title: R2R-CE & RxR-CE Val-Unseen (%, ↑)
-      columns: ["Method", "R2R SR", "SPL", "RxR SR", "SPL"]
-
-  - id: navttt
-    cols: "1.22fr 0.98fr"
-    image: /assets/img/research-slides/navttt-teaser.png
-    width: 1568
-    height: 1113
-    table:
-      - name: NaVILA
-        cells: ["54.0", "49.0", "49.3", "44.0"]
-      - name: StreamVLN
-        cells: ["56.9", "51.9", "52.9", "46.0"]
-      - name: JanusVLN
-        cells: ["60.5", "56.8", "56.2", "47.5"]
-      - name: NavTTT
-        highlight: true
-        cells: ["66.7", "59.4", "63.6", "52.7"]
-    zh:
-      title: NavTTT
-      venue: CVPR 2027 Under Review
-      subtitle: 分层测试时训练在线更新解码器 Fast Weight，以固定参数容量替代线性增长的上下文缓存
-      alt: 由显式拓扑图与 Token 缓存池演进至基于 Fast Weight 在线更新的参数化隐式记忆。
-      caption: 从显式拓扑与 Token 缓存走向 Fast Weight 参数化记忆
-      table_title: R2R-CE & RxR-CE Val-Unseen (%, ↑)
-      columns: ["Method", "R2R SR", "SPL", "RxR SR", "SPL"]
-    en:
-      title: NavTTT
-      venue: CVPR 2027 Under Review
-      subtitle: Hierarchical test-time Fast Weight updates replace growing token caches with bounded memory
-      alt: Evolution from explicit topological graphs and token pools to Fast Weight parametric memory.
-      caption: From explicit/token memory to Fast Weight parametric memory
       table_title: R2R-CE & RxR-CE Val-Unseen (%, ↑)
       columns: ["Method", "R2R SR", "SPL", "RxR SR", "SPL"]
 
@@ -536,7 +418,7 @@ pages:
     zh:
       title: MemNav
       venue: CVPR 2027 Under Review
-      subtitle: 短时空间融合与事件增强感知记忆，视觉 token 减少 56.4%，推理较 JanusVLN 提速 13.3×
+      subtitle: 针对均匀采样漏关键事件与在线 3D 编码过慢，提出事件增强感知记忆，视觉 token 减 56.4%、提速 13.3×
       alt: MemNav 感知-记忆-动作框架：短时时序融合、事件引导写入器、事件记忆池、上下文感知读取器与训练期空间强迫。
       caption: 短时空间感知、事件记忆池与上下文自适应读取框架
       table_title: Val-Unseen SR (%, ↑) & 延迟 (ms/act ↓)
@@ -544,11 +426,174 @@ pages:
     en:
       title: MemNav
       venue: CVPR 2027 Under Review
-      subtitle: Event-augmented perceptual memory with 56.4% fewer visual tokens and 13.3× speedup over JanusVLN
+      subtitle: Event-augmented perceptual memory prevents missed encounters with 56.4% fewer tokens and 13.3× speedup
       alt: MemNav Perception-Memory-Action framework with temporal fusion, event-guided writer, memory pool, context-aware reader, and training-only spatial forcing.
       caption: Temporal fusion, event memory pool, and context-aware reader
       table_title: Val-Unseen SR (%, ↑) & Latency (ms/act ↓)
       columns: ["Method", "R2R SR", "RxR SR", "Latency ↓"]
+
+  - id: navttt
+    cols: "1.22fr 0.98fr"
+    image: /assets/img/research-slides/navttt-teaser.png
+    width: 1568
+    height: 1113
+    table:
+      - name: NaVILA
+        cells: ["54.0", "49.0", "49.3", "44.0"]
+      - name: StreamVLN
+        cells: ["56.9", "51.9", "52.9", "46.0"]
+      - name: JanusVLN
+        cells: ["60.5", "56.8", "56.2", "47.5"]
+      - name: NavTTT
+        highlight: true
+        cells: ["66.7", "59.4", "63.6", "52.7"]
+    zh:
+      title: NavTTT
+      venue: CVPR 2027 Under Review
+      subtitle: 突破显式缓存槽位上限，通过分层测试时训练在线更新解码器 Fast Weight 承载长程历史
+      alt: 由显式拓扑图与 Token 缓存池演进至基于 Fast Weight 在线更新的参数化隐式记忆。
+      caption: 从显式拓扑与 Token 缓存走向 Fast Weight 参数化记忆
+      table_title: R2R-CE & RxR-CE Val-Unseen (%, ↑)
+      columns: ["Method", "R2R SR", "SPL", "RxR SR", "SPL"]
+    en:
+      title: NavTTT
+      venue: CVPR 2027 Under Review
+      subtitle: Moving beyond fixed token pools via hierarchical test-time Fast Weight updates for bounded memory
+      alt: Evolution from explicit topological graphs and token pools to Fast Weight parametric memory.
+      caption: From explicit/token memory to Fast Weight parametric memory
+      table_title: R2R-CE & RxR-CE Val-Unseen (%, ↑)
+      columns: ["Method", "R2R SR", "SPL", "RxR SR", "SPL"]
+
+  - id: melior-n
+    cols: "1.32fr 0.95fr"
+    image: /assets/img/research-slides/melior-n-arch.svg
+    width: 650
+    height: 385
+    table:
+      - name: visible
+        meta: 7 tokens
+        highlight: true
+        cells: ["u, v, r, φ, ψ", "视野内目标"]
+        cells_en: ["u, v, r, φ, ψ", "In-view target"]
+      - name: polar
+        meta: 5 tokens
+        cells: ["r, φ, ψ", "视野外极坐标"]
+        cells_en: ["r, φ, ψ", "Out-of-view polar"]
+      - name: rotate
+        meta: 3 tokens
+        cells: ["ψ", "原地转向"]
+        cells_en: ["ψ", "In-place turn"]
+      - name: stop
+        meta: 2 tokens
+        cells: ["end", "到达终止"]
+        cells_en: ["end", "Terminate"]
+    link: https://arxiv.org/abs/2611.17598
+    zh:
+      title: X-Nav：MELIOR-N 结构化导航目标预测架构
+      venue: AgiBot · arXiv:2611.17598
+      subtitle: 以 365 个专用导航 Token 输出结构化局部目标而非脆性动作，实现单目 RGB 导航与双足运控解耦
+      alt: MELIOR-N 架构图：历史与当前 RGB 帧加指令输入 Qwen3.5-4B 共享语言头，输出 365 词表结构化局部导航目标，经目标适配器与避障驱动人形运控。
+      caption: MELIOR-N（Qwen3.5-4B）共享语言头与目标条件化闭环执行
+      table_title: 4 类结构化导航目标（365 Nav Tokens）
+      columns: ["Mode", "Format", "Semantics"]
+    en:
+      title: "X-Nav: MELIOR-N Structured Navigation Goal Model"
+      venue: AgiBot · arXiv:2611.17598
+      subtitle: Predicting structured local waypoints via 365 navigation tokens decouples monocular VLN from bipedal control
+      alt: MELIOR-N architecture feeding history frames, current RGB, and instruction into Qwen3.5-4B to emit structured goal tokens coupled with onboard obstacle avoidance.
+      caption: MELIOR-N (Qwen3.5-4B) shared LM head and decoupled goal-conditioned control
+      table_title: Structured Goal Modes (365 Nav Tokens)
+      columns: ["Mode", "Format", "Semantics"]
+
+  - id: x-nav-training
+    cols: "1.45fr 1fr"
+    images:
+      - src: /assets/img/research-slides/x-nav-data-pipeline.svg
+        width: 660
+        height: 410
+      - src: /assets/img/research-slides/agibot-training-mixture.svg
+        src_en: /assets/img/research-slides/agibot-training-mixture-en.svg
+        width: 520
+        height: 380
+    link: https://arxiv.org/abs/2611.17598
+    zh:
+      title: X-Nav：三路数据引擎与 SFT + RL 两阶段训练
+      venue: AgiBot · arXiv:2611.17598
+      subtitle: 融合公开场景、场地数字孪生与真机采集（855 万样本），通过 SFT + RL 两阶段训练提升泛化与鲁棒性
+      images:
+        - caption: 三路数据引擎（Sim2Real / Real2Sim2Real / 真机）与 SFT + RL 流程
+        - caption: MELIOR-N SFT 配比（导航 73.79%，VQA 26.21%）
+    en:
+      title: "X-Nav: Data Engine & SFT + RL Two-Stage Training"
+      venue: AgiBot · arXiv:2611.17598
+      subtitle: 8.55M corpus from public scenes, digital twins, and real rollouts trained via two-stage SFT + RL
+      images:
+        - caption: Three-route data engine and SFT + RL pipeline
+        - caption: MELIOR-N SFT mixture (73.79% nav, 26.21% VQA)
+
+  - id: x-nav-sim
+    table:
+      - name: NaVILA
+        meta: RSS'25
+        cells: ["5.22", "62.5", "54.0", "49.0", "6.77", "49.3", "44.0", "58.8"]
+      - name: StreamVLN
+        meta: ICRA'26
+        cells: ["4.98", "64.2", "56.9", "51.9", "6.22", "52.9", "46.0", "61.9"]
+      - name: JanusVLN
+        meta: ICLR'26
+        cells: ["4.78", "65.2", "60.5", "56.8", "6.06", "56.2", "47.5", "62.1"]
+      - name: FutureNav
+        meta: "2026"
+        cells: ["4.29", "69.2", "64.3", "60.3", "4.26", "63.9", "54.8", "69.1"]
+      - name: MELIOR-N (SFT + RL)
+        meta: Ours
+        highlight: true
+        cells: ["2.89", "80.26", "76.89", "74.45", "3.40", "76.32", "69.31", "78.78"]
+    link: https://arxiv.org/abs/2611.17598
+    zh:
+      title: MELIOR-N：仿真基准评测（R2R-CE & RxR-CE）
+      venue: AgiBot · X-Nav
+      subtitle: SFT + RL 训练后，R2R-CE 达 76.89% SR / 74.45% SPL（NE 2.89 m），RxR-CE 达 76.32% SR / 69.31% SPL（OSR 80.68% · sDTW 67.95%）
+      table_title: 单目 RGB 连续环境视觉语言导航基准评测（Val-Unseen）
+      column_groups:
+        - label: ""
+          span: 1
+        - label: R2R-CE Val-Unseen
+          span: 4
+        - label: RxR-CE Val-Unseen
+          span: 4
+      columns: ["Method", "NE↓", "OSR↑", "SR↑", "SPL↑", "NE↓", "SR↑", "SPL↑", "nDTW↑"]
+    en:
+      title: "MELIOR-N: Simulation Evaluation (R2R-CE & RxR-CE)"
+      venue: AgiBot · X-Nav
+      subtitle: SFT + RL reaches 76.89% SR / 74.45% SPL on R2R-CE and 76.32% SR / 69.31% SPL on RxR-CE (OSR 80.68%, sDTW 67.95%)
+      table_title: Monocular RGB VLN-CE Benchmark Comparison (Val-Unseen)
+      column_groups:
+        - label: ""
+          span: 1
+        - label: R2R-CE Val-Unseen
+          span: 4
+        - label: RxR-CE Val-Unseen
+          span: 4
+      columns: ["Method", "NE↓", "OSR↑", "SR↑", "SPL↑", "NE↓", "SR↑", "SPL↑", "nDTW↑"]
+
+  - id: deployment
+    image: /assets/img/research-slides/x-nav-mission.jpg
+    width: 1866
+    height: 1068
+    link: https://arxiv.org/abs/2611.17598
+    zh:
+      title: X-Nav：灵犀 X2 百米室内外真机闭环部署
+      venue: AgiBot · arXiv:2611.17598
+      subtitle: 协同 X-Navarch 规划交接与机载避障运控，完成约 100 m 无地图跨楼导航、动态避障及在线目标重规划
+      alt: 灵犀 X2 从办公楼大厅穿越窄侧门、绕行动态与静态障碍并中途重规划，抵达室外相邻建筑目标点。
+      caption: 灵犀 X2 实机 8 阶段轨迹：室内大堂 → 中途改道 → 动态避障 → 窄侧门 → 室外道路 → 相邻建筑便利店
+    en:
+      title: "X-Nav: ~100 m Real-World Deployment on Lingxi X2"
+      venue: AgiBot · arXiv:2611.17598
+      subtitle: Coupling MELIOR-N with X-Navarch planning and onboard avoidance for map-free indoor-to-outdoor missions
+      alt: Lingxi X2 completing ~100 m indoor-to-outdoor mission across 8 milestones with dynamic and static obstacle avoidance.
+      caption: Lingxi X2 real-world rollout across 8 milestones from indoor lobby through a narrow door to an outdoor store
 
   - id: thanks
     homepage: https://linchengxing.github.io
@@ -562,24 +607,21 @@ pages:
       cv_label: CV (PDF)
       summary_title: 报告涉及工作索引（点击跳转）
       summary_items:
-        - name: PM-MAE · 三维点云自监督表征
-          venue: IEEE TCSVT 2024
+        - name: PM-MAE · EP-MAE · Pony.ai
+          venue: Representation & Distillation
           target: patchmixing
-        - name: EP-MAE · 资源高效三维预训练
-          venue: Neural Networks 2026
-          target: ep-mae
         - name: DeformPIC · 基于形变的点云 ICL
           venue: CVPR 2026
           target: deformpic
         - name: TETRIS · 自监督任务表征学习
           venue: CVPR 2027 Under Review
           target: tetris
-        - name: X-Nav · 人形机器人长程室内外导航
-          venue: arXiv:2611.17598
-          target: x-nav
-        - name: GuidedNav · NavTTT · MemNav
+        - name: GuidedNav · MemNav · NavTTT
           venue: CVPR 2027 Under Review
           target: guidednav
+        - name: X-Nav · MELIOR-N & 灵犀 X2 真机部署
+          venue: arXiv:2611.17598
+          target: melior-n
     en:
       title: Thanks
       subtitle: Chengxing Lin · M.S. Student at UESTC
@@ -588,21 +630,18 @@ pages:
       cv_label: CV (PDF)
       summary_title: Talk Index (Click to jump)
       summary_items:
-        - name: PM-MAE · 3D Point Cloud SSL
-          venue: IEEE TCSVT 2024
+        - name: PM-MAE · EP-MAE · Pony.ai
+          venue: Representation & Distillation
           target: patchmixing
-        - name: EP-MAE · Resource-Efficient 3D MAE
-          venue: Neural Networks 2026
-          target: ep-mae
         - name: DeformPIC · Deformation-Based 3D ICL
           venue: CVPR 2026
           target: deformpic
         - name: TETRIS · Task Representations
           venue: CVPR 2027 Under Review
           target: tetris
-        - name: X-Nav · Long-Horizon Humanoid VLN
-          venue: arXiv:2611.17598
-          target: x-nav
-        - name: GuidedNav · NavTTT · MemNav
+        - name: GuidedNav · MemNav · NavTTT
           venue: CVPR 2027 Under Review
           target: guidednav
+        - name: X-Nav · MELIOR-N & Lingxi X2 Rollout
+          venue: arXiv:2611.17598
+          target: melior-n

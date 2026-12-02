@@ -130,15 +130,45 @@
                   {% for row in slide.table %}
                     {% assign row_name = row.name %}
                     {% if language == 'en' and row.name_en %}{% assign row_name = row.name_en %}{% endif %}
+                    {% assign row_cells = row.cells %}
+                    {% if language == 'en' and row.cells_en %}{% assign row_cells = row.cells_en %}{% endif %}
                     <tr{% if row.highlight %} class="row-ours"{% endif %}>
                       <th scope="row">{{ row_name }}{% if row.meta %} <span class="row-meta">{{ row.meta }}</span>{% endif %}</th>
-                      {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+                      {% for cell in row_cells %}<td>{{ cell }}</td>{% endfor %}
                     </tr>
                   {% endfor %}
                 </tbody>
               </table>
               {% if copy.table_note %}<p class="table-note">{{ copy.table_note }}</p>{% endif %}
             </div>
+          </div>
+
+        {% elsif slide.table %}
+          <div class="booktabs-wrap booktabs-full">
+            <table class="booktabs booktabs-wide">
+              {% if copy.table_title %}<caption>{{ copy.table_title }}</caption>{% endif %}
+              <thead>
+                {% if copy.column_groups %}
+                  <tr class="group-header">
+                    {% for grp in copy.column_groups %}
+                      <th scope="colgroup" colspan="{{ grp.span }}"{% if grp.label != blank %} class="has-group"{% endif %}>{{ grp.label }}</th>
+                    {% endfor %}
+                  </tr>
+                {% endif %}
+                <tr>{% for col in copy.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr>
+              </thead>
+              <tbody>
+                {% for row in slide.table %}
+                  {% assign row_name = row.name %}
+                  {% if language == 'en' and row.name_en %}{% assign row_name = row.name_en %}{% endif %}
+                  <tr{% if row.highlight %} class="row-ours"{% endif %}>
+                    <th scope="row">{{ row_name }}{% if row.meta %} <span class="row-meta">{{ row.meta }}</span>{% endif %}</th>
+                    {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% if copy.table_note %}<p class="table-note">{{ copy.table_note }}</p>{% endif %}
           </div>
 
         {% elsif slide.image %}

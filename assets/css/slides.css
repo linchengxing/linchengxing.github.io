@@ -178,9 +178,11 @@
   display: grid;
   grid-template-columns: var(--pair-cols, 1.25fr 1fr);
   gap: clamp(18px, 2.8cqw, 36px);
-  align-items: center;
+  align-items: stretch;
   width: 100%;
 }
+.figure-pair .clean-figure { justify-content: space-between; }
+.figure-pair .clean-figure > a { flex: 1 1 auto; display: flex; align-items: center; }
 .figure-pair .clean-figure img { max-height: 36cqw; }
 
 .figure-table-split {
@@ -231,14 +233,35 @@
 }
 .booktabs tbody tr:last-child th,
 .booktabs tbody tr:last-child td { border-bottom: 0; }
-.booktabs tbody th { text-align: left; color: var(--s-ink); font-weight: 500; white-space: nowrap; }
+.booktabs tbody th, .booktabs thead th:first-child { text-align: left; }
+.booktabs tbody th { color: var(--s-ink); font-weight: 500; white-space: nowrap; }
 .booktabs .row-meta { color: var(--s-muted); font-size: 0.74rem; font-weight: 400; }
-.booktabs td, .booktabs thead th:not(:first-child) { text-align: right; }
+.booktabs td, .booktabs thead tr:last-child th:not(:first-child) { text-align: right; }
 .booktabs :is(th, td):first-child { padding-left: 2px; }
 .booktabs :is(th, td):last-child { padding-right: 2px; }
 .booktabs tbody tr.row-ours th,
 .booktabs tbody tr.row-ours td { color: var(--s-ink); font-weight: 700; background: #fafafa; }
 .booktabs tbody tr.row-ours td { color: var(--s-accent); }
+.booktabs-full { width: 100%; }
+.booktabs-wide th, .booktabs-wide td { padding: 11px 10px; font-size: clamp(0.86rem, 1.25cqw, 0.98rem); }
+.booktabs-wide thead tr.group-header th {
+  position: relative;
+  border-bottom: 0;
+  padding-bottom: 7px;
+  text-align: center;
+  color: var(--s-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.booktabs-wide thead tr.group-header th.has-group::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 1px;
+  background: var(--s-rule);
+}
 .table-note { margin-top: 7px; color: var(--s-muted); font-size: 0.76rem; line-height: 1.4; }
 
 /* ==================== OVERVIEW ARC ==================== */

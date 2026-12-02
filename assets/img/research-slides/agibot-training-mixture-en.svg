@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 520 380" role="img" aria-label="Training sample composition"><title>8,551,878 training samples across seven datasets</title><style>text{font-family:Courier New,monospace;fill:#1a1c2c;font-size:15px}.share{font-weight:bold}</style>
+<path d="M260 185 L260.000 35.000 A150 150 0 0 1 327.662 51.127 Z" fill="#e6a1b8" stroke="#f4f4f4" stroke-width="3"><title>R2R: 636,949 samples (7.45%)</title></path>
+<path d="M260 185 L327.662 51.127 A150 150 0 0 1 403.942 227.199 Z" fill="#bd6a97" stroke="#f4f4f4" stroke-width="3"><title>RxR: 1,889,162 samples (22.09%)</title></path>
+<path d="M260 185 L403.942 227.199 A150 150 0 0 1 381.741 272.630 Z" fill="#eac4d5" stroke="#f4f4f4" stroke-width="3"><title>Kujiale: 461,027 samples (5.39%)</title></path>
+<path d="M260 185 L381.741 272.630 A150 150 0 0 1 327.571 318.918 Z" fill="#e8ac96" stroke="#f4f4f4" stroke-width="3"><title>SAGE: 652,776 samples (7.63%)</title></path>
+<path d="M260 185 L327.571 318.918 A150 150 0 0 1 110.431 196.367 Z" fill="#7e2553" stroke="#f4f4f4" stroke-width="3"><title>SRDF: 2,670,750 samples (31.23%)</title></path>
+<path d="M260 185 L110.431 196.367 A150 150 0 0 1 196.928 48.905 Z" fill="#84afc8" stroke="#f4f4f4" stroke-width="3"><title>LLaVA-Video: 1,650,547 samples (19.30%)</title></path>
+<path d="M260 185 L196.928 48.905 A150 150 0 0 1 260.000 35.000 Z" fill="#becfda" stroke="#f4f4f4" stroke-width="3"><title>VSI: 590,667 samples (6.91%)</title></path>
+<path d="M293.39 44.92 L297.56 27.41 L418 27.41" fill="none" stroke="#e6a1b8" stroke-width="1.8"/><text x="424" y="22.41" text-anchor="start">R2R</text><text class="share" x="424" y="41.41" text-anchor="start">7.45%</text>
+<path d="M392.13 127.76 L408.65 120.60 L418 120.60" fill="none" stroke="#bd6a97" stroke-width="1.8"/><text x="424" y="115.60" text-anchor="start">RxR</text><text class="share" x="424" y="134.60" text-anchor="start">22.09%</text>
+<path d="M389.38 248.22 L405.55 256.13 L418 256.13" fill="none" stroke="#eac4d5" stroke-width="1.8"/><text x="424" y="251.13" text-anchor="start">Kujiale</text><text class="share" x="424" y="270.13" text-anchor="start">5.39%</text>
+<path d="M353.55 294.48 L365.24 308.16 L418 308.16" fill="none" stroke="#e8ac96" stroke-width="1.8"/><text x="424" y="303.16" text-anchor="start">SAGE</text><text class="share" x="424" y="322.16" text-anchor="start">7.63%</text>
+<path d="M189.22 310.41 L180.38 326.08 L102 326.08" fill="none" stroke="#7e2553" stroke-width="1.8"/><text x="96" y="321.08" text-anchor="end">SRDF</text><text class="share" x="96" y="340.08" text-anchor="end">31.23%</text>
+<path d="M135.79 112.14 L120.26 103.04 L102 103.04" fill="none" stroke="#84afc8" stroke-width="1.8"/><text x="96" y="98.04" text-anchor="end">LLaVA-Video</text><text class="share" x="96" y="117.04" text-anchor="end">19.30%</text>
+<path d="M229.00 44.38 L225.12 26.80 L102 27.00" fill="none" stroke="#becfda" stroke-width="1.8"/><text x="96" y="22.00" text-anchor="end">VSI</text><text class="share" x="96" y="41.00" text-anchor="end">6.91%</text>
+</svg>
