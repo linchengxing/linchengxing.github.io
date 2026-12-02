@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240" role="img"><title>PM-MAE 下游分类效果</title><style>text{font-family:"Courier New","PingFang SC","Microsoft YaHei",sans-serif;fill:#1a1c2c}.bold{font-weight:bold}.accent{fill:#7e2553;font-weight:bold}</style><rect width="100%" height="100%" fill="white"/>
+<rect x="286" y="96" width="1305" height="1015" fill="#f4f4f4"/>
+<text x="286" y="44" font-size="46" text-anchor="start" class="bold" >下游分类效果</text>
+<circle cx="345" cy="121" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<text x="400" y="132" font-size="34" text-anchor="start" class="" >Point-MAE</text>
+<rect x="647" y="106" width="30" height="30" fill="#ff77a8" stroke="#1a1c2c" stroke-width="4"/>
+<text x="719" y="132" font-size="34" text-anchor="start" class="" >PM-MAE</text>
+<path d="M286.0 96L286.0 1111" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M286.0 1111L286.0 1121" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="286.0" y="1155" font-size="32" text-anchor="middle" class="" >82</text>
+<path d="M523.2727272727273 96L523.2727272727273 1111" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M523.2727272727273 1111L523.2727272727273 1121" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="523.2727272727273" y="1155" font-size="32" text-anchor="middle" class="" >85</text>
+<path d="M760.5454545454545 96L760.5454545454545 1111" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M760.5454545454545 1111L760.5454545454545 1121" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="760.5454545454545" y="1155" font-size="32" text-anchor="middle" class="" >88</text>
+<path d="M997.8181818181818 96L997.8181818181818 1111" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M997.8181818181818 1111L997.8181818181818 1121" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="997.8181818181818" y="1155" font-size="32" text-anchor="middle" class="" >91</text>
+<path d="M1235.090909090909 96L1235.090909090909 1111" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M1235.090909090909 1111L1235.090909090909 1121" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="1235.090909090909" y="1155" font-size="32" text-anchor="middle" class="" >94</text>
+<path d="M1472.3636363636363 96L1472.3636363636363 1111" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M1472.3636363636363 1111L1472.3636363636363 1121" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="1472.3636363636363" y="1155" font-size="32" text-anchor="middle" class="" >97</text>
+<path d="M286 96L286 1111" fill="none" stroke="#1a1c2c" stroke-width="5"/>
+<path d="M286 1111L1591 1111" fill="none" stroke="#1a1c2c" stroke-width="5"/>
+<text x="1510" y="166" font-size="28" text-anchor="end" class="" >提升（百分点）</text>
+<text x="950" y="1220" font-size="32" text-anchor="middle" class="" >微调后分类准确率（%）↑</text>
+<text x="250" y="290" font-size="32" text-anchor="end" class="" >ScanObjectNN</text>
+<text x="250" y="330" font-size="32" text-anchor="end" class="" >OBJ-BG</text>
+<path d="M920.3090909090906 296L1205.8272727272724 296" fill="none" stroke="#d0d0da" stroke-width="10"/>
+<circle cx="920.3090909090906" cy="296" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<rect x="1190.8272727272724" y="281" width="30" height="30" fill="#ff77a8" stroke="#1a1c2c" stroke-width="4"/>
+<text x="904.3090909090906" y="258" font-size="34" text-anchor="end" class="" >90.02</text>
+<text x="1221.8272727272724" y="258" font-size="34" text-anchor="start" class="accent" >93.63</text>
+<text x="1480" y="308" font-size="34" text-anchor="end" class="accent" >+3.61</text>
+<text x="250" y="523" font-size="32" text-anchor="end" class="" >ScanObjectNN</text>
+<text x="250" y="563" font-size="32" text-anchor="end" class="" >OBJ-ONLY</text>
+<path d="M783.4818181818187 529L1124.363636363636 529" fill="none" stroke="#d0d0da" stroke-width="10"/>
+<circle cx="783.4818181818187" cy="529" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<rect x="1109.363636363636" y="514" width="30" height="30" fill="#ff77a8" stroke="#1a1c2c" stroke-width="4"/>
+<text x="767.4818181818187" y="491" font-size="34" text-anchor="end" class="" >88.29</text>
+<text x="1140.363636363636" y="491" font-size="34" text-anchor="start" class="accent" >92.60</text>
+<text x="1480" y="541" font-size="34" text-anchor="end" class="accent" >+4.31</text>
+<text x="250" y="756" font-size="32" text-anchor="end" class="" >ScanObjectNN</text>
+<text x="250" y="796" font-size="32" text-anchor="end" class="" >PB-T50-RS</text>
+<path d="M537.5090909090915 762L905.281818181818 762" fill="none" stroke="#d0d0da" stroke-width="10"/>
+<circle cx="537.5090909090915" cy="762" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<rect x="890.281818181818" y="747" width="30" height="30" fill="#ff77a8" stroke="#1a1c2c" stroke-width="4"/>
+<text x="521.5090909090915" y="724" font-size="34" text-anchor="end" class="" >85.18</text>
+<text x="921.281818181818" y="724" font-size="34" text-anchor="start" class="accent" >89.83</text>
+<text x="1480" y="774" font-size="34" text-anchor="end" class="accent" >+4.65</text>
+<text x="250" y="1008" font-size="32" text-anchor="end" class="" >ModelNet40</text>
+<path d="M1219.272727272727 996L1235.090909090909 996" fill="none" stroke="#d0d0da" stroke-width="10"/>
+<circle cx="1219.272727272727" cy="996" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<rect x="1220.090909090909" y="981" width="30" height="30" fill="#ff77a8" stroke="#1a1c2c" stroke-width="4"/>
+<text x="1203.272727272727" y="958" font-size="34" text-anchor="end" class="" >93.80</text>
+<text x="1251.090909090909" y="958" font-size="34" text-anchor="start" class="accent" >94.00</text>
+<text x="1480" y="1008" font-size="34" text-anchor="end" class="accent" >+0.20</text>
+</svg>

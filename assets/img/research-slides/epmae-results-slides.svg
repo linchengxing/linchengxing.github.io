@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img"><title>EP-MAE 预训练耗时与下游准确率</title><style>text{font-family:"Courier New","PingFang SC","Microsoft YaHei",sans-serif;fill:#1a1c2c}.bold{font-weight:bold}.accent{fill:#7e2553;font-weight:bold}</style><rect width="100%" height="100%" fill="white"/>
+<text x="150" y="37" font-size="40" text-anchor="start" class="bold" >ModelNet40</text>
+<rect x="150" y="65" width="1340" height="330" fill="#f4f4f4"/>
+<path d="M150.0 65L150.0 395" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M150.0 395L150.0 405" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="150.0" y="440" font-size="32" text-anchor="middle" class="" >0</text>
+<path d="M454.54545454545456 65L454.54545454545456 395" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M454.54545454545456 395L454.54545454545456 405" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="454.54545454545456" y="440" font-size="32" text-anchor="middle" class="" >10</text>
+<path d="M759.0909090909091 65L759.0909090909091 395" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M759.0909090909091 395L759.0909090909091 405" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="759.0909090909091" y="440" font-size="32" text-anchor="middle" class="" >20</text>
+<path d="M1063.6363636363635 65L1063.6363636363635 395" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M1063.6363636363635 395L1063.6363636363635 405" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="1063.6363636363635" y="440" font-size="32" text-anchor="middle" class="" >30</text>
+<path d="M1368.1818181818182 65L1368.1818181818182 395" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M1368.1818181818182 395L1368.1818181818182 405" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="1368.1818181818182" y="440" font-size="32" text-anchor="middle" class="" >40</text>
+<path d="M150 395.0L1490 395.0" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M140 395.0L150 395.0" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="130" y="405.0" font-size="32" text-anchor="end" class="" >92.5</text>
+<path d="M150 268.07692307692275L1490 268.07692307692275" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M140 268.07692307692275L150 268.07692307692275" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="130" y="278.07692307692275" font-size="32" text-anchor="end" class="" >93</text>
+<path d="M150 141.15384615384562L1490 141.15384615384562" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M140 141.15384615384562L150 141.15384615384562" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="130" y="151.15384615384562" font-size="32" text-anchor="end" class="" >93.5</text>
+<path d="M150 65L150 395" fill="none" stroke="#1a1c2c" stroke-width="5"/>
+<path d="M150 395L1490 395" fill="none" stroke="#1a1c2c" stroke-width="5"/>
+<text x="820" y="485" font-size="32" text-anchor="middle" class="" >预训练耗时（小时）↓</text>
+<text x="32" y="230" font-size="32" text-anchor="middle" class="" transform="rotate(-90 32 230)">准确率（%）↑</text>
+<circle cx="879.0818181818181" cy="344.2307692307684" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<text x="904.0818181818181" y="290.2307692307684" font-size="28" text-anchor="start" class="" >Point-BERT</text>
+<text x="904.0818181818181" y="324.2307692307684" font-size="28" text-anchor="start" class="" >23.94 小时 / 92.7%</text>
+<circle cx="605.9045454545455" cy="217.3076923076912" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<text x="629.9045454545455" y="163.3076923076912" font-size="28" text-anchor="start" class="" >Point-MAE</text>
+<text x="629.9045454545455" y="197.3076923076912" font-size="28" text-anchor="start" class="" >14.97 小时 / 93.2%</text>
+<circle cx="1152.8681818181817" cy="166.53846153845961" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<text x="1177.8681818181817" y="166.53846153845961" font-size="28" text-anchor="start" class="" >Point-M2AE</text>
+<text x="1177.8681818181817" y="200.53846153845961" font-size="28" text-anchor="start" class="" >32.93 小时 / 93.4%</text>
+<rect x="247.07272727272726" y="126.15384615384562" width="30" height="30" fill="#ff77a8" stroke="#1a1c2c" stroke-width="4"/>
+<text x="290.07272727272726" y="184.15384615384562" font-size="28" text-anchor="start" class="accent" >EP-MAE</text>
+<text x="290.07272727272726" y="218.15384615384562" font-size="28" text-anchor="start" class="accent" >3.68 小时 / 93.5%</text>
+<text x="150" y="537" font-size="40" text-anchor="start" class="bold" >ScanObjectNN / OBJ-BG</text>
+<rect x="150" y="565" width="1340" height="330" fill="#f4f4f4"/>
+<path d="M150.0 565L150.0 895" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M150.0 895L150.0 905" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="150.0" y="940" font-size="32" text-anchor="middle" class="" >0</text>
+<path d="M454.54545454545456 565L454.54545454545456 895" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M454.54545454545456 895L454.54545454545456 905" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="454.54545454545456" y="940" font-size="32" text-anchor="middle" class="" >10</text>
+<path d="M759.0909090909091 565L759.0909090909091 895" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M759.0909090909091 895L759.0909090909091 905" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="759.0909090909091" y="940" font-size="32" text-anchor="middle" class="" >20</text>
+<path d="M1063.6363636363635 565L1063.6363636363635 895" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M1063.6363636363635 895L1063.6363636363635 905" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="1063.6363636363635" y="940" font-size="32" text-anchor="middle" class="" >30</text>
+<path d="M1368.1818181818182 565L1368.1818181818182 895" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M1368.1818181818182 895L1368.1818181818182 905" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="1368.1818181818182" y="940" font-size="32" text-anchor="middle" class="" >40</text>
+<path d="M150 820.0000000000001L1490 820.0000000000001" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M140 820.0000000000001L150 820.0000000000001" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="130" y="830.0000000000001" font-size="32" text-anchor="end" class="" >93</text>
+<path d="M150 670.0000000000003L1490 670.0000000000003" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<path d="M140 670.0000000000003L150 670.0000000000003" fill="none" stroke="#1a1c2c" stroke-width="2"/>
+<text x="130" y="680.0000000000003" font-size="32" text-anchor="end" class="" >94</text>
+<path d="M150 565L150 895" fill="none" stroke="#1a1c2c" stroke-width="5"/>
+<path d="M150 895L1490 895" fill="none" stroke="#1a1c2c" stroke-width="5"/>
+<text x="820" y="985" font-size="32" text-anchor="middle" class="" >预训练耗时（小时）↓</text>
+<text x="32" y="730" font-size="32" text-anchor="middle" class="" transform="rotate(-90 32 730)">准确率（%）↑</text>
+<circle cx="605.9045454545455" cy="834.9999999999992" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<text x="629.9045454545455" y="780.9999999999992" font-size="28" text-anchor="start" class="" >Point-MAE</text>
+<text x="629.9045454545455" y="814.9999999999992" font-size="28" text-anchor="start" class="" >14.97 小时 / 92.9%</text>
+<circle cx="906.7954545454546" cy="775.0000000000006" r="13" fill="#8b8b99" stroke="#1a1c2c" stroke-width="4"/>
+<text x="931.7954545454546" y="721.0000000000006" font-size="28" text-anchor="start" class="" >PointDif</text>
+<text x="931.7954545454546" y="755.0000000000006" font-size="28" text-anchor="start" class="" >24.85 小时 / 93.3%</text>
+<rect x="247.07272727272726" y="610.0000000000008" width="30" height="30" fill="#ff77a8" stroke="#1a1c2c" stroke-width="4"/>
+<text x="290.07272727272726" y="668.0000000000008" font-size="28" text-anchor="start" class="accent" >EP-MAE</text>
+<text x="290.07272727272726" y="702.0000000000008" font-size="28" text-anchor="start" class="accent" >3.68 小时 / 94.3%</text>
+</svg>
