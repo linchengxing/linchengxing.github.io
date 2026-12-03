@@ -214,6 +214,7 @@ pages:
       columns: ["Task", "Gain ↑"]
 
   - id: deformpic
+    cols: "1.52fr 0.88fr"
     image: /assets/img/research-slides/deformpic-framework.png
     width: 1134
     height: 542
@@ -221,69 +222,65 @@ pages:
     zh:
       title: DeformPIC：基于形变的点云上下文学习
       venue: CVPR 2026
-      subtitle: 示例条件化的显式几何形变消除 MPM 训练-推理目标失配，计算量由 11.31G 降至 4.87G FLOPs
+      subtitle: 以示例条件化的显式几何形变替代无几何先验的掩码点云建模（MPM）
       alt: DeformPIC 解耦双网络架构：DEN 提取任务表征，DTN 经 AdaLN-Zero 调制对查询点云执行端到端形变。
-      caption: DEN 提取动态任务表征，经 AdaLN-Zero 调制 DTN 对查询点云执行端到端形变
+      caption: DeformPIC 解耦双网络架构（DEN + DTN）
+      points:
+        - title: 消除训练-推理目标失配
+          text: 摒弃目标随机掩码，直接对查询点云执行端到端几何形变，保持训练与推理目标完全一致。
+        - title: DEN + DTN 解耦设计
+          text: DEN 从示例对提取动态任务 token，经 AdaLN-Zero 逐层调制 DTN 实现显式几何迁移。
+        - title: 算力减半（4.87G FLOPs）
+          text: 同等参数量（29.8M）下计算量较 PIC-Cat（11.31G）降低超过 50%。
     en:
       title: "DeformPIC: Deformation-Based Point Cloud ICL"
       venue: CVPR 2026
-      subtitle: Prompt-conditioned deformation aligns train–test objectives and cuts FLOPs from 11.31G to 4.87G
+      subtitle: Replacing geometry-free masked modeling with prompt-conditioned geometric deformation
       alt: DeformPIC architecture with DEN extracting a task token and DTN applying AdaLN-Zero modulated deformation.
-      caption: DEN extracts a dynamic task token, modulating DTN via AdaLN-Zero to deform the query directly
+      caption: Decoupled DEN + DTN architecture of DeformPIC
+      points:
+        - title: Unified Train–Test Objective
+          text: Eliminates random target masking by directly deforming the query point cloud in both training and inference.
+        - title: Decoupled DEN & DTN
+          text: DEN extracts a dynamic task token from the prompt pair to modulate DTN via AdaLN-Zero layers.
+        - title: 2× Higher Efficiency
+          text: Cuts compute from 11.31G (PIC-Cat) to 4.87G FLOPs at matched model capacity (29.8M params).
 
   - id: deformpic-results
-    cols: "1fr 1.15fr"
-    image: /assets/img/research-slides/deformpic-registration.png
-    width: 1080
-    height: 384
-    table:
-      - name: Point-MAE
-        meta: ECCV'22
-        cells: ["6.0", "5.6", "14.5", "26.1"]
-      - name: PIC-Cat
-        meta: NeurIPS'23
-        cells: ["4.3", "5.3", "14.1", "20.2"]
-      - name: PIC-Sep
-        meta: NeurIPS'23
-        cells: ["4.7", "7.6", "10.3", "9.0"]
-      - name: PIC-S-Sep
-        meta: "2024"
-        cells: ["5.1", "12.0", "6.7", "—"]
-      - name: DeformPIC
-        meta: Ours
-        highlight: true
-        cells: ["2.7", "3.5", "2.0", "2.0"]
+    cols: "1.85fr 0.80fr"
+    images:
+      - src: /assets/img/research-slides/deformation-results.png
+        width: 1786
+        height: 964
+      - src: /assets/img/research-slides/deformation-benchmark-results.png
+        width: 676
+        height: 848
     link: https://arxiv.org/abs/2604.02845
     zh:
       title: DeformPIC：域内与零样本跨分布评测
       venue: CVPR 2026
-      subtitle: ShapeNet 域内与 ScanObjectNN 零样本跨域均优于现有 MPM-ICL，配准误差降低 70%（6.7 → 2.0）
-      alt: 大角度配准定性对比：查询输入、DeformPIC 输出与真值。
-      figure_labels:
-        - Input
-        - DeformPIC
-        - Ground Truth
-      caption: 大角度点云配准定性对比
-      table_title: ShapeNet & ScanObjectNN OOD · CD (×1000, ↓)
-      columns: ["Method", "Rec.", "Den.", "Reg.", "OOD Reg."]
+      subtitle: ShapeNet 全难度与 ScanObjectNN 零样本跨域均显著领先 MPM-ICL，配准误差降低 70%（6.7 → 2.0）
+      images:
+        - caption: 四大任务定性对比（去噪、重建、配准、部件分割）
+        - caption: ShapeNet 雷达图与 ScanObjectNN OOD 对比（↓）
     en:
       title: "DeformPIC: In-Domain & Zero-Shot OOD Results"
       venue: CVPR 2026
-      subtitle: Outperforms MPM-ICL on ShapeNet and zero-shot ScanObjectNN, cutting registration CD by 70%
-      alt: Qualitative registration comparison showing Input, DeformPIC, and Ground Truth.
-      figure_labels:
-        - Input
-        - DeformPIC
-        - Ground Truth
-      caption: Large-angle registration qualitative comparison
-      table_title: ShapeNet & ScanObjectNN OOD · CD (×1000, ↓)
-      columns: ["Method", "Rec.", "Den.", "Reg.", "OOD Reg."]
+      subtitle: Outperforms MPM-ICL across ShapeNet L1–L5 and zero-shot ScanObjectNN, cutting registration CD by 70%
+      images:
+        - caption: Qualitative comparison across 4 tasks (Denoising, Recon, Reg, Part Seg)
+        - caption: ShapeNet L1–L5 radar plot & ScanObjectNN OOD bars (↓)
 
   - id: tetris
-    cols: "1.25fr 0.95fr"
-    image: /assets/img/research-slides/tetris-method.png
-    width: 1148
-    height: 356
+    cols: "1.22fr 0.92fr"
+    banner:
+      src: /assets/img/research-slides/tetris-method.png
+      width: 1148
+      height: 356
+    secondary_image:
+      src: /assets/img/research-slides/tetris-results.png
+      width: 1407
+      height: 1047
     table:
       - name: Identity
         meta: "—"
@@ -306,18 +303,18 @@ pages:
       title: TETRIS：自监督点云任务表征学习
       venue: CVPR 2027 Under Review
       subtitle: 打破固定任务集上的识别捷径，在线算子组合自监督将 PIC-Bench 未见任务误差由 31.6 降至 8.7
-      alt: 对比现有任务识别捷径与在线组合原子几何算子构建自监督任务表征。
-      caption: 2–5 个原子几何算子在线组合构建自监督任务表征空间
+      banner_caption: 在线组合 2–5 个原子几何算子构造自监督任务信号，学习连续可泛化的任务表征
       table_title: PIC-Bench 未见任务泛化 · CD (×1000, ↓)
       columns: ["Method", "Det.", "Amb.", "Overall"]
+      secondary_caption: 原子与组合任务表征的 t-SNE 分布可视化
     en:
       title: "TETRIS: Self-Supervised Task Representations"
       venue: CVPR 2027 Under Review
       subtitle: Breaking task-recognition shortcuts via compositional self-supervision (PIC-Bench CD 31.6 → 8.7)
-      alt: Contrasting task-recognition shortcuts with online atomic operator composition for task representation learning.
-      caption: Online composition of 2–5 atomic operators for task representations
+      banner_caption: Online composition of 2–5 atomic operators self-supervises a continuous task representation space
       table_title: PIC-Bench Unseen-Task · CD (×1000, ↓)
       columns: ["Method", "Det.", "Amb.", "Overall"]
+      secondary_caption: t-SNE visualization of atomic & compositional task embeddings
 
   - id: part2-arc
     zh:

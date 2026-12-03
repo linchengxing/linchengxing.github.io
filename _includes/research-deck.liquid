@@ -95,7 +95,51 @@
       </header>
 
       <div class="slide-body">
-        {% if slide.images %}
+        {% if slide.banner %}
+          <div class="banner-split">
+            <figure class="clean-figure banner-figure">
+              <a href="{{ slide.banner.src | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.banner_caption | default: copy.title | escape }}">
+                <img src="{{ slide.banner.src | relative_url }}" width="{{ slide.banner.width }}" height="{{ slide.banner.height }}" alt="{{ copy.banner_alt | default: copy.banner_caption | escape }}">
+              </a>
+              {% if copy.banner_caption %}<figcaption>{{ copy.banner_caption }}</figcaption>{% endif %}
+            </figure>
+
+            <div class="banner-bottom" style="--bottom-cols: {{ slide.cols | default: '1.2fr 0.9fr' }};">
+              {% if slide.table %}
+                <div class="booktabs-wrap">
+                  <table class="booktabs">
+                    {% if copy.table_title %}<caption>{{ copy.table_title }}</caption>{% endif %}
+                    <thead>
+                      <tr>{% for col in copy.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr>
+                    </thead>
+                    <tbody>
+                      {% for row in slide.table %}
+                        {% assign row_name = row.name %}
+                        {% if language == 'en' and row.name_en %}{% assign row_name = row.name_en %}{% endif %}
+                        {% assign row_cells = row.cells %}
+                        {% if language == 'en' and row.cells_en %}{% assign row_cells = row.cells_en %}{% endif %}
+                        <tr{% if row.highlight %} class="row-ours"{% endif %}>
+                          <th scope="row">{{ row_name }}{% if row.meta %} <span class="row-meta">{{ row.meta }}</span>{% endif %}</th>
+                          {% for cell in row_cells %}<td>{{ cell }}</td>{% endfor %}
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% endif %}
+
+              {% if slide.secondary_image %}
+                <figure class="clean-figure secondary-figure">
+                  <a href="{{ slide.secondary_image.src | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.secondary_caption | default: copy.title | escape }}">
+                    <img src="{{ slide.secondary_image.src | relative_url }}" width="{{ slide.secondary_image.width }}" height="{{ slide.secondary_image.height }}" alt="{{ copy.secondary_alt | default: copy.secondary_caption | escape }}">
+                  </a>
+                  {% if copy.secondary_caption %}<figcaption>{{ copy.secondary_caption }}</figcaption>{% endif %}
+                </figure>
+              {% endif %}
+            </div>
+          </div>
+
+        {% elsif slide.images %}
           <div class="figure-pair" style="--pair-cols: {{ slide.cols | default: '1.25fr 1fr' }};">
             {% for img in slide.images %}
               {% assign img_copy = copy.images[forloop.index0] %}
@@ -108,6 +152,24 @@
                 {% if img_copy.caption %}<figcaption>{{ img_copy.caption }}</figcaption>{% endif %}
               </figure>
             {% endfor %}
+          </div>
+
+        {% elsif slide.image and copy.points %}
+          <div class="figure-points-split" style="--split-cols: {{ slide.cols | default: '1.5fr 0.9fr' }};">
+            <figure class="clean-figure">
+              <a href="{{ slide.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.caption | default: copy.title | escape }}">
+                <img src="{{ slide.image | relative_url }}" width="{{ slide.width }}" height="{{ slide.height }}" alt="{{ copy.alt | escape }}">
+              </a>
+              {% if copy.caption %}<figcaption>{{ copy.caption }}</figcaption>{% endif %}
+            </figure>
+            <ul class="clean-points">
+              {% for pt in copy.points %}
+                <li>
+                  <h3>{{ pt.title }}</h3>
+                  <p>{{ pt.text }}</p>
+                </li>
+              {% endfor %}
+            </ul>
           </div>
 
         {% elsif slide.table and slide.image %}
