@@ -96,7 +96,7 @@
 
       <div class="slide-body">
         {% if slide.banner %}
-          <div class="banner-split">
+          <div class="banner-split"{% if slide.banner_max_h or slide.secondary_max_h %} style="{% if slide.banner_max_h %}--banner-h: {{ slide.banner_max_h }};{% endif %}{% if slide.secondary_max_h %}--secondary-h: {{ slide.secondary_max_h }};{% endif %}"{% endif %}>
             <figure class="clean-figure banner-figure">
               <a href="{{ slide.banner.src | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.banner_caption | default: copy.title | escape }}">
                 <img src="{{ slide.banner.src | relative_url }}" width="{{ slide.banner.width }}" height="{{ slide.banner.height }}" alt="{{ copy.banner_alt | default: copy.banner_caption | escape }}">
@@ -136,6 +136,17 @@
                   {% if copy.secondary_caption %}<figcaption>{{ copy.secondary_caption }}</figcaption>{% endif %}
                 </figure>
               {% endif %}
+
+              {% if copy.points %}
+                <ul class="clean-points">
+                  {% for pt in copy.points %}
+                    <li>
+                      <h3>{{ pt.title }}</h3>
+                      <p>{{ pt.text }}</p>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
             </div>
           </div>
 
@@ -170,6 +181,36 @@
                 </li>
               {% endfor %}
             </ul>
+          </div>
+
+        {% elsif slide.layout == 'table-stack' and slide.table and slide.image %}
+          <div class="table-figure-stack">
+            <div class="booktabs-wrap booktabs-full">
+              <table class="booktabs booktabs-compact">
+                {% if copy.table_title %}<caption>{{ copy.table_title }}</caption>{% endif %}
+                <thead>
+                  <tr>{% for col in copy.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr>
+                </thead>
+                <tbody>
+                  {% for row in slide.table %}
+                    {% assign row_name = row.name %}
+                    {% if language == 'en' and row.name_en %}{% assign row_name = row.name_en %}{% endif %}
+                    {% assign row_cells = row.cells %}
+                    {% if language == 'en' and row.cells_en %}{% assign row_cells = row.cells_en %}{% endif %}
+                    <tr{% if row.highlight %} class="row-ours"{% endif %}>
+                      <th scope="row">{{ row_name }}{% if row.meta %} <span class="row-meta">{{ row.meta }}</span>{% endif %}</th>
+                      {% for cell in row_cells %}<td>{{ cell }}</td>{% endfor %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <figure class="clean-figure stack-figure"{% if slide.image_max_h %} style="--stack-img-h: {{ slide.image_max_h }};"{% endif %}>
+              <a href="{{ slide.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.caption | default: copy.title | escape }}">
+                <img src="{{ slide.image | relative_url }}" width="{{ slide.width }}" height="{{ slide.height }}" alt="{{ copy.alt | default: copy.caption | escape }}">
+              </a>
+              {% if copy.caption %}<figcaption>{{ copy.caption }}</figcaption>{% endif %}
+            </figure>
           </div>
 
         {% elsif slide.table and slide.image %}

@@ -272,49 +272,91 @@ pages:
         - caption: ShapeNet L1–L5 radar plot & ScanObjectNN OOD bars (↓)
 
   - id: tetris
-    cols: "1.22fr 0.92fr"
+    cols: "0.94fr 1.06fr"
+    banner_max_h: "15.8cqw"
+    secondary_max_h: "17.2cqw"
     banner:
-      src: /assets/img/research-slides/tetris-method.png
-      width: 1148
-      height: 356
+      src: /assets/img/research-slides/tetris-motivation.png
+      width: 2037
+      height: 622
     secondary_image:
-      src: /assets/img/research-slides/tetris-results.png
-      width: 1407
-      height: 1047
-    table:
-      - name: Identity
-        meta: "—"
-        cells: ["18.4", "38.8", "26.6"]
-      - name: PIC-Cat
-        meta: ShapeNet
-        cells: ["30.9", "46.8", "37.3"]
-      - name: DeformPIC*
-        meta: ShapeNet
-        cells: ["24.9", "41.6", "31.6"]
-      - name: TETRIS
-        meta: ShapeNet
-        highlight: true
-        cells: ["8.3", "12.4", "9.9"]
-      - name: TETRIS
-        meta: OpenShape
-        highlight: true
-        cells: ["7.4", "10.7", "8.7"]
+      src: /assets/img/research-slides/tetris-pipeline.png
+      width: 1282
+      height: 783
     zh:
-      title: TETRIS：自监督点云任务表征学习
+      title: "TETRIS：自监督点云任务表征学习"
       venue: CVPR 2027 Under Review
-      subtitle: 打破固定任务集上的识别捷径，在线算子组合自监督将 PIC-Bench 未见任务误差由 31.6 降至 8.7
-      banner_caption: 在线组合 2–5 个原子几何算子构造自监督任务信号，学习连续可泛化的任务表征
-      table_title: PIC-Bench 未见任务泛化 · CD (×1000, ↓)
-      columns: ["Method", "Det.", "Amb.", "Overall"]
-      secondary_caption: 原子与组合任务表征的 t-SNE 分布可视化
+      subtitle: "打破固定任务集上的识别捷径，通过在线组合原子几何算子实现跨对象自监督任务表征学习"
+      banner_alt: "现有固定任务 ICL 协议容易退化为任务识别捷径，TETRIS 通过在线组合原子算子构造自监督任务分布。"
+      banner_caption: "动机对比：现有协议受限于任务识别捷径（左） vs. TETRIS 组合式自监督任务表征学习（右）"
+      secondary_alt: "TETRIS 训练流水线：从原子算子库采样组合共享任务，经 Task Encoder 与 Predictor 以 Chamfer L2 自监督训练。"
+      secondary_caption: "TETRIS 自监督训练流水线（算子组合 + Task Encoder + Predictor）"
+      points:
+        - title: "打破固定任务识别捷径"
+          text: "在线组合 2–5 个参数化原子几何算子构造开放任务分布，避免模型只记忆少量离散任务。"
+        - title: "跨对象解耦任务编码"
+          text: "分别对支持与查询点云施加同一组合任务，使 Task Encoder 提取与对象无关的任务表征。"
+        - title: "无标注点云自监督预训练"
+          text: "仅需干净点云即可端到端优化 Chamfer L2 预测损失，不依赖任何下游任务成对标注。"
     en:
       title: "TETRIS: Self-Supervised Task Representations"
       venue: CVPR 2027 Under Review
-      subtitle: Breaking task-recognition shortcuts via compositional self-supervision (PIC-Bench CD 31.6 → 8.7)
-      banner_caption: Online composition of 2–5 atomic operators self-supervises a continuous task representation space
-      table_title: PIC-Bench Unseen-Task · CD (×1000, ↓)
-      columns: ["Method", "Det.", "Amb.", "Overall"]
-      secondary_caption: t-SNE visualization of atomic & compositional task embeddings
+      subtitle: "Breaking task-recognition shortcuts via online atomic operator composition over unlabeled point clouds"
+      banner_alt: "Comparison of existing fixed-task Point ICL shortcuts versus TETRIS self-supervised compositional task representation learning."
+      banner_caption: "Motivation: fixed-task recognition shortcut (left) vs. TETRIS compositional self-supervision (right)"
+      secondary_alt: "TETRIS pipeline sampling atomic operators for independent support and query objects, trained via Chamfer L2 distance."
+      secondary_caption: "TETRIS pipeline: Task Encoder + Predictor"
+      points:
+        - title: "Breaking Recognition Shortcuts"
+          text: "Composes 2–5 parameterized atomic operators online to span a continuous task space beyond fixed benchmarks."
+        - title: "Cross-Object Task Encoding"
+          text: "Applies each sampled task to independent support and query shapes so the Task Encoder captures pure transforms."
+        - title: "Label-Free Pre-Training"
+          text: "Optimizes the Predictor end-to-end with Chamfer L2 loss using only unlabeled clean point clouds."
+
+  - id: tetris-results
+    layout: table-stack
+    image: /assets/img/research-slides/tetris-adaptation.png
+    width: 2079
+    height: 594
+    image_max_h: "17.5cqw"
+    table:
+      - name: Identity
+        meta: "—"
+        cells: ["7.6", "30.9", "16.7", "51.9", "25.7", "26.6"]
+      - name: PIC-Cat
+        meta: ShapeNet
+        cells: ["29.7", "31.8", "31.3", "53.7", "40.0", "37.3"]
+      - name: DeformPIC
+        meta: ShapeNet
+        cells: ["90.9", "69.3", "87.1", "137.7", "88.5", "94.7"]
+      - name: "DeformPIC*"
+        meta: ShapeNet
+        cells: ["24.4", "25.5", "24.9", "55.4", "27.8", "31.6"]
+      - name: TETRIS
+        meta: ShapeNet
+        highlight: true
+        cells: ["5.4", "9.1", "10.3", "6.8", "18.1", "9.9"]
+      - name: TETRIS
+        meta: OpenShape
+        highlight: true
+        cells: ["5.6", "7.9", "8.8", "4.5", "16.9", "8.7"]
+    zh:
+      title: "TETRIS：未见任务泛化与低标注迁移评测"
+      venue: CVPR 2027 Under Review
+      subtitle: "PIC-Bench 未见任务误差由 31.6 降至 8.7（降低 72%）；仅 1% 下游标注微调即将误差减半（9.8 → 4.9）"
+      table_title: "PIC-Bench 五大未见任务零样本泛化 · CD (×1000, ↓)"
+      columns: ["Method", "SSD", "SCR", "MVM", "RPC", "POR", "Overall"]
+      alt: "TETRIS 任务表征 t-SNE 聚类、下游微调收敛曲线与低标注数据效率对比。"
+      caption: "(a) 原子与组合任务表征 t-SNE；(b) ShapeNet-In-Context 微调收敛（2.3 CD）；(c) 1% / 5% 标注数据效率"
+    en:
+      title: "TETRIS: Unseen-Task Transfer & Label Efficiency"
+      venue: CVPR 2027 Under Review
+      subtitle: "Cuts PIC-Bench unseen-task CD from 31.6 to 8.7 (−72%) and halves fine-tuning error with 1% labels (9.8 → 4.9)"
+      table_title: "PIC-Bench Zero-Shot Unseen-Task Generalization · CD (×1000, ↓)"
+      columns: ["Method", "SSD", "SCR", "MVM", "RPC", "POR", "Overall"]
+      alt: "TETRIS task embedding t-SNE, downstream fine-tuning convergence, and label-efficiency scaling."
+      caption: "(a) Task embedding t-SNE; (b) ShapeNet-In-Context convergence (2.3 CD); (c) 1% / 5% label efficiency"
 
   - id: part2-arc
     zh:
