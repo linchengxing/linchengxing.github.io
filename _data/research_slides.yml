@@ -1,6 +1,5 @@
 pages:
   - id: intro
-    portrait: /assets/img/lcx.jpg
     zh:
       title: 自我介绍
       name: 林程星
@@ -76,7 +75,7 @@ pages:
         - num: "Part II"
           title: 开放世界具身导航
           target: part2-arc
-          text: 从策略表征塑造（GuidedNav）、事件记忆（MemNav）与测试时参数化记忆（NavTTT），走向人形机器人百米室内外实机落地（X-Nav）。
+          text: 从策略表征塑造（GuidedNav）、事件记忆（MemNav）与测试时参数化记忆（NavTTT），拓展至免训练自进化导航 harness（PlayNavigation），并走向人形机器人百米室内外实机落地（X-Nav）。
     en:
       title: Research Overview
       subtitle: From 3D and visual generalization to open-world embodied navigation on humanoids
@@ -88,7 +87,7 @@ pages:
         - num: "Part II"
           title: Open-World Embodied Navigation
           target: part2-arc
-          text: From pre-action representations (GuidedNav), event memory (MemNav), and test-time parametric memory (NavTTT) to humanoid deployment (X-Nav).
+          text: From pre-action representations (GuidedNav), event memory (MemNav), and test-time parametric memory (NavTTT) to a self-evolving game harness (PlayNavigation) and humanoid deployment (X-Nav).
 
   - id: part1-arc
     zh:
@@ -362,7 +361,7 @@ pages:
     zh:
       title: Part II · 开放世界具身导航
       venue: Research Progression
-      subtitle: 从单步表征、长程记忆演化，迈向人形机器人百米室内外系统落地
+      subtitle: 从单步表征、长程记忆演化与免训练自进化导航 harness，迈向人形机器人百米室内外系统落地
       steps:
         - num: "01"
           title: 动作前空间表征（GuidedNav）
@@ -377,13 +376,17 @@ pages:
           target: navttt
           text: 显式缓存仍受限于固定槽位容量 → 分层测试时训练在线更新 Fast Weight 承载长程历史。
         - num: "04"
+          title: 自进化导航 harness（PlayNavigation）
+          target: playnavigation
+          text: 免训练将 VLN 重构为第一人称游戏 harness，由 Designer 与 Playtester 双智能体从零协同演化。
+        - num: "05"
           title: 人形机器人系统落地（X-Nav）
           target: melior-n
           text: 结构化导航目标预测（MELIOR-N）+ 855 万数据与 SFT/RL 训练，仿真 SOTA 并部署灵犀 X2。
     en:
       title: Part II · Open-World Embodied Navigation
       venue: Research Progression
-      subtitle: From pre-action representations and adaptive memory to real-world humanoid deployment
+      subtitle: From pre-action representations, memory, and a self-evolving game harness to humanoid deployment
       steps:
         - num: "01"
           title: Pre-Action Spatial Grounding (GuidedNav)
@@ -398,6 +401,10 @@ pages:
           target: navttt
           text: Explicit pools remain bounded by fixed slots → hierarchical test-time Fast Weight updates.
         - num: "04"
+          title: Self-Evolving Game Harness (PlayNavigation)
+          target: playnavigation
+          text: Recasts VLN as a training-free game harness co-evolved from scratch by Designer and Playtester agents.
+        - num: "05"
           title: Humanoid System Deployment (X-Nav)
           target: melior-n
           text: Structured goal prediction (MELIOR-N), 8.55M SFT + RL pipeline, SOTA simulation & ~100 m Lingxi X2 rollout.
@@ -502,6 +509,23 @@ pages:
       caption: From explicit/token memory to Fast Weight parametric memory
       table_title: R2R-CE & RxR-CE Val-Unseen (%, ↑)
       columns: ["Method", "R2R SR", "SPL", "RxR SR", "SPL"]
+
+  - id: playnavigation
+    image: /assets/img/research-slides/playnavigation-method.png
+    width: 4000
+    height: 1925
+    zh:
+      title: PlayNavigation：自进化导航 harness
+      venue: Ongoing · ACL Draft
+      subtitle: 将 VLN-CE 重构为第一人称游戏 harness（固定引擎 + 可演化设计 D 与策略 P），冻结编码智能体权重，由 Designer–Playtester 双智能体从零协同演化
+      alt: PlayNavigation 总览：冻结编码智能体 π 通过游戏 harness G=(D,P) 在训练集 E_train 上执行在线 rollout 并归档多模态演化树 T；离线阶段由 Game Designer 分支演化机制与 UI，Game Playtester 在优胜构建上提炼技能与攻略，经沙盒验证后回填。
+      caption: 固定 Game Engine、双角色协同演化（私有假设隔离 + 自动裁剪过期策略）与多模态演化树 T（G₀ = (∅, ∅) 起步，经验证门控严格在 E_train 上迭代）
+    en:
+      title: "PlayNavigation: Self-Evolving Game Harness"
+      venue: Ongoing · ACL Draft
+      subtitle: Recasts VLN-CE as a first-person game harness (fixed engine + evolvable D & P) co-evolved from G₀ = (∅, ∅) with frozen coding-agent weights
+      alt: PlayNavigation overview with a frozen coding agent executing online rollouts through harness G=(D,P), archived into evolution tree T, and co-evolved offline by a Game Designer (mechanics and UI) and Game Playtester (skills and playbook) behind a verification gate.
+      caption: Fixed Game Engine, role-separated Designer–Playtester co-evolution (private hypotheses & stale-asset pruning), and evolution tree T on E_train
 
   - id: melior-n
     cols: "1.32fr 0.95fr"
@@ -658,6 +682,9 @@ pages:
         - name: GuidedNav · MemNav · NavTTT
           venue: CVPR 2027 Under Review
           target: guidednav
+        - name: PlayNavigation · 自进化导航 harness
+          venue: Ongoing · ACL Draft
+          target: playnavigation
         - name: X-Nav · MELIOR-N & 灵犀 X2 真机部署
           venue: arXiv:2611.17598
           target: melior-n
@@ -681,6 +708,9 @@ pages:
         - name: GuidedNav · MemNav · NavTTT
           venue: CVPR 2027 Under Review
           target: guidednav
+        - name: PlayNavigation · Self-Evolving Game Harness
+          venue: Ongoing · ACL Draft
+          target: playnavigation
         - name: X-Nav · MELIOR-N & Lingxi X2 Rollout
           venue: arXiv:2611.17598
           target: melior-n
