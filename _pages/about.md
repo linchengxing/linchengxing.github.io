@@ -2,32 +2,36 @@
 layout: academic
 title: about
 permalink: /
+campus: true
 ---
 
-<section class="hero" id="about" aria-labelledby="intro-heading">
-  <img class="portrait" src="{{ '/assets/img/lcx.jpg' | relative_url }}" alt="Chengxing Lin" width="768" height="1024" fetchpriority="high">
-  <div class="hero-copy">
-    <div class="hero-identity">
-      <p class="eyebrow">Agentic AI &amp; Physical AI</p>
-      <h1 id="intro-heading">Chengxing Lin <span lang="zh-Hans">林程星</span></h1>
+<div class="campus-opening">
+  {% include campus.liquid %}
+
+  <section class="campus-intro" aria-labelledby="intro-heading">
+    <h1 id="intro-heading">I study how agents learn to interact in games and in the physical world.</h1>
+    <p>Master’s student at UESTC, working on Agentic AI and Physical AI.</p>
+    <div class="campus-links">
+      <a href="mailto:{{ site.email }}">Email ↗</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
+      <a href="{{ '/assets/pdf/Chengxing_Lin_Resume_EN_ZH.pdf' | relative_url }}">CV ↗</a>
+      <a href="{{ '/slides-zh/' | relative_url }}">Slides ↗</a>
     </div>
-    <p class="hero-role">Master's student at UESTC</p>
-    <nav class="profile-links" aria-label="Contact and profiles">
-      <a href="mailto:{{ site.email }}">Email</a>
-      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
-      <a href="{{ '/assets/pdf/Chengxing_Lin_Resume_EN_ZH.pdf' | relative_url }}" aria-label="CV in English and Chinese">CV</a>
-      <a href="{{ '/slides-zh/' | relative_url }}">Slides</a>
-    </nav>
-    <div class="bio">
-      <p>I am a master's student in Computer Technology at the <a href="https://www.uestc.edu.cn">University of Electronic Science and Technology of China (UESTC)</a>, advised by Prof. Wen Li and Prof. Lixin Duan. I received my bachelor's degree in Computer Science and Technology from <a href="https://www.gdut.edu.cn">Guangdong University of Technology (GDUT)</a>.</p>
-      <p>My current research focuses on <strong>Agentic AI and Physical AI</strong>: how agents can plan, act, reflect, and continually improve across digital and physical environments. I am interested in agents for coding, computer use, and games, and in whether these approaches can transfer to real-world robotics.</p>
-    </div>
+  </section>
+</div>
+
+<section class="campus-about profile-block" id="about" aria-label="Biography">
+  <div class="portrait-frame"><img class="portrait" src="{{ '/assets/img/lcx.jpg' | relative_url }}" alt="Chengxing Lin" width="768" height="1024" loading="lazy"></div>
+  <div class="bio">
+    <p>I am a master's student in Computer Technology at the <a href="https://www.uestc.edu.cn">University of Electronic Science and Technology of China (UESTC)</a>, advised by Prof. Wen Li and Prof. Lixin Duan. I received my bachelor's degree in Computer Science and Technology from <a href="https://www.gdut.edu.cn">Guangdong University of Technology (GDUT)</a>.</p>
+    <p>My current research focuses on <strong>Agentic AI and Physical AI</strong>: how agents can plan, act, reflect, and continually improve across digital and physical environments. I am interested in agents for coding, computer use, and games, and in whether these approaches can transfer to real-world robotics.</p>
   </div>
 </section>
 
-<section class="content-section" id="research" aria-labelledby="research-heading">
+<section class="content-section profile-block" id="interests" aria-labelledby="research-heading">
   <div class="section-heading">
     <h2 id="research-heading">Research interests</h2>
+    <img class="section-art" src="{{ '/assets/img/campus/interests.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
   </div>
   <div class="interest-grid">
     <article class="interest">
@@ -45,13 +49,16 @@ permalink: /
   </div>
 </section>
 
-<section class="content-section" id="publications" aria-label="Research papers">
-  {% include research-list.liquid %}
+<section class="content-section" id="research" aria-label="Research papers">
+  <div id="publications">
+    {% include research-list.liquid %}
+  </div>
 </section>
 
-<section class="content-section" id="experience" aria-labelledby="experience-heading">
+<section class="content-section profile-block" id="experience" aria-labelledby="experience-heading">
   <div class="section-heading">
     <h2 id="experience-heading">Experience</h2>
+    <img class="section-art" src="{{ '/assets/img/campus/experience.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
   </div>
   <div class="timeline">
     <article class="timeline-entry affiliation-entry">
@@ -77,11 +84,12 @@ permalink: /
   </div>
 </section>
 
-<section class="content-section" id="education" aria-labelledby="education-heading">
+<section class="content-section profile-block" id="education" aria-labelledby="education-heading">
   <div class="section-heading">
     <h2 id="education-heading">Education</h2>
+    <img class="section-art" src="{{ '/assets/img/campus/education.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
   </div>
-  <div class="timeline education-list">
+  <div class="timeline">
     <article class="timeline-entry affiliation-entry">
       <p class="timeline-date">Sep 2025 &ndash; Present</p>
       <div class="affiliation">
@@ -105,11 +113,12 @@ permalink: /
   </div>
 </section>
 
-<section class="content-section" id="awards" aria-labelledby="awards-heading">
+<section class="content-section profile-block" id="awards" aria-labelledby="awards-heading">
   <div class="section-heading">
     <h2 id="awards-heading">Honors &amp; awards</h2>
+    <img class="section-art" src="{{ '/assets/img/campus/awards.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
   </div>
-  <div class="timeline education-list">
+  <div class="timeline awards-list">
     <article class="timeline-entry">
       <p class="timeline-date">2026</p>
       <div><h3>National Scholarship for Graduate Students</h3></div>

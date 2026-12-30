@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+---
+{% capture chart %}{% include_relative epmae-results-slides.svg %}{% endcapture %}
+{{ chart
+  | replace: '预训练耗时与下游准确率', 'pretraining time and downstream accuracy'
+  | replace: '预训练耗时（小时）↓', 'Pretraining time (h) ↓'
+  | replace: '准确率（%）↑', 'Accuracy (%) ↑'
+  | replace: ' 小时', ' h'
+}}

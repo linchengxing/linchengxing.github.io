@@ -90,6 +90,7 @@ pages:
           text: From pre-action representations (GuidedNav), event memory (MemNav), and test-time parametric memory (NavTTT) to a self-evolving game harness (PlayNavigation) and humanoid deployment (X-Nav).
 
   - id: part1-arc
+    art: point-clouds
     zh:
       title: Part I · 表征学习与任务泛化
       venue: High-Level Motivation
@@ -124,7 +125,7 @@ pages:
         width: 2840
         height: 1844
       - src: /assets/img/research-slides/pmmae-performance.svg
-        src_en: /assets/img/research-slides/pmmae-performance-en.png
+        src_en: /assets/img/research-slides/pmmae-performance-en.svg
         width: 1600
         height: 1240
     link: https://ieeexplore.ieee.org/document/10538335
@@ -150,7 +151,7 @@ pages:
         width: 1426
         height: 568
       - src: /assets/img/research-slides/epmae-results-slides.svg
-        src_en: /assets/img/research-slides/epmae-results-slides-en.png
+        src_en: /assets/img/research-slides/epmae-results-slides-en.svg
         width: 1500
         height: 1000
     link: https://www.sciencedirect.com/science/article/abs/pii/S0893608026010002
@@ -170,6 +171,7 @@ pages:
         - caption: Pretraining time vs. accuracy on ModelNet40 & ScanObjectNN
 
   - id: pony-distill
+    art: experience
     cols: "1.35fr 0.85fr"
     image: /assets/img/research-slides/ponyai-sequential-distillation.svg
     width: 640
@@ -358,6 +360,7 @@ pages:
       caption: "(a) Task embedding t-SNE; (b) ShapeNet-In-Context convergence (2.3 CD); (c) 1% / 5% label efficiency"
 
   - id: part2-arc
+    art: vln
     zh:
       title: Part II · 开放世界具身导航
       venue: Research Progression
@@ -511,18 +514,19 @@ pages:
       columns: ["Method", "R2R SR", "SPL", "RxR SR", "SPL"]
 
   - id: playnavigation
+    art: playnavigation
     image: /assets/img/research-slides/playnavigation-method.png
     width: 4000
     height: 1925
     zh:
       title: PlayNavigation：自进化导航 harness
-      venue: Ongoing · ACL Draft
+      venue: ACL 2027 Under Review
       subtitle: 将 VLN-CE 重构为第一人称游戏 harness（固定引擎 + 可演化设计 D 与策略 P），冻结编码智能体权重，由 Designer–Playtester 双智能体从零协同演化
       alt: PlayNavigation 总览：冻结编码智能体 π 通过游戏 harness G=(D,P) 在训练集 E_train 上执行在线 rollout 并归档多模态演化树 T；离线阶段由 Game Designer 分支演化机制与 UI，Game Playtester 在优胜构建上提炼技能与攻略，经沙盒验证后回填。
       caption: 固定 Game Engine、双角色协同演化（私有假设隔离 + 自动裁剪过期策略）与多模态演化树 T（G₀ = (∅, ∅) 起步，经验证门控严格在 E_train 上迭代）
     en:
       title: "PlayNavigation: Self-Evolving Game Harness"
-      venue: Ongoing · ACL Draft
+      venue: ACL 2027 Under Review
       subtitle: Recasts VLN-CE as a first-person game harness (fixed engine + evolvable D & P) co-evolved from G₀ = (∅, ∅) with frozen coding-agent weights
       alt: PlayNavigation overview with a frozen coding agent executing online rollouts through harness G=(D,P), archived into evolution tree T, and co-evolved offline by a Game Designer (mechanics and UI) and Game Playtester (skills and playbook) behind a verification gate.
       caption: Fixed Game Engine, role-separated Designer–Playtester co-evolution (private hypotheses & stale-asset pruning), and evolution tree T on E_train
@@ -683,7 +687,7 @@ pages:
           venue: CVPR 2027 Under Review
           target: guidednav
         - name: PlayNavigation · 自进化导航 harness
-          venue: Ongoing · ACL Draft
+          venue: ACL 2027 Under Review
           target: playnavigation
         - name: X-Nav · MELIOR-N & 灵犀 X2 真机部署
           venue: arXiv:2611.17598
@@ -709,7 +713,7 @@ pages:
           venue: CVPR 2027 Under Review
           target: guidednav
         - name: PlayNavigation · Self-Evolving Game Harness
-          venue: Ongoing · ACL Draft
+          venue: ACL 2027 Under Review
           target: playnavigation
         - name: X-Nav · MELIOR-N & Lingxi X2 Rollout
           venue: arXiv:2611.17598

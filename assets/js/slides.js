@@ -1,6 +1,7 @@
 (() => {
   const slides = Array.from(document.querySelectorAll('.slide'));
   const links = Array.from(document.querySelectorAll('.deck-index a'));
+  const guide = document.querySelector('.deck-guide');
   const previous = document.querySelector('#slide-previous');
   const next = document.querySelector('#slide-next');
   const count = document.querySelector('#slide-count');
@@ -29,14 +30,14 @@
     });
     previous.disabled = current === 0;
     next.disabled = current === slides.length - 1;
+    if (guide) guide.style.left = (100 * (current + 0.5) / slides.length) + '%';
     count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     if (language) language.hash = slides[current].id;
     if (updateUrl) {
       history.replaceState(null, '', '#' + slides[current].id);
-      if (stage && stage.getBoundingClientRect().top < 0) {
-        stage.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
     }
+    // A link, a language switch or a swipe may have started low on a long mobile page.
+    if (location.hash !== '#deck') window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   previous.addEventListener('click', () => show(current - 1, true));
@@ -50,10 +51,12 @@
     openAppendix.addEventListener('click', () => appendix.showModal());
   }
   document.addEventListener('keydown', event => {
-    if (appendix && appendix.open) return;
+    if (document.querySelector('dialog[open]')) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target instanceof Element ? event.target : null;
     if (target && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const table = target && target.closest('.booktabs-wrap');
+    if (table && table.scrollWidth > table.clientWidth && event.key.startsWith('Arrow')) return;
     if (event.key === ' ' && target && target.closest('a, button')) return;
     if (['ArrowRight', 'PageDown', ' ', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(event.key)) {
       event.preventDefault();
@@ -66,6 +69,9 @@
   let touchStart = null;
   if (stage) {
     stage.addEventListener('touchstart', event => {
+      touchStart = null;
+      const table = event.target.closest('.booktabs-wrap');
+      if (table && table.scrollWidth > table.clientWidth) return;
       if (event.touches.length === 1) touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
     }, { passive: true });
     stage.addEventListener('touchend', event => {

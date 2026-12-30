@@ -1,36 +1,37 @@
-<div class="section-heading">
-  <h2 id="publications-heading">Publications</h2>
-  {% if page.permalink == '/' %}<a class="section-link" href="{{ '/publications/' | relative_url }}">View research index</a>{% endif %}
-</div>
-<div class="paper-list" aria-labelledby="publications-heading">
-  {% for paper in site.data.research.published %}
-    <article class="paper-entry{% unless paper.preview %} paper-entry--text-only{% endunless %}">
-      {% if paper.preview %}
-        <a class="paper-preview" href="{{ paper.url }}" aria-label="Read {{ paper.title | escape }}">
-          <img src="{{ paper.preview | relative_url }}" alt="Overview of {{ paper.title | escape }}" width="{{ paper.preview_width }}" height="{{ paper.preview_height }}" loading="lazy" decoding="async">
-        </a>
-      {% endif %}
-      <div class="paper-details">
-        <h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
-        <p class="paper-authors">{{ paper.authors | escape | replace: 'Chengxing Lin', '<strong>Chengxing Lin</strong>' }}</p>
-        <p class="paper-venue">{{ paper.venue | escape }} <span class="text-separator">·</span> {{ paper.role | escape }}</p>
-        <div class="paper-links">
-          <a href="{{ paper.url }}">Paper</a>
-          {% if paper.pdf %}<a href="{{ paper.pdf | relative_url }}">PDF</a>{% endif %}
-        </div>
+{% if page.campus %}
+  <div class="section-heading research-heading">
+    <h2 id="publications-heading">Selected research</h2>
+    <a class="section-link" href="{{ '/publications/' | relative_url }}">Research index ↗</a>
+  </div>
+  {% assign papers = site.data.research.published | concat: site.data.research.reports | concat: site.data.research.submitted %}
+  {% for topic in site.data.research.topics %}
+    {% assign featured = papers | where: "topic", topic.id %}
+    <section class="research-topic profile-block" id="{{ topic.id }}" tabindex="-1" aria-labelledby="title-{{ topic.id }}">
+      <div class="topic-heading">
+        {% assign marker = forloop.index | prepend: '0' %}
+        {% include topic-art.liquid art=topic.id label=marker %}
+        <h3 id="title-{{ topic.id }}">{{ topic.title }}</h3>
+        <a href="#top" class="section-link">Back to model ↑</a>
       </div>
-    </article>
+      <div class="paper-list">
+        {% for paper in featured %}{% include paper-entry.liquid %}{% endfor %}
+      </div>
+    </section>
   {% endfor %}
-</div>
+{% else %}
+  <section class="index-group" aria-labelledby="publications-heading">
+    <h2 id="publications-heading">Publications &amp; reports</h2>
+    <div class="paper-list">
+      {% assign published = site.data.research.published | concat: site.data.research.reports %}
+      {% for paper in published %}{% include paper-entry.liquid %}{% endfor %}
+    </div>
+  </section>
+  <section class="index-group" aria-labelledby="in-progress">
+    <h2 id="in-progress">Manuscripts</h2>
+    <div class="paper-list">
+      {% for paper in site.data.research.submitted %}{% include paper-entry.liquid %}{% endfor %}
+    </div>
+  </section>
+{% endif %}
 
-<div class="section-heading manuscript-heading">
-  <h2 id="in-progress">Manuscripts</h2>
-</div>
-<div class="manuscript-list" aria-labelledby="in-progress">
-  {% for paper in site.data.research.submitted %}
-    <article class="manuscript-entry">
-      <h3>{{ paper.title | escape }}</h3>
-      <span>Under review</span>
-    </article>
-  {% endfor %}
-</div>
+{% include figure-viewer.liquid %}

@@ -1,0 +1,31 @@
+<figure class="campus" aria-label="Interactive robot navigation model">
+  <div class="campus-view">
+    <img class="campus-fallback" src="{{ '/assets/img/campus.webp' | relative_url }}" alt="A miniature lab with a point cloud hologram and a courtyard with a robot dog and a game controller." fetchpriority="high">
+    <canvas aria-label="Select the hologram, robot dog or game controller to walk to the corresponding research. Click the floor to walk freely. Drag to orbit, or use the arrow keys to rotate and Enter to change destination." tabindex="0" hidden></canvas>
+    <div class="campus-tools" hidden>
+      <svg class="campus-guide" aria-hidden="true" preserveAspectRatio="none">
+        {% for topic in site.data.research.topics %}<g><path></path><circle r="3"></circle></g>{% endfor %}
+      </svg>
+      {% for topic in site.data.research.topics %}
+        <a class="campus-label" data-place="{{ topic.id }}" href="#{{ topic.id }}" aria-label="Walk to the {{ topic.object }} and view {{ topic.title }} research">0{{ forloop.index }}&nbsp; {{ topic.title }}</a>
+      {% endfor %}
+      <p class="campus-hint"><span>Click</span><span>Tap</span> an object · Drag to rotate</p>
+      <div class="campus-actions">
+        <button data-action="play" aria-label="Pause walk" title="Pause walk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
+        </button>
+        <button data-action="time" aria-label="Night lighting" aria-pressed="false" title="Night lighting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3 9 9 0 1 0 21 14Z"/></svg>
+        </button>
+        <button data-action="reset" aria-label="Reset view and walk" title="Reset view and walk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6m-6 0a9 9 0 1 1 2 8"/></svg>
+        </button>
+        <button data-action="expand" aria-label="Expand model" aria-pressed="false" title="Expand model">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+      <span role="status" class="campus-status"></span>
+    </div>
+  </div>
+</figure>
+<script type="module" src="{{ '/assets/js/campus/main.js' | relative_url }}"></script>

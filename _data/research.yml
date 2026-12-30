@@ -1,5 +1,17 @@
+topics:
+  - id: point-clouds
+    title: Point Clouds Understanding
+    object: hologram
+  - id: vln
+    title: Embodied Navigation
+    object: robot dog
+  - id: playnavigation
+    title: Robot-use Agent
+    object: game controller
+
 published:
   - title: "Deformation-based In-Context Learning for Point Cloud Understanding"
+    topic: point-clouds
     authors: "Chengxing Lin, Jinhong Deng, Yinjie Lei, Wen Li"
     venue: "CVPR 2026"
     role: "First author"
@@ -9,6 +21,7 @@ published:
     preview_width: 900
     preview_height: 413
   - title: "Resource-Efficient Masked Autoencoding Framework for 3D Representation Learning"
+    topic: point-clouds
     authors: "Jian Zhu, Jiale Zhao, Chengxing Lin, Luan Lyu, Ruichu Cai, Xiaohua Ren, Enhua Wu"
     venue: "Neural Networks, 2026"
     role: "Corresponding author"
@@ -17,6 +30,7 @@ published:
     preview_width: 609
     preview_height: 243
   - title: "PatchMixing Masked Autoencoders for 3D Point Cloud Self-Supervised Learning"
+    topic: point-clouds
     authors: "Chengxing Lin, Wenju Xu, Jian Zhu, Yongwei Nie, Ruichu Cai, Xuemiao Xu"
     venue: "IEEE TCSVT, 2024"
     role: "First author"
@@ -25,9 +39,50 @@ published:
     preview_width: 2536
     preview_height: 2576
 
-# Keep submission destinations, author lists and review links out of public data.
+reports:
+  - title: "X-Nav"
+    topic: vln
+    venue: "Technical report"
+    role: "Core contributor"
+    url: "https://arxiv.org/abs/2611.17598"
+    preview: "/assets/img/research-slides/x-nav-mission.jpg"
+    preview_width: 1866
+    preview_height: 1068
+
+# Show the supplied bylines and figures. Omit review copies, submission IDs and venues.
 submitted:
   - title: "TETRIS: Learning Generalizable Task Representations for Point Cloud In-Context Learning"
+    topic: point-clouds
+    authors: "Chengxing Lin, Hengfu Yu, Ting Xie, Jiayu Ren, Lixin Duan, Wen Li"
+    preview: "/assets/img/publication_preview/tetris.webp"
+    preview_alt: "Point cloud support pairs, queries and predicted shapes compared with ground truth."
+    preview_width: 1521
+    preview_height: 954
   - title: "Test-Time Evolution of Parametric Memory for Vision-and-Language Navigation"
-  - title: "GuidedNav: Shaping Vision-Language Navigation Representations through Pre-Action Attention and Spatial Guidance"
+    topic: vln
+    authors: "Xiaoyu Luo, Chengxing Lin, Jiaxin Huang, Jiale Liu, Jingyu Guo, Sirui Chen, Aolin Li, Shaoli Huang, Cheng-zhong Xu, Hui Kong"
+    preview: "/assets/img/publication_preview/navttt.webp"
+    preview_alt: "NavTTT compares explicit, token-based and parametric memory along an indoor route."
+    preview_width: 1482
+    preview_height: 1056
+  - title: "GuidedNav: Grounding Vision-Language Navigation through Attention and Spatial Guidance"
+    topic: vln
+    authors: "Jingyu Guo, Jiaxin Huang, Chengxing Lin, Xiaoyu Luo, Cheng Wen, Shanshan Ye, Tingjin Chu, Shaoli Huang, Mingming Gong"
+    preview: "/assets/img/publication_preview/guidednav.webp"
+    preview_alt: "Subtask, landmark and spatial guidance at three points along an indoor route."
+    preview_width: 1326
+    preview_height: 684
   - title: "MemNav: Event-Augmented Perceptual Memory for Vision-Language Navigation"
+    topic: vln
+    authors: "Jingyu Guo, Jiaxin Huang, Chengxing Lin, Sirui Chen, Xiaoyu Luo, Cheng Wen, Wankou Yang, Tongliang Liu, Shaoli Huang, Mingming Gong"
+    preview: "/assets/img/publication_preview/memnav.webp"
+    preview_alt: "MemNav retrieves earlier observations to identify the third potted plant in a hallway."
+    preview_width: 1494
+    preview_height: 945
+  - title: "PlayNavigation: Self-Evolving Game Harness for Agentic Vision-and-Language Navigation"
+    topic: playnavigation
+    authors: "Chengxing Lin, Ting Xie, Lixin Duan, Wen Li"
+    preview: "/assets/img/publication_preview/playnavigation.webp"
+    preview_alt: "PlayNavigation game mechanics, player strategies and results on two navigation benchmarks."
+    preview_width: 1380
+    preview_height: 717

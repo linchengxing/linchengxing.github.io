@@ -1,0 +1,8 @@
+<dialog class="figure-viewer" aria-labelledby="figure-title">
+  <div class="viewer-heading">
+    <p id="figure-title"></p>
+    <form method="dialog"><button aria-label="{% if page.lang == 'zh-CN' %}关闭大图{% else %}Close figure{% endif %}" autofocus>×</button></form>
+  </div>
+  <div class="viewer-image"><img alt=""></div>
+</dialog>
+<script src="{{ '/assets/js/campus/figures.js' | relative_url }}" defer></script>

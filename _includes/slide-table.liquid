@@ -1,0 +1,42 @@
+{% comment %}The same source cells feed the wide comparison and one table per benchmark on narrow screens.{% endcomment %}
+{% assign columns = copy.columns | shift %}
+{% if include.group %}
+  {% assign columns = columns | slice: include.offset, include.group.span %}
+{% endif %}
+<table class="booktabs{% if include.class %} {{ include.class }}{% endif %}">
+  {% if include.group %}
+    <caption>{{ include.group.label }}</caption>
+  {% elsif copy.table_title %}
+    <caption>{{ copy.table_title }}</caption>
+  {% endif %}
+  <thead>
+    {% if copy.column_groups and include.group == nil %}
+      <tr class="group-header">
+        {% for group in copy.column_groups %}
+          <th scope="colgroup" colspan="{{ group.span }}"{% if group.label != blank %} class="has-group"{% endif %}>{{ group.label }}</th>
+        {% endfor %}
+      </tr>
+    {% endif %}
+    <tr>
+      <th scope="col">{{ copy.columns.first }}</th>
+      {% for col in columns %}<th scope="col">{{ col }}</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in slide.table %}
+      {% assign row_name = row.name %}
+      {% assign row_cells = row.cells %}
+      {% if language == 'en' %}
+        {% assign row_name = row.name_en | default: row_name %}
+        {% assign row_cells = row.cells_en | default: row_cells %}
+      {% endif %}
+      {% if include.group %}
+        {% assign row_cells = row_cells | slice: include.offset, include.group.span %}
+      {% endif %}
+      <tr{% if row.highlight %} class="row-ours"{% endif %}>
+        <th scope="row">{{ row_name }}{% if row.meta %} <span class="row-meta">{{ row.meta }}</span>{% endif %}</th>
+        {% for cell in row_cells %}<td>{{ cell }}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

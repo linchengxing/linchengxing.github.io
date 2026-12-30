@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+{% capture chart %}{% include_relative pmmae-performance.svg %}{% endcapture %}
+{{ chart
+  | replace: '下游分类效果', 'Downstream classification'
+  | replace: '提升（百分点）', 'Gain (pp)'
+  | replace: '微调后分类准确率（%）↑', 'Fine-tuned accuracy (%) ↑'
+}}
