@@ -4,7 +4,7 @@ import { grounds } from "./grounds.js";
 import { labBuilding, storeBuilding } from "./buildings.js";
 import { createExhibits } from "./exhibits.js";
 import { createRobot } from "./robot.js";
-import { outward, homeward, lab, store, perimeter, navigate, distance, mix } from "./paths.js";
+import { outward, homeward, lab, store, perimeter, navigate, distance, mix, height } from "./paths.js";
 
 const el = document.querySelector(".campus");
 const canvas = el.querySelector("canvas");
@@ -153,6 +153,40 @@ function init() {
     zoom = 1,
     expanded = false;
   const clamp = T.MathUtils.clamp;
+  const marker = el.querySelector(".campus-target");
+  // Project the reachable endpoint, including the actual tread height on stairs.
+  function positionMarker() {
+    if (!marker || marker.hidden) return;
+    const [x, z] = walk.at(-1);
+    const point = new T.Vector3(x, height(x, z, true), z).project(camera);
+    const diameter = clamp((0.7 * w) / (camera.right - camera.left), 24, 46);
+    marker.style.left = ((point.x + 1) * w) / 2 + "px";
+    marker.style.top = ((1 - point.y) * h) / 2 + "px";
+    marker.style.width = diameter + "px";
+    marker.style.height = diameter * Math.max(0.4, Math.sin(pitch)) + "px";
+  }
+  function showMarker(show) {
+    if (!marker || (!show && marker.hidden)) return;
+    // A new click replaces any active pulse or arrival fade.
+    for (const animation of marker.getAnimations({ subtree: true })) animation.cancel();
+    marker.hidden = !show;
+    if (!show) return;
+    positionMarker();
+    if (reduce.matches) return;
+    marker.querySelector(".target-pulse").animate(
+      { transform: ["scale(0.55)", "scale(2.25)"], opacity: [1, 0] },
+      { duration: 620, easing: "ease-out" }
+    );
+    marker.querySelector("svg").animate({ translate: ["0 -10px", "0 2px", "0 0"] }, { duration: 320, easing: "ease-out" });
+  }
+  function finishMarker() {
+    if (!marker || marker.hidden) return;
+    const route = walk;
+    const fade = marker.animate({ opacity: [1, 0] }, reduce.matches ? { delay: 650, duration: 0 } : { delay: 80, duration: 220 });
+    fade.onfinish = () => {
+      if (walk === route) marker.hidden = true;
+    };
+  }
   function orient() {
     camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(36);
     camera.lookAt(0, 0, 0);
@@ -168,6 +202,7 @@ function init() {
     camera.top = cy + h / (2 * scale);
     camera.bottom = cy - h / (2 * scale);
     camera.updateProjectionMatrix();
+    positionMarker();
     const frame = view.getBoundingClientRect();
     for (const item of stations) {
       const rect = item.link.getBoundingClientRect(),
@@ -242,13 +277,14 @@ function init() {
       .querySelector("path")
       .setAttribute("d", paused ? "M6 4v16l13-8Z" : "M8 5v14m8-14v14");
   }
-  function plan(points) {
+  function plan(points, mark = false) {
     walk = points;
     segment = 0;
     offset = 0;
     pos = walk[0];
     wait = 0;
     travelSpeed = 1.09;
+    showMarker(mark);
   }
   function reset() {
     defaultView();
@@ -275,7 +311,7 @@ function init() {
     if (next.length < 2) return;
     automatic = false;
     wave = 0;
-    plan(next);
+    plan(next, !item);
     paused = false;
     destination = item;
     hovered = null;
@@ -293,6 +329,7 @@ function init() {
       motion = 0;
       paused = true;
       status.textContent = "Arrived.";
+      finishMarker();
       if (item) {
         heading = Math.atan2(item.center[0] - pos[0], item.center[1] - pos[1]);
         visit();
@@ -358,7 +395,10 @@ function init() {
     if (segment === walk.length - 1) {
       motion = 0;
       wait = automatic ? 2.65 : destination ? 0.55 : 0.24;
-      if (!automatic && !destination) status.textContent = "Arrived. Select another point or resume the walk.";
+      if (!automatic && !destination) {
+        status.textContent = "Arrived. Select another point or resume the walk.";
+        finishMarker();
+      }
     }
   }
 
