@@ -1,6 +1,7 @@
 import * as T from "./three.module.min.js";
 import { group, batch } from "./shapes.js";
 import { grounds } from "./grounds.js";
+import { createBreeze } from "./breeze.js";
 import { labBuilding, storeBuilding } from "./buildings.js";
 import { createExhibits } from "./exhibits.js";
 import { createRobot } from "./robot.js";
@@ -27,11 +28,8 @@ function init() {
     camera = new T.OrthographicCamera(-10, 10, 5, -5, 18, 54);
   const frozen = group(scene),
     live = group(scene);
-  const { trees, lantern } = grounds(frozen);
-  for (const crown of trees) {
-    live.attach(crown);
-    batch(crown);
-  }
+  const { trees, plants, lantern } = grounds(frozen);
+  const breeze = createBreeze(scene, live, trees, plants);
   labBuilding(frozen);
   const shop = storeBuilding(frozen, live);
   for (const d of shop.doors) batch(d);
@@ -301,7 +299,7 @@ function init() {
     status.textContent = "";
     heading = startYaw + 0.24;
     phase = 0.05;
-    motion = 1;
+    motion = 0;
     wait = 2.15;
     updatePlay();
     orient();
@@ -348,14 +346,12 @@ function init() {
     updatePlay();
     invalidate();
   }
-  function step(dt) {
+  function stepWalk(dt) {
     if (wave > 0) {
-      clock += dt;
       wave = Math.max(0, wave - dt);
       return;
     }
     if (paused) return;
-    clock += dt;
     if (wait > 0) {
       wait -= dt;
       if (destination) {
@@ -393,7 +389,6 @@ function init() {
       }
     }
     if (segment === walk.length - 1) {
-      motion = 0;
       wait = automatic ? 2.65 : destination ? 0.55 : 0.24;
       if (!automatic && !destination) {
         status.textContent = "Arrived. Select another point or resume the walk.";
@@ -416,22 +411,27 @@ function init() {
   function frame(now) {
     pending = false;
     if (!visible || lost || document.hidden) return;
-    if (!paused && now - previous < 1000 / 45) {
+    const idle = (paused || wait > 0) && !wave && !drag && !pinch;
+    const ambient = !reduce.matches;
+    if (ambient && previous && now - previous < 1000 / (idle ? 24 : 45) - 1) {
       invalidate();
       return;
     }
     const dt = previous ? clamp((now - previous) * 0.001, 0, 0.085) : 0;
     previous = now;
-    step(dt);
+    // The play button controls the walk. The garden keeps its own time.
+    if (ambient) clock += dt;
+    stepWalk(dt);
+    if (paused || wait > 0) motion = ambient ? Math.max(0, motion - dt * 6) : 0;
     robot.pose(pos, heading, phase, motion, clock, Math.min(1, Math.max(0, Math.min(wave, 1.8 - wave) * 5)));
     const opening = distance(pos, store) < 1.05 ? 1 : 0;
     door = reduce.matches ? opening : T.MathUtils.damp(door, opening, 6, dt);
     shop.doors.forEach((d, i) => (d.position.x = 4.075 + (i ? 1 : -1) * (0.298 + 0.56 * door)));
-    trees.forEach((tree, i) => (tree.rotation.z = Math.sin(clock * 1.21 + i) * 0.021));
+    breeze(clock, night, ambient);
     for (const item of stations) item.animate(clock, item === (hovered || destination));
     renderer.render(scene, camera);
     if (!fallback.hidden) fallback.hidden = true;
-    if (!paused || wave > 0 || Math.abs(opening - door) > 0.004) invalidate();
+    if (ambient || !paused) invalidate();
   }
 
   // Raycasting only on a tap keeps pointer movement and scrolling lightweight.
@@ -596,7 +596,11 @@ function init() {
     invalidate();
   });
   reduce.addEventListener("change", () => {
-    paused = reduce.matches;
+    if (reduce.matches) {
+      paused = true;
+      wave = 0;
+    } else if (automatic) paused = false;
+    previous = 0;
     updatePlay();
     invalidate();
   });
@@ -610,6 +614,7 @@ function init() {
   });
   canvas.addEventListener("webglcontextrestored", () => {
     lost = false;
+    previous = 0;
     renderer.shadowMap.needsUpdate = true;
     fallback.hidden = true;
     controls.hidden = canvas.hidden = false;

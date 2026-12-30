@@ -76,21 +76,21 @@ function tree(g, x, y, z, s) {
   contact(g, x, y, z, 1.55 * s, 1.5 * s, 0.37);
   return leaves;
 }
-function flowers(g, x, y, z, seed, w, d) {
+function flowers(g, x, z, seed, w, d) {
   const rand = randomSequence(seed);
   for (let i = 0; i < 5; i++) {
     const a = x + (rand() - 0.5) * Math.min(0.37, w * 0.29),
       b = z + (rand() - 0.5) * Math.min(0.33, d - 0.23),
-      h = 0.08 + rand() * 0.12;
-    cyl(g, 0x5f9623, a, y + h / 2, b, 0.008, h, 5);
+      h = 0.13 + rand() * 0.14;
+    cyl(g, 0x5f9623, a, h / 2, b, 0.01, h, 5);
     for (let j = 0; j < 5; j++) {
       const angle = j * Math.PI * 0.4;
-      rock(g, 0xfffdf0, a + Math.cos(angle) * 0.044, y + h, b + Math.sin(angle) * 0.044, 0.041, 0.031, 0.041);
+      rock(g, 0xfffdf0, a + Math.cos(angle) * 0.044, h, b + Math.sin(angle) * 0.044, 0.041, 0.031, 0.041);
     }
-    rock(g, 0xffba14, a, y + h + 0.02, b, 0.033);
+    rock(g, 0xffba14, a, h + 0.02, b, 0.033);
   }
 }
-export function bed(g, x, z, w, d, h, seed, plantTree = false) {
+function bed(g, x, z, w, d, h, seed, plantTree = false) {
   const rand = randomSequence(seed);
   box(g, 0xe4ded1, x, h / 2, z, w, h, d, 0.024);
   box(g, 0x99c23a, x, h, z, w - 0.14, 0.042, d - 0.14, 0.019);
@@ -105,9 +105,26 @@ export function bed(g, x, z, w, d, h, seed, plantTree = false) {
     rock(g, color, a, h + r * 0.29, b, r * 1.14, r * 0.96, r);
     contact(g, a, h + 0.022, b, r * 3, r * 3);
   }
-  const row = z + Math.min(d * 0.21, Math.max(0, (d - 0.56) / 2));
-  flowers(g, x + w * 0.23, h + 0.012, row, seed + 1, w, d);
-  if (w > 1.5) flowers(g, x - w * 0.29, h + 0.012, row, seed + 62, w, d);
+  // All the stems in a bed share a local ground plane.
+  const stems = group(g, x, h + 0.012, z);
+  const row = Math.min(d * 0.21, Math.max(0, (d - 0.56) / 2));
+  flowers(stems, w * 0.23, row, seed + 1, w, d);
+  if (w > 1.5) flowers(stems, -w * 0.29, row, seed + 62, w, d);
+  const greens = [0x40842b, 0x6caa26, 0xa1cd32];
+  const tufts = Math.ceil(2 * (w + d));
+  for (let i = 0; i < tufts; i++) {
+    const a = ((i + rand()) / tufts - 0.5) * (w - 0.34);
+    const b = (rand() - 0.5) * (d - 0.34);
+    if (plantTree && Math.hypot(a, b) < 0.35) continue;
+    for (let j = 0; j < 5; j++) {
+      const length = 0.17 + rand() * 0.17;
+      const blade = cyl(stems, greens[j % 3], a, 0, b, 0.04, length, 4, 0);
+      blade.rotation.y = j * 2.4 + i;
+      blade.rotation.z = 0.13 + rand() * 0.73;
+      blade.translateY(length / 2);
+    }
+  }
+  return stems;
 }
 function bench(g, x, z) {
   const b = group(g, x, 0, z);
@@ -238,14 +255,16 @@ export function grounds(g) {
   for (const z of [ramp.left + 0.05, ramp.right - 0.05]) rail(g, [ramp.start, terrace, z], [ramp.end, 0, z]);
   rail(g, [-2.52, terrace, 3.03], [-2.52, terrace, 5.15]);
   rail(g, [-2.52, terrace, 0.56], [-2.52, terrace, 1.04]);
-  bed(g, -1.82, 4.07, 1.36, 2.08, 0.49, 11);
-  bed(g, -1.62, 6.77, 1.72, 0.43, 0.42, 89);
-  bed(g, 0.87, -0.51, 1.82, 1.88, 0.43, 41, true);
-  bed(g, 1.07, -4.1, 1.21, 3.2, 0.5, 44, true);
-  bed(g, 4.54, 3.5, 1.62, 1, 0.32, 117);
-  bed(g, 6.11, 1.44, 0.98, 1.32, 0.27, 391);
-  bed(g, 2.63, 4.68, 1.45, 0.64, 0.23, 183);
-  bed(g, -1.72, 0.11, 2.34, 0.67, 0.35, 293);
+  const plants = [
+    bed(g, -1.82, 4.07, 1.36, 2.08, 0.49, 11),
+    bed(g, -1.62, 6.77, 1.72, 0.43, 0.42, 89),
+    bed(g, 0.87, -0.51, 1.82, 1.88, 0.43, 41, true),
+    bed(g, 1.07, -4.1, 1.21, 3.2, 0.5, 44, true),
+    bed(g, 4.54, 3.5, 1.62, 1, 0.32, 117),
+    bed(g, 6.11, 1.44, 0.98, 1.32, 0.27, 391),
+    bed(g, 2.63, 4.68, 1.45, 0.64, 0.23, 183),
+    bed(g, -1.72, 0.11, 2.34, 0.67, 0.35, 293),
+  ];
   const trees = [tree(g, 0.88, 0.45, -0.48, 0.98), tree(g, 0.76, 0.52, -4.91, 0.698)];
   bench(g, -0.69, 0.775);
   const lantern = new T.MeshBasicMaterial({ color: 0xf5f8ff });
@@ -256,5 +275,5 @@ export function grounds(g) {
     contact(g, x, 0, z, 0.56, 0.56);
   }
   trees[1].scale.x *= 0.74;
-  return { trees, lantern };
+  return { trees, plants, lantern };
 }
