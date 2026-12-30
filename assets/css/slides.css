@@ -1,10 +1,9 @@
 /* The web deck uses the same typography, ink, links and artwork as the home page. */
 .slides-page {
-  --serif: "Source Serif 4", Georgia, "Times New Roman", "Songti SC", STSong, "Noto Serif CJK SC", serif;
   --bar: clamp(52px, 7.5svh, 78px);
   --deck: min(92vw, 1640px, max(850px, (100svh - 2 * var(--bar)) / 0.54));
   --wash: #e6eeec;
-  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--sans);
   min-height: 100svh;
   background: var(--background);
   line-height: 1.48;
@@ -151,17 +150,19 @@
 }
 .slide-cover h1 {
   font-size: 5cqw;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.032em;
 }
 .cover-secondary-name {
-  color: var(--subtle-ink);
-  font:
-    500 0.44em/1.1 "Helvetica Neue",
-    Arial,
-    "PingFang SC",
-    sans-serif;
-  letter-spacing: 0;
+  color: var(--accent);
+  font: 500 0.53em / 1.15 var(--serif);
+  letter-spacing: -0.02em;
   white-space: nowrap;
+}
+:lang(zh) .slide-cover h1,
+:lang(en) .cover-secondary-name {
+  font-family: var(--chinese-name);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .cover-affiliation {
   font-size: 1.53cqw;
@@ -285,9 +286,7 @@
   letter-spacing: -0.018em;
 }
 .arc-list h3 span {
-  font:
-    400 0.8em/1 Arial,
-    sans-serif;
+  font: 400 0.8em/1 var(--sans);
   color: var(--accent);
 }
 .arc-list a:hover h3,
@@ -1151,11 +1150,7 @@
     display: flex;
     align-items: baseline;
     gap: 0.72em;
-    font:
-      500 clamp(14px, 1.42cqw, 23px) / 1.1 "Helvetica Neue",
-      Arial,
-      "PingFang SC",
-      sans-serif;
+    font: 540 clamp(14px, 1.42cqw, 23px) / 1.1 var(--sans);
   }
   .deck-campus .campus-label span {
     font: 0.86em var(--mono);

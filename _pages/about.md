@@ -26,7 +26,6 @@ campus: true
     <h2 id="about-heading">About me</h2>
     <p>I am a master's student in Computer Technology at the <a href="https://www.uestc.edu.cn">University of Electronic Science and Technology of China (UESTC)</a>, advised by Prof. Wen Li and Prof. Lixin Duan. I received my bachelor's degree in Computer Science and Technology from <a href="https://www.gdut.edu.cn">Guangdong University of Technology (GDUT)</a>.</p>
     <p>I started out working on 3D point clouds. These days I’m interested in how an agent finds its way through an unfamiliar place. In <a href="#playnavigation">PlayNavigation</a>, we turn navigation into a first-person game. One agent redesigns the interface and game mechanics, while another plays the game and refines its strategy.</p>
-    <p>I love games with thoughtful level design. In <em>Dark Souls</em>, I like opening a door and realizing I’m back at a familiar bonfire. In <em>Death Stranding</em>, I get to build the shortcut myself, one zip-line at a time.</p>
   </div>
 </section>
 

@@ -217,6 +217,7 @@
 .campus-hint {
   left: 4%;
   font-size: 13px;
+  font-weight: 475;
   display: block;
   line-height: 36px;
 }
@@ -263,19 +264,22 @@ body:has(.campus-large) {
 }
 .campus-intro h1 {
   grid-column: 1/-1;
-  font-size: clamp(23px, 2.46vw, 33px);
-  font-weight: 450;
-  letter-spacing: -0.025em;
-  line-height: 1.28;
+  font-size: clamp(24px, 2.58vw, 37px);
+  font-weight: 460;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
 }
 .campus-intro h1 span {
   position: relative;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
   white-space: nowrap;
 }
 .campus-intro h1 span::after {
   content: "";
   position: absolute;
-  inset: auto -0.06em 0;
+  inset: auto -0.06em 0.045em;
   height: 0.16em;
   border-top: 2px solid #b45631;
   border-radius: 50%;
@@ -285,7 +289,8 @@ body:has(.campus-large) {
   border-color: #edb761;
 }
 .campus-intro > p {
-  font-size: clamp(15px, 1.26vw, 18px);
+  font-size: clamp(15px, 1.19vw, 17px);
+  letter-spacing: -0.01em;
   line-height: 1.5;
 }
 .campus-links {
@@ -293,7 +298,9 @@ body:has(.campus-large) {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px clamp(16px, 1.65vw, 26px);
-  font-size: clamp(14px, 1.13vw, 16px);
+  font-size: clamp(14px, 1.09vw, 16px);
+  font-weight: 535;
+  letter-spacing: -0.015em;
 }
 .campus-links a {
   text-decoration: underline;

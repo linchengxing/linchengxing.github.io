@@ -1,6 +1,7 @@
 import * as T from "./three.module.min.js";
 import { mesh, box, beam, cyl, ring, group, rock, oval, contact, white, silver, navy, wood, blue } from "./shapes.js";
 import { vine } from "./grounds.js";
+import { deskDiscs } from "./discs.js";
 import { terrace, exhibits } from "./paths.js";
 
 const wall = 0xf6efe2,
@@ -97,6 +98,7 @@ export function desk(g, figures = [], invalidate = () => {}) {
     display(m, z > 5 ? "PlayNavigation" : "DeformPIC", figures[z > 5 ? 1 : 0], invalidate);
   }
   workNotes(g, top);
+  deskDiscs(g, top);
   box(g, navy, -6.03, top + 0.0175, 4.65, 0.23, 0.035, 0.68, 0.012);
   cyl(g, white, -6.16, top + 0.1, 5.81, 0.094, 0.2);
   cyl(g, 0x734321, -6.16, top + 0.202, 5.81, 0.072, 0.005);
