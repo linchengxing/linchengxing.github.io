@@ -20,9 +20,10 @@ campus: true
   </section>
 </div>
 
-<section class="campus-about profile-block" id="about" aria-label="Biography">
+<section class="campus-about profile-block" id="about" aria-labelledby="about-heading">
   <div class="portrait-frame"><img class="portrait" src="{{ '/assets/img/lcx.jpg' | relative_url }}" alt="Chengxing Lin" width="768" height="1024" loading="lazy"></div>
   <div class="bio">
+    <h2 id="about-heading">About me</h2>
     <p>I am a master's student in Computer Technology at the <a href="https://www.uestc.edu.cn">University of Electronic Science and Technology of China (UESTC)</a>, advised by Prof. Wen Li and Prof. Lixin Duan. I received my bachelor's degree in Computer Science and Technology from <a href="https://www.gdut.edu.cn">Guangdong University of Technology (GDUT)</a>.</p>
     <p>My current research focuses on <strong>Agentic AI and Physical AI</strong>: how agents can plan, act, reflect, and continually improve across digital and physical environments. I am interested in agents for coding, computer use, and games, and in whether these approaches can transfer to real-world robotics.</p>
   </div>

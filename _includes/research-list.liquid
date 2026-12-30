@@ -3,6 +3,11 @@
     <h2 id="publications-heading">Selected research</h2>
     <a class="section-link" href="{{ '/publications/' | relative_url }}">Research index ↗</a>
   </div>
+  <nav class="topic-nav" aria-label="Research directions">
+    {% for topic in site.data.research.topics %}
+      <a href="#{{ topic.id }}"><span aria-hidden="true">0{{ forloop.index }}</span>{{ topic.title }}</a>
+    {% endfor %}
+  </nav>
   {% assign papers = site.data.research.published | concat: site.data.research.reports | concat: site.data.research.submitted %}
   {% for topic in site.data.research.topics %}
     {% assign featured = papers | where: "topic", topic.id %}
@@ -11,7 +16,7 @@
         {% assign marker = forloop.index | prepend: '0' %}
         {% include topic-art.liquid art=topic.id label=marker %}
         <h3 id="title-{{ topic.id }}">{{ topic.title }}</h3>
-        <a href="#top" class="section-link">Back to model ↑</a>
+        <a href="#top" class="section-link">← Back to model</a>
       </div>
       <div class="paper-list">
         {% for paper in featured %}{% include paper-entry.liquid %}{% endfor %}
