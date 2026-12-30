@@ -1,7 +1,9 @@
-<figure class="campus" aria-label="Interactive robot navigation model">
+{% assign map_zh = false %}
+{% if include.deck and page.lang == 'zh-CN' %}{% assign map_zh = true %}{% endif %}
+<figure class="campus{% if include.deck %} deck-campus{% endif %}" aria-label="{% if map_zh %}互动研究地图{% else %}Interactive robot navigation model{% endif %}">
   <div class="campus-view">
     <img class="campus-fallback" src="{{ '/assets/img/campus.webp' | relative_url }}" alt="A miniature lab with a point cloud hologram and a courtyard with a robot dog and a game controller." fetchpriority="high">
-    <canvas aria-label="Select the hologram, robot dog or game controller to walk to the corresponding research. Click the floor to walk freely. Drag to orbit, or use the arrow keys to rotate and Enter to change destination." tabindex="0" hidden></canvas>
+    <canvas aria-label="{% if map_zh %}点击全息投影、机器狗或手柄，进入对应幻灯片。拖动可旋转视角。{% elsif include.deck %}Select the hologram, robot dog or controller to open a slide. Drag to rotate.{% else %}Select the hologram, robot dog or game controller to walk to the corresponding research. Click the floor to walk freely. Drag to orbit, or use the arrow keys to rotate and Enter to change destination.{% endif %}" tabindex="0" hidden></canvas>
     <div class="campus-tools" hidden>
       <span class="campus-target" aria-hidden="true" hidden>
         <span class="target-pulse"></span>
@@ -11,9 +13,24 @@
         {% for topic in site.data.research.topics %}<g><path></path><circle r="3"></circle></g>{% endfor %}
       </svg>
       {% for topic in site.data.research.topics %}
-        <a class="campus-label" data-place="{{ topic.id }}" href="#{{ topic.id }}" aria-label="Walk to the {{ topic.object }} and view {{ topic.title }} research">0{{ forloop.index }}&nbsp; {{ topic.title }}</a>
+        {% if include.deck %}
+          {% for page_item in site.data.research_slides.pages %}
+            {% if page_item.art == topic.id and page_item.map_label %}
+              <a class="campus-label" data-place="{{ topic.id }}" href="#{{ page_item.id }}" title="{{ page_item[language].title | escape }}">
+                <span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ page_item.map_label[language] }}
+              </a>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          <a class="campus-label" data-place="{{ topic.id }}" href="#{{ topic.id }}" aria-label="Walk to the {{ topic.object }} and view {{ topic.title }} research">0{{ forloop.index }}&nbsp; {{ topic.title }}</a>
+        {% endif %}
       {% endfor %}
-      <p class="campus-hint"><span>Click</span><span>Tap</span> to move · Drag to rotate</p>
+      {% if include.deck %}
+        <p class="campus-hint">{% if map_zh %}点击物件或标签进入对应页面{% else %}Select an object or label to open its slide{% endif %}</p>
+      {% else %}
+        <p class="campus-hint"><span>Click</span><span>Tap</span> to move · Drag to rotate</p>
+      {% endif %}
       <div class="campus-actions">
         <button data-action="play" aria-label="Pause walk" title="Pause walk">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
@@ -21,7 +38,7 @@
         <button data-action="time" aria-label="Night lighting" aria-pressed="false" title="Night lighting">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3 9 9 0 1 0 21 14Z"/></svg>
         </button>
-        <button data-action="reset" aria-label="Reset view and walk" title="Reset view and walk">
+        <button data-action="reset" aria-label="{% if map_zh %}重置视角和路线{% else %}Reset view and walk{% endif %}" title="{% if map_zh %}重置视角和路线{% else %}Reset view and walk{% endif %}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6m-6 0a9 9 0 1 1 2 8"/></svg>
         </button>
         <button data-action="expand" aria-label="Expand model" aria-pressed="false" title="Expand model">

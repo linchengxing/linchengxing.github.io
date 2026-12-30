@@ -18,9 +18,13 @@
             <a href="https://linchengxing.github.io" target="_blank" rel="noopener">linchengxing.github.io ↗</a>
           </p>
         </div>
-        <a class="cover-campus" href="#overview" aria-label="{{ deck[1][language].title | escape }}">
-          <img src="{{ '/assets/img/campus.webp' | relative_url }}" alt="" width="3337" height="1402" fetchpriority="high">
-        </a>
+        <div class="cover-scene">
+          <div class="cover-model" inert aria-hidden="true"></div>
+          <a class="cover-campus" href="#overview" aria-label="{% if language == 'zh' %}进入研究地图{% else %}Explore the research map{% endif %}">
+            <img src="{{ '/assets/img/campus.webp' | relative_url }}" alt="" width="3337" height="1402" fetchpriority="high">
+            <span>{% if language == 'zh' %}进入研究地图{% else %}Explore the map{% endif %} ↗</span>
+          </a>
+        </div>
       </div>
 
       <div class="cover-background">
@@ -97,6 +101,11 @@
         {% endif %}
         <p class="slide-subtitle">{{ copy.subtitle }}</p>
       </header>
+      {% if slide.id == 'overview' %}
+        <div class="map-scene">
+          {% include campus.liquid deck=true %}
+        </div>
+      {% endif %}
       <ol class="arc-list">
         {% for step in copy.steps %}
           <li>
@@ -115,6 +124,9 @@
           </li>
         {% endfor %}
       </ol>
+      {% if slide.id == 'overview' %}
+        <a class="map-shortcut" href="#playnavigation">PlayNavigation ↗</a>
+      {% endif %}
 
     {% else %}
       <header class="slide-header">

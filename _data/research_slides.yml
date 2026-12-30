@@ -91,6 +91,7 @@ pages:
 
   - id: part1-arc
     art: point-clouds
+    map_label: { zh: 点云理解, en: Point Clouds Understanding }
     zh:
       title: Part I · 表征学习与任务泛化
       venue: High-Level Motivation
@@ -361,6 +362,7 @@ pages:
 
   - id: part2-arc
     art: vln
+    map_label: { zh: 具身导航, en: Embodied Navigation }
     zh:
       title: Part II · 开放世界具身导航
       venue: Research Progression
@@ -515,6 +517,7 @@ pages:
 
   - id: playnavigation
     art: playnavigation
+    map_label: { zh: PlayNavigation, en: PlayNavigation }
     image: /assets/img/research-slides/playnavigation-method.png
     width: 4000
     height: 1925

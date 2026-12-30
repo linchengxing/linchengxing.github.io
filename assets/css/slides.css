@@ -6,6 +6,7 @@
   --wash: #f0f5ff;
   font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   min-height: 100svh;
+  background: var(--background);
   line-height: 1.48;
 }
 .slides-page [hidden] {
@@ -37,12 +38,27 @@
 }
 .deck-header .site-header-inner {
   width: var(--deck);
+  flex-wrap: nowrap;
   min-height: var(--bar);
   border-bottom: 1px solid var(--rule);
 }
 .deck-header-nav {
+  width: auto;
+  flex-wrap: nowrap;
   align-items: center;
   column-gap: clamp(18px, 2vw, 36px);
+}
+.deck-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.deck-map-link svg {
+  width: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
 }
 .deck-header-nav a,
 .deck-home,
@@ -69,6 +85,7 @@
   margin-block: auto;
 }
 .slide {
+  scroll-margin-top: 100vh;
   --caption: 1.18cqw;
   --copy: 1.48cqw;
   --gap: 3.2cqw;
@@ -106,8 +123,28 @@
   grid-template-columns: 48% 52%;
   align-items: center;
 }
+.cover-scene {
+  position: relative;
+}
 .cover-campus {
   display: block;
+  position: relative;
+  aspect-ratio: 3337 / 1402;
+}
+.cover-campus img {
+  width: 100%;
+}
+.cover-campus span {
+  display: none;
+}
+.cover-model {
+  position: absolute;
+  inset: 0;
+}
+.map-scene,
+.map-shortcut,
+.cover-model {
+  display: none;
 }
 .cover-main {
   padding-right: 1.6cqw;
@@ -780,7 +817,8 @@
     gap: 4px 18px;
     margin-top: 12px;
   }
-  .cover-campus {
+  .cover-scene {
+    width: 100%;
     max-width: 510px;
     margin: auto;
   }
@@ -1058,6 +1096,143 @@
   }
   .deck-header-nav {
     column-gap: 10px;
+  }
+}
+/* The same live model fills the cover and the interactive contents page.
+   Without WebGL and on paper the original illustrated chapter links remain. */
+@media screen {
+  .slides-page:not(:has(.deck-campus canvas:not([hidden]))) .map-shortcut {
+    display: block;
+    align-self: flex-end;
+  }
+  .cover-campus span {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    display: block;
+    font-size: clamp(12px, 1.1cqw, 17px);
+    font-weight: 500;
+  }
+  .cover-campus:hover span {
+    text-decoration: underline;
+  }
+  .deck-campus {
+    left: auto;
+    width: 100%;
+    transform: none;
+  }
+  .slides-page:has(.deck-campus canvas:not([hidden])) .cover-model {
+    display: block;
+  }
+  .cover-model .campus-tools,
+  .slides-page:has(.deck-campus canvas:not([hidden])) .cover-campus img,
+  .slides-page:has(.deck-campus canvas:not([hidden])) .slide-overview .arc-list {
+    display: none;
+  }
+  .cover-model .deck-campus,
+  .cover-model .deck-campus .campus-view {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .slides-page:has(.deck-campus canvas:not([hidden])) .slide-overview {
+    gap: 1cqw;
+  }
+  .slides-page:has(.deck-campus canvas:not([hidden])) .map-scene {
+    display: block;
+  }
+  .map-scene .deck-campus .campus-view {
+    height: 40cqw;
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .deck-campus .campus-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.72em;
+    font: 500 clamp(14px, 1.42cqw, 23px) / 1.1 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  }
+  .deck-campus .campus-label span {
+    font: 0.86em var(--mono);
+  }
+  .slide-overview:has(.campus-label.visiting) .slide-subtitle {
+    color: var(--accent);
+  }
+  .deck-campus .campus-label[data-place="point-clouds"] {
+    left: 0;
+    top: 0;
+  }
+  .deck-campus .campus-label[data-place="vln"] {
+    left: 3%;
+    bottom: 10%;
+  }
+  .deck-campus .campus-label[data-place="playnavigation"] {
+    right: 3%;
+    bottom: 10%;
+  }
+  .deck-campus .campus-hint {
+    left: 0;
+    bottom: 0;
+    color: var(--muted);
+    font-size: clamp(12px, 1.1cqw, 17px);
+  }
+  .deck-campus .campus-actions {
+    right: 0;
+    bottom: 0;
+    color: var(--muted);
+  }
+  .deck-campus .campus-actions :is([data-action="expand"], [data-action="time"]) {
+    display: none;
+  }
+}
+@media screen and (max-width: 860px) {
+  .deck-stage:has(.slide-overview:not([hidden])) {
+    margin-block: auto;
+  }
+  .slide-overview .slide-subtitle {
+    min-height: 3.1em;
+  }
+  .map-scene .deck-campus .campus-view {
+    height: clamp(276px, 74cqw, 410px);
+  }
+  .slides-page:has(.deck-campus canvas:not([hidden])) .slide-overview {
+    gap: 24px;
+  }
+  .deck-campus .campus-label[data-place="vln"] {
+    left: 0;
+    bottom: 46px;
+  }
+  .deck-campus .campus-label[data-place="playnavigation"] {
+    right: 0;
+    bottom: 46px;
+  }
+  .deck-campus .campus-label {
+    font-size: clamp(12px, 3.35cqw, 16px);
+    gap: 0.4em;
+  }
+  .deck-campus .campus-hint {
+    max-width: calc(100% - 72px);
+    height: auto;
+    line-height: 1.4;
+    bottom: 8px;
+  }
+}
+@media screen and (max-width: 400px) {
+  .slide-overview:lang(en) .slide-subtitle {
+    min-height: 4.65em;
+  }
+  .deck-header-nav {
+    gap: 9px;
+  }
+  .deck-map-link svg {
+    display: none;
+  }
+  .deck-campus .campus-hint {
+    visibility: visible;
+  }
+  .cover-campus span {
+    bottom: -7px;
   }
 }
 @media print {
