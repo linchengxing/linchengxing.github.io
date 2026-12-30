@@ -22,7 +22,7 @@
     if (!toggle.contains(event.target)) menu(false);
     if (!home || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest("a[href]");
-    if (!link?.hash || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    if (!link || !link.hash || link.origin !== location.origin || link.pathname !== location.pathname) return;
     // Swap panels in the click itself, before the browser can scroll to a hidden anchor.
     event.preventDefault();
     if (link.hash !== location.hash) history.pushState(null, "", link.hash);
@@ -45,7 +45,7 @@
   }
   function showSection(focus) {
     const target = document.getElementById(location.hash.slice(1));
-    const index = !home || target?.id === "research-index";
+    const index = !home || (target && target.id === "research-index");
     const panel = panels.find((section) => section.contains(target)) || home;
     const topic = topics.find((section) => section.contains(target)) || topics[0];
     const key = index ? "research" : panel.id || "top";
