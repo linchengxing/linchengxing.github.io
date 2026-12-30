@@ -1,0 +1,582 @@
+import * as T from "./three.module.min.js";
+import { group, batch } from "./shapes.js";
+import { grounds } from "./grounds.js";
+import { labBuilding, storeBuilding } from "./buildings.js";
+import { createExhibits } from "./exhibits.js";
+import { createRobot } from "./robot.js";
+import { outward, homeward, lab, store, perimeter, navigate, distance, mix } from "./paths.js";
+
+const el = document.querySelector(".campus");
+const canvas = el.querySelector("canvas");
+const view = el.querySelector(".campus-view");
+const fallback = el.querySelector(".campus-fallback");
+const controls = el.querySelector(".campus-tools");
+const status = el.querySelector(".campus-status");
+const button = (id) => el.querySelector('[data-action="' + id + '"]');
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+const context = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
+if (context) init();
+
+function init() {
+  const renderer = new T.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  const scene = new T.Scene(),
+    camera = new T.OrthographicCamera(-10, 10, 5, -5, 18, 54);
+  const frozen = group(scene),
+    live = group(scene);
+  const { trees, lantern } = grounds(frozen);
+  for (const crown of trees) {
+    live.attach(crown);
+    batch(crown);
+  }
+  labBuilding(frozen);
+  const shop = storeBuilding(frozen, live);
+  for (const d of shop.doors) batch(d);
+  batch(frozen);
+  const robot = createRobot(scene);
+  const stations = createExhibits(scene);
+  robot.root.traverse((o) => {
+    o.castShadow = false;
+  });
+  const sky = new T.HemisphereLight(0xecf2ff, 0xe6ddea, 1.74);
+  const sun = new T.DirectionalLight(0xfff1de, 1.68);
+  sun.position.set(-5.4, 11, 4.5);
+  sun.castShadow = true;
+  const shadowSize = Math.min(renderer.capabilities.maxTextureSize, matchMedia("(pointer: coarse)").matches ? 2048 : 3072);
+  sun.shadow.mapSize.set(shadowSize, shadowSize);
+  Object.assign(sun.shadow.camera, { left: -11, right: 11, bottom: -10, top: 10, near: 0.1, far: 30 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.bias = -0.00012;
+  sun.shadow.normalBias = 0.012;
+  const rim = new T.DirectionalLight(0xd8e6ff, 0.58);
+  rim.position.set(6, 5, -5);
+  scene.add(sky, sun, rim);
+  const lamps = [
+    [-4.35, 3.6, 3.68],
+    [4.18, 2, -1.22],
+    [2.39, 1.31, 3.44],
+  ].map(([x, y, z]) => {
+    const light = new T.PointLight(0xffb356, 0, 5.8, 1.65);
+    light.position.set(x, y, z);
+    scene.add(light);
+    return light;
+  });
+  let night = false;
+  function lighting(dark) {
+    night = dark;
+    document.body.classList.toggle("night", night);
+    button("time").setAttribute("aria-pressed", String(night));
+    button("time")
+      .querySelector("path")
+      .setAttribute(
+        "d",
+        night
+          ? "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+          : "M21 14A9 9 0 0 1 10 3 9 9 0 1 0 21 14Z",
+      );
+    sky.color.setHex(night ? 0x829bff : 0xecf2ff);
+    sky.intensity = night ? 0.96 : 1.74;
+    sun.color.setHex(night ? 0x86a6ff : 0xfff1de);
+    sun.intensity = night ? 0.78 : 1.68;
+    rim.intensity = night ? 0.29 : 0.58;
+    lamps.forEach((l, i) => (l.intensity = night ? [10, 7, 2.65][i] : 0));
+    lantern.color.setHex(night ? 0xffdf9c : 0xf5f8ff);
+    shop.glazing.color.setHex(night ? 0xffcb76 : 0xb9d2db);
+    invalidate();
+  }
+
+  const guide = el.querySelector(".campus-guide");
+  for (const item of stations) {
+    item.link = el.querySelector('[data-place="' + item.id + '"]');
+    item.callout = guide.children[Array.from(el.querySelectorAll(".campus-label")).indexOf(item.link)];
+    item.section = document.getElementById(item.id);
+    item.link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      go(item.stop, item);
+    });
+    item.link.onmouseenter = () => hover(item);
+    item.link.onmouseleave = () => hover(null);
+  }
+  let destination = null,
+    hovered = null,
+    travelSpeed = 1.09;
+  function highlight() {
+    for (const item of stations) {
+      const active = item === (hovered || destination);
+      item.link.classList.toggle("visiting", active);
+      item.callout.classList.toggle("visiting", active);
+    }
+    invalidate();
+  }
+  function hover(item) {
+    if (item === hovered) return;
+    hovered = item;
+    canvas.style.cursor = item ? "pointer" : "";
+    highlight();
+  }
+  function visit() {
+    const item = destination;
+    destination = null;
+    if (expanded) expand();
+    highlight();
+    status.textContent = "Arrived at " + item.link.textContent + ".";
+    const hash = "#" + item.id;
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    item.section.focus({ preventScroll: true });
+    item.section.scrollIntoView({ block: "start", behavior: reduce.matches ? "instant" : "smooth" });
+  }
+  // Fit the silhouette in camera space. The floor and roof extremes change
+  // with yaw, and the scene must leave space for controls on narrow screens.
+  const envelope = [
+    ...perimeter.map(([x, z]) => [x, -0.54, z]),
+    [-7, 3.69, 0.5],
+    [1.66, 3.26, -2.82],
+    [6.32, 3.3, -2.82],
+    [-7, 3.69, 6.5],
+    [-2.5, 3.69, 0.5],
+    [1.62, 3.27, -6.32],
+    [6.32, 3.28, -6.32],
+    [4.6, 3.75, -5.66],
+    [0.69, 5.1, -0.85],
+    [0.55, 4.36, -5.3],
+  ];
+  const startYaw = Math.PI * 0.25,
+    startPitch = 0.421;
+  let w = 0,
+    h = 0,
+    yaw = startYaw,
+    pitch = startPitch,
+    zoom = 1,
+    expanded = false;
+  const clamp = T.MathUtils.clamp;
+  function orient() {
+    camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(36);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+    const points = envelope.map((p) => new T.Vector3(...p).applyMatrix4(camera.matrixWorldInverse));
+    const { min, max } = new T.Box3().setFromPoints(points);
+    const usable = h - (expanded ? 130 : w <= 600 ? 111 : w < 900 ? 78 : 64);
+    const scale = zoom * Math.min((w * 0.945) / (max.x - min.x), usable / (max.y - min.y + 0.28));
+    const cx = (min.x + max.x) * 0.5,
+      cy = (min.y + max.y) * 0.5 - (w <= 600 ? 22 : 14) / scale;
+    camera.left = cx - w / (2 * scale);
+    camera.right = cx + w / (2 * scale);
+    camera.top = cy + h / (2 * scale);
+    camera.bottom = cy - h / (2 * scale);
+    camera.updateProjectionMatrix();
+    const frame = view.getBoundingClientRect();
+    for (const item of stations) {
+      const rect = item.link.getBoundingClientRect(),
+        p = item.anchor.clone().project(camera);
+      const x = ((p.x + 1) * w) / 2,
+        y = ((1 - p.y) * h) / 2;
+      item.screen.set(x, y);
+      item.resize?.(scale);
+      item.hitPixels = Math.max(16, scale * item.radius);
+      const left = rect.left - frame.left,
+        right = rect.right - frame.left;
+      const isPad = item.id === "playnavigation";
+      // Leave the controller buttons visible even on a narrow phone.
+      const endX = clamp(x + (isPad ? Math.sign((left + right) / 2 - x) * Math.max(5, scale * 0.2) : 0), 3, w - 3);
+      const endY = clamp(y, 3, h - 3);
+      const origin = clamp(endX, left, right);
+      const above = endY < rect.top - frame.top && endX >= left - 8 && endX <= right + 8;
+      item.link.classList.toggle("connect-above", above);
+      const lineY = (above ? rect.top + 0.7 : rect.bottom - 0.7) - frame.top;
+      const group = item.callout;
+      group
+        .querySelector("path")
+        .setAttribute("d", "M" + origin + " " + lineY + " H" + (origin + (endX - origin) * 0.23) + " L" + endX + " " + endY);
+      const dot = group.querySelector("circle");
+      dot.setAttribute("r", isPad ? 2 : w < 600 ? 2.25 : 3);
+      dot.setAttribute("cx", endX);
+      dot.setAttribute("cy", endY);
+      group.style.display = x < 0 || x > w || y < 0 || y > h ? "none" : "";
+    }
+    invalidate();
+  }
+  let portraitMode = false;
+  function defaultView() {
+    yaw = portraitMode ? -0.64 : startYaw;
+    pitch = portraitMode ? 1 : startPitch;
+    zoom = 1;
+  }
+  function resize() {
+    w = view.clientWidth;
+    h = view.clientHeight;
+    if (!w || !h) return;
+    if (portraitMode !== (expanded && h > w)) {
+      portraitMode = expanded && h > w;
+      defaultView();
+    }
+    // Render thin rails and diagonal roof edges above display resolution,
+    // then downsample in the compositor. Bound the cost in expanded view.
+    const density = clamp(window.devicePixelRatio * 1.4, 2, 3);
+    const budget = matchMedia("(pointer: coarse)").matches ? 3100000 : 5400000;
+    const ratio = Math.min(density, Math.sqrt(budget / (w * h)), renderer.capabilities.maxTextureSize / Math.max(w, h));
+    renderer.setDrawingBufferSize(w, h, ratio);
+    orient();
+  }
+
+  let walk,
+    segment,
+    offset,
+    pos,
+    heading,
+    phase,
+    motion,
+    wait,
+    paused,
+    automatic,
+    wave = 0,
+    clock = 1;
+  function updatePlay() {
+    const label = paused ? "Resume walk" : "Pause walk";
+    button("play").setAttribute("aria-label", label);
+    button("play").title = label;
+    button("play")
+      .querySelector("path")
+      .setAttribute("d", paused ? "M6 4v16l13-8Z" : "M8 5v14m8-14v14");
+  }
+  function plan(points) {
+    walk = points;
+    segment = 0;
+    offset = 0;
+    pos = walk[0];
+    wait = 0;
+    travelSpeed = 1.09;
+  }
+  function reset() {
+    defaultView();
+    destination = hovered = null;
+    highlight();
+    automatic = true;
+    paused = reduce.matches;
+    wave = 0;
+    plan(outward);
+    // Start the demonstration on the open plaza with both endpoints in view.
+    segment = outward.findIndex((p) => p[0] > 1.66) - 1;
+    pos = [1.66, 2.69];
+    offset = distance(walk[segment], pos);
+    status.textContent = "";
+    heading = startYaw + 0.24;
+    phase = 0.05;
+    motion = 1;
+    wait = 2.15;
+    updatePlay();
+    orient();
+  }
+  function go(goal, item = null) {
+    const next = navigate(pos, goal);
+    if (next.length < 2) return;
+    automatic = false;
+    wave = 0;
+    plan(next);
+    paused = false;
+    destination = item;
+    hovered = null;
+    highlight();
+    if (item) {
+      // Fetch the selected figures during the walk, before they enter the viewport.
+      for (const img of item.section.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+      const length = next.slice(1).reduce((len, p, i) => len + distance(next[i], p), 0);
+      travelSpeed = clamp(length / 2.3, 1.38, 3.75);
+    }
+    status.textContent = item ? "Walking to " + item.link.textContent + "." : "Walking to the selected point.";
+    if (reduce.matches) {
+      pos = next.at(-1);
+      segment = next.length - 1;
+      motion = 0;
+      paused = true;
+      status.textContent = "Arrived.";
+      if (item) {
+        heading = Math.atan2(item.center[0] - pos[0], item.center[1] - pos[1]);
+        visit();
+      }
+    }
+    updatePlay();
+    invalidate();
+  }
+  function play() {
+    if (paused && !destination && segment >= walk.length - 1) {
+      automatic = true;
+      plan(navigate(pos, distance(pos, store) < 1 ? lab : store));
+    }
+    paused = !paused;
+    wave = 0;
+    updatePlay();
+    invalidate();
+  }
+  function step(dt) {
+    if (wave > 0) {
+      clock += dt;
+      wave = Math.max(0, wave - dt);
+      return;
+    }
+    if (paused) return;
+    clock += dt;
+    if (wait > 0) {
+      wait -= dt;
+      if (destination) {
+        const angle = Math.atan2(destination.center[0] - pos[0], destination.center[1] - pos[1]);
+        heading += Math.atan2(Math.sin(angle - heading), Math.cos(angle - heading)) * Math.min(1, dt * 13);
+      }
+      if (wait <= 0 && segment >= walk.length - 1) {
+        if (!automatic) {
+          paused = true;
+          updatePlay();
+          if (destination) visit();
+          return;
+        }
+        plan(distance(pos, lab) < 0.15 ? outward : homeward);
+      }
+      return;
+    }
+    let delta = dt * travelSpeed;
+    while (delta > 0 && segment < walk.length - 1) {
+      const a = walk[segment],
+        b = walk[segment + 1],
+        len = distance(a, b);
+      const advance = Math.min(delta, Math.max(0, len - offset));
+      offset += advance;
+      delta -= advance;
+      const dest = Math.atan2(b[0] - a[0], b[1] - a[1]);
+      heading += Math.atan2(Math.sin(dest - heading), Math.cos(dest - heading)) * Math.min(1, dt * 16);
+      phase += (advance / 0.7) * Math.PI * 2;
+      pos = mix(a, b, len ? offset / len : 1);
+      motion = Math.min(1, motion + dt * 7);
+      if (offset >= len - 1e-6) {
+        segment++;
+        offset = 0;
+        pos = b;
+      }
+    }
+    if (segment === walk.length - 1) {
+      motion = 0;
+      wait = automatic ? 2.65 : destination ? 0.55 : 0.24;
+      if (!automatic && !destination) status.textContent = "Arrived. Select another point or resume the walk.";
+    }
+  }
+
+  let visible = true,
+    pending = false,
+    lost = false,
+    previous = 0,
+    door = 0;
+  function invalidate() {
+    if (!pending && visible && !lost && !document.hidden) {
+      pending = true;
+      requestAnimationFrame(frame);
+    }
+  }
+  function frame(now) {
+    pending = false;
+    if (!visible || lost || document.hidden) return;
+    if (!paused && now - previous < 1000 / 45) {
+      invalidate();
+      return;
+    }
+    const dt = previous ? clamp((now - previous) * 0.001, 0, 0.085) : 0;
+    previous = now;
+    step(dt);
+    robot.pose(pos, heading, phase, motion, clock, Math.min(1, Math.max(0, Math.min(wave, 1.8 - wave) * 5)));
+    const opening = distance(pos, store) < 1.05 ? 1 : 0;
+    door = reduce.matches ? opening : T.MathUtils.damp(door, opening, 6, dt);
+    shop.doors.forEach((d, i) => (d.position.x = 4.075 + (i ? 1 : -1) * (0.298 + 0.56 * door)));
+    trees.forEach((tree, i) => (tree.rotation.z = Math.sin(clock * 1.21 + i) * 0.021));
+    for (const item of stations) item.animate(clock, item === (hovered || destination));
+    renderer.render(scene, camera);
+    if (!fallback.hidden) fallback.hidden = true;
+    if (!paused || wave > 0 || Math.abs(opening - door) > 0.004) invalidate();
+  }
+
+  // Raycasting only on a tap keeps pointer movement and scrolling lightweight.
+  const ray = new T.Raycaster();
+  function objectAt(e) {
+    const rect = canvas.getBoundingClientRect();
+    const pt = new T.Vector2(e.clientX - rect.left, e.clientY - rect.top);
+    return stations.find((item) => item.screen.distanceTo(pt) < item.hitPixels) || null;
+  }
+  function pick(e) {
+    const r = canvas.getBoundingClientRect();
+    ray.setFromCamera(new T.Vector2(((e.clientX - r.left) / w) * 2 - 1, 1 - ((e.clientY - r.top) / h) * 2), camera);
+    const nearby = objectAt(e);
+    if (nearby) {
+      go(nearby.stop, nearby);
+      return;
+    }
+    ray.params.Points.threshold = 0.08;
+    const hit = ray
+      .intersectObjects([robot.root, frozen, live, ...stations.map((item) => item.root)], true)
+      .find((o) => !o.object.material.transparent || o.object.isPoints);
+    if (!hit) return;
+    for (let o = hit.object; o; o = o.parent) {
+      const item = stations.find((s) => s.root === o);
+      if (item) {
+        go(item.stop, item);
+        return;
+      }
+      if (o === robot.root) {
+        if (!reduce.matches) {
+          wave = 1.8;
+          motion = 0;
+          heading = yaw;
+          invalidate();
+        }
+        return;
+      }
+    }
+    const { x, y, z } = hit.point;
+    if (x < -2.5 && y > 1.22) go(lab);
+    else if (x >= 1.54 && z < -2.25 && y > 0.36) go(store);
+    else go([x, z]);
+  }
+  let drag = null;
+  let pinch = null;
+  const span = (touches) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+  canvas.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!expanded || e.touches.length !== 2) return;
+      drag = null;
+      pinch = { span: span(e.touches), zoom };
+    },
+    { passive: true },
+  );
+  canvas.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!pinch || !expanded || e.touches.length !== 2) return;
+      zoom = clamp((pinch.zoom * span(e.touches)) / Math.max(1, pinch.span), 0.82, 1.7);
+      orient();
+    },
+    { passive: true },
+  );
+  canvas.addEventListener("touchend", () => (pinch = null));
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, yaw, pitch, moved: false };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag && e.pointerType === "mouse") hover(objectAt(e));
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x,
+      dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) < 5 && !drag.moved) return;
+    drag.moved = true;
+    yaw = drag.yaw - (dx * 3.6) / w;
+    if (!expanded) yaw = clamp(yaw, startYaw - 0.69, startYaw + 0.69);
+    pitch = clamp(drag.pitch + (dy * 1.45) / h, 0.24, 1.1);
+    orient();
+  });
+  canvas.addEventListener("pointerup", (e) => {
+    if (e.pointerId === drag?.id && !drag.moved) pick(e);
+    drag = null;
+  });
+  canvas.addEventListener("pointerleave", () => hover(null));
+  canvas.addEventListener("lostpointercapture", () => (drag = null));
+  canvas.addEventListener(
+    "wheel",
+    (e) => {
+      if (!expanded) return;
+      e.preventDefault();
+      zoom = clamp(zoom * Math.exp(-e.deltaY * 0.002), 0.9, 1.55);
+      orient();
+    },
+    { passive: false },
+  );
+  canvas.addEventListener("keydown", (e) => {
+    switch (e.key) {
+      case "ArrowLeft":
+        yaw = expanded ? yaw - 0.12 : Math.max(startYaw - 0.69, yaw - 0.12);
+        break;
+      case "ArrowRight":
+        yaw = expanded ? yaw + 0.12 : Math.min(startYaw + 0.69, yaw + 0.12);
+        break;
+      case "ArrowUp":
+        pitch = Math.min(1.1, pitch + 0.09);
+        break;
+      case "ArrowDown":
+        pitch = Math.max(0.24, pitch - 0.09);
+        break;
+      case " ":
+        play();
+        break;
+      case "Enter":
+        go(distance(pos, store) < 1 ? lab : store);
+        break;
+      case "Home":
+        reset();
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    orient();
+  });
+  function expand() {
+    expanded = !expanded;
+    el.classList.toggle("campus-large", expanded);
+    const action = button("expand");
+    action.setAttribute("aria-pressed", String(expanded));
+    action.title = expanded ? "Exit enlarged view (Esc)" : "Expand model";
+    action.setAttribute("aria-label", action.title);
+    action
+      .querySelector("path")
+      .setAttribute("d", expanded ? "M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" : "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
+    for (let current = el; current !== document.body; current = current.parentElement) {
+      for (const sibling of current.parentElement.children) {
+        if (sibling !== current && !["SCRIPT", "LINK"].includes(sibling.tagName)) sibling.inert = expanded;
+      }
+    }
+    if (!expanded) defaultView();
+    zoom = 1;
+    resize();
+  }
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && expanded) expand();
+  });
+  button("play").onclick = play;
+  button("reset").onclick = reset;
+  button("time").onclick = () => lighting(!night);
+  button("expand").onclick = expand;
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    previous = 0;
+    invalidate();
+  }).observe(el);
+  document.addEventListener("visibilitychange", () => {
+    previous = 0;
+    invalidate();
+  });
+  reduce.addEventListener("change", () => {
+    paused = reduce.matches;
+    updatePlay();
+    invalidate();
+  });
+  canvas.addEventListener("webglcontextlost", (event) => {
+    event.preventDefault();
+    lost = true;
+    if (expanded) expand();
+    lighting(false);
+    fallback.hidden = false;
+    controls.hidden = canvas.hidden = true;
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    lost = false;
+    renderer.shadowMap.needsUpdate = true;
+    fallback.hidden = true;
+    controls.hidden = canvas.hidden = false;
+    resize();
+  });
+  controls.hidden = canvas.hidden = false;
+  resize();
+  reset();
+  new ResizeObserver(resize).observe(view);
+}
