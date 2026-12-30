@@ -122,10 +122,7 @@ function init() {
     if (expanded) expand();
     highlight();
     status.textContent = "Arrived at " + item.link.textContent + ".";
-    const hash = "#" + item.id;
-    if (location.hash !== hash) history.pushState(null, "", hash);
-    item.section.focus({ preventScroll: true });
-    item.section.scrollIntoView({ block: "start", behavior: reduce.matches ? "instant" : "smooth" });
+    location.hash = item.id;
   }
   // Fit the silhouette in camera space. The floor and roof extremes change
   // with yaw, and the scene must leave space for controls on narrow screens.
@@ -186,6 +183,7 @@ function init() {
     };
   }
   function orient() {
+    if (!w || !h) return;
     camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(36);
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
@@ -585,6 +583,18 @@ function init() {
   button("reset").onclick = reset;
   button("time").onclick = () => lighting(!night);
   button("expand").onclick = expand;
+
+  const openingPanel = el.closest(".campus-opening");
+  new MutationObserver(() => {
+    if (openingPanel.hidden) {
+      if (expanded) expand();
+      // A manual section change supersedes any unfinished trip to an exhibit.
+      if (destination) reset();
+      hover(null);
+    } else {
+      resize();
+    }
+  }).observe(openingPanel, { attributeFilter: ["hidden"] });
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
