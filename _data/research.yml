@@ -2,12 +2,15 @@ topics:
   - id: point-clouds
     title: Point Clouds Understanding
     object: hologram
+    question: "Can a model work out what changed between two point clouds and apply that change to a new shape?"
   - id: vln
     title: Embodied Navigation
     object: robot dog
+    question: "What should a robot remember about a hallway when it has to find its way back?"
   - id: playnavigation
     title: Robot-use Agent
     object: game controller
+    question: "Could an agent get better at navigation by redesigning the game it plays?"
 
 published:
   - title: "Deformation-based In-Context Learning for Point Cloud Understanding"

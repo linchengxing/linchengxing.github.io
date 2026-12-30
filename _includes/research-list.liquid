@@ -16,6 +16,7 @@
         {% assign marker = forloop.index | prepend: '0' %}
         {% include topic-art.liquid art=topic.id label=marker %}
         <h3 id="title-{{ topic.id }}">{{ topic.title }}</h3>
+        <p class="topic-question">{{ topic.question }}</p>
         <a href="#top" class="section-link">← Back to model</a>
       </div>
       <div class="paper-list">

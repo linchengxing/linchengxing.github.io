@@ -1,10 +1,10 @@
 // Small model-making kit. All measurements are in world units.
 import * as T from "./three.module.min.js";
-export const white = 0xfffcf4,
-  blue = 0x1850ec,
-  navy = 0x172745,
-  silver = 0x879cb7,
-  wood = 0xe7a55a;
+export const white = 0xfffbef,
+  blue = 0x2b5f80,
+  navy = 0x213142,
+  silver = 0x829b9e,
+  wood = 0xd99555;
 export function group(parent, x = 0, y = 0, z = 0) {
   const g = new T.Group();
   parent.add(g);
@@ -53,9 +53,7 @@ function bevel(w, h, d, r, segments) {
   return geo;
 }
 export function box(g, c, x, y, z, w, h, d, r = 0, segments = 1) {
-  const geo = r
-    ? cached([w, h, d, r, segments].join("/"), () => bevel(w, h, d, r, segments))
-    : cached("cube", () => new T.BoxGeometry());
+  const geo = r ? cached([w, h, d, r, segments].join("/"), () => bevel(w, h, d, r, segments)) : cached("cube", () => new T.BoxGeometry());
   const m = mesh(g, geo, c, x, y, z);
   if (!r) m.scale.set(w, h, d);
   return m;
@@ -185,5 +183,5 @@ export function batch(root) {
   geo.setAttribute("position", new T.BufferAttribute(xyz, 3));
   geo.setAttribute("normal", new T.BufferAttribute(normals, 3));
   geo.setAttribute("color", new T.BufferAttribute(rgb, 3));
-  return mesh(root, geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
+  return mesh(root, geo, new T.MeshLambertMaterial({ vertexColors: true }));
 }

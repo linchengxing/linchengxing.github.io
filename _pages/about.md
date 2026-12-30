@@ -9,13 +9,13 @@ campus: true
   {% include campus.liquid %}
 
   <section class="campus-intro" aria-labelledby="intro-heading">
-    <h1 id="intro-heading">I study how agents learn to interact in games and in the physical world.</h1>
-    <p>Master’s student at UESTC, working on Agentic AI and Physical AI.</p>
+    <h1 id="intro-heading">I study how agents <span>learn to interact</span> in games and in the physical world.</h1>
+    <p>I’m a master’s student at <a href="https://www.uestc.edu.cn">UESTC</a>, advised by Wen Li and Lixin Duan.</p>
     <div class="campus-links">
-      <a href="mailto:{{ site.email }}">Email ↗</a>
-      <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
-      <a href="{{ '/assets/pdf/Chengxing_Lin_Resume_EN_ZH.pdf' | relative_url }}">CV ↗</a>
-      <a href="{{ '/slides-zh/' | relative_url }}">Slides ↗</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="{{ '/assets/pdf/Chengxing_Lin_Resume_EN_ZH.pdf' | relative_url }}">CV</a>
+      <a href="{{ '/slides-zh/' | relative_url }}">Slides</a>
     </div>
   </section>
 </div>
@@ -25,7 +25,8 @@ campus: true
   <div class="bio">
     <h2 id="about-heading">About me</h2>
     <p>I am a master's student in Computer Technology at the <a href="https://www.uestc.edu.cn">University of Electronic Science and Technology of China (UESTC)</a>, advised by Prof. Wen Li and Prof. Lixin Duan. I received my bachelor's degree in Computer Science and Technology from <a href="https://www.gdut.edu.cn">Guangdong University of Technology (GDUT)</a>.</p>
-    <p>My current research focuses on <strong>Agentic AI and Physical AI</strong>: how agents can plan, act, reflect, and continually improve across digital and physical environments. I am interested in agents for coding, computer use, and games, and in whether these approaches can transfer to real-world robotics.</p>
+    <p>I started out working on 3D point clouds. These days I’m interested in how an agent finds its way through an unfamiliar place. In <a href="#playnavigation">PlayNavigation</a>, we turn navigation into a first-person game. One agent redesigns the interface and game mechanics, while another plays the game and refines its strategy.</p>
+    <p>I love games with thoughtful level design. In <em>Dark Souls</em>, I like opening a door and realizing I’m back at a familiar bonfire. In <em>Death Stranding</em>, I get to build the shortcut myself, one zip-line at a time.</p>
   </div>
 </section>
 
@@ -37,15 +38,15 @@ campus: true
   <div class="interest-grid">
     <article class="interest">
       <h3>Agentic AI</h3>
-      <p>Agents for coding, terminal operations, computer use, and games.</p>
+      <p>How can an agent get better at playing a game, writing code, or using a computer by learning from its own attempts?</p>
     </article>
     <article class="interest">
       <h3>Physical AI</h3>
-      <p>Transferring agent capabilities to robotics and long-horizon embodied navigation.</p>
+      <p>What can a robot learn from games that helps it follow a long instruction in an unfamiliar building?</p>
     </article>
     <article class="interest">
       <h3>3D understanding</h3>
-      <p>Prior work on point cloud representation learning and in-context learning.</p>
+      <p>How can a model infer a new task from just a few examples of 3D point clouds?</p>
     </article>
   </div>
 </section>

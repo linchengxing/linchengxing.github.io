@@ -4,12 +4,12 @@ import { exhibits, terrace } from "./paths.js";
 import { randomSequence } from "./grounds.js";
 
 function hologram(g) {
-  const bright = new T.MeshBasicMaterial({ color: 0x16e6ff });
+  const bright = new T.MeshBasicMaterial({ color: 0x31e5f6 });
   contact(g, 0, 0, 0, 1.42, 1.4, 0.5);
   cyl(g, navy, 0, 0.083, 0, 0.605, 0.166, 32, 0.98);
   cyl(g, bright, 0, 0.172, 0, 0.579, 0.021, 32);
   cyl(g, blue, 0, 0.206, 0, 0.58, 0.052, 32, 0.9);
-  cyl(g, 0x123271, 0, 0.238, 0, 0.463, 0.03, 32);
+  cyl(g, 0x224767, 0, 0.238, 0, 0.463, 0.03, 32);
   for (const r of [0.23, 0.396, 0.44]) ring(g, bright, 0, 0.255, 0, r, 0.011).rotation.x = Math.PI / 2;
   const projection = group(g, 0, 0.26, 0);
   cyl(
@@ -100,7 +100,7 @@ function dog(g) {
       const hip = [side * 0.282, 0.654, end * 0.327],
         knee = [side * 0.342, 0.337, end * 0.343 - 0.118],
         foot = [side * 0.363, 0.07, end * 0.372 + 0.088];
-      beam(body, 0x435474, hip, knee, 0.086);
+      beam(body, 0x51575d, hip, knee, 0.086);
       beam(body, navy, knee, foot, 0.052);
       cyl(body, white, ...hip, 0.124, 0.147, 16).rotation.z = Math.PI / 2;
       cyl(body, blue, side * 0.365, hip[1], hip[2], 0.079, 0.029, 16).rotation.z = Math.PI / 2;
@@ -194,14 +194,13 @@ function controller(g) {
   const positions = model.geometry.attributes.position;
   const vertex = new T.Vector3();
   let bottom = Infinity;
-  for (let i = 0; i < positions.count; i++)
-    bottom = Math.min(bottom, vertex.fromBufferAttribute(positions, i).applyMatrix4(pad.matrix).y);
+  for (let i = 0; i < positions.count; i++) bottom = Math.min(bottom, vertex.fromBufferAttribute(positions, i).applyMatrix4(pad.matrix).y);
   pad.position.y = -bottom;
   return {
     height: 0.36,
     radius: 0.82,
     animate(t, active) {
-      model.material.emissive.setHex(active ? 0x274a98 : 0x000000);
+      model.material.emissive.setHex(active ? 0x885027 : 0x000000);
     },
   };
 }

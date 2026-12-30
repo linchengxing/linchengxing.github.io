@@ -3,7 +3,8 @@
   min-height: calc(100svh - var(--header-height));
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  justify-content: center;
+  padding-top: 10px;
   padding-bottom: 24px;
 }
 .campus {
@@ -47,14 +48,18 @@
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  color: #1850ec;
-  background: #1850ec24;
-  box-shadow: inset 0 0 0 2px currentColor, 0 0 0 1.5px white;
+  color: var(--accent);
+  background: #22577833;
+  box-shadow:
+    inset 0 0 0 2px currentColor,
+    0 0 0 1.5px white;
 }
 .night .campus-target {
   color: #79f6ff;
   background: #79f6ff40;
-  box-shadow: inset 0 0 0 2px currentColor, 0 0 0 1.5px #0f2855;
+  box-shadow:
+    inset 0 0 0 2px currentColor,
+    0 0 0 1.5px #0f2855;
 }
 .campus-target::before {
   content: "";
@@ -87,7 +92,9 @@
 .campus-guide {
   stroke: currentColor;
   fill: none;
-  stroke-width: 1.3;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   overflow: visible;
 }
 .campus-guide circle {
@@ -115,6 +122,39 @@
   white-space: nowrap;
   cursor: pointer;
 }
+/* The homepage reads like the annotations in the margin of a figure. */
+.campus-opening .campus-label {
+  display: flex;
+  align-items: center;
+  gap: 0.34em;
+  padding: 7px 0;
+  font:
+    600 clamp(17px, 1.84vw, 27px) / 1.06 Caveat,
+    cursive;
+  border: 0 !important;
+  letter-spacing: 0;
+}
+.campus-opening .campus-label span {
+  display: grid;
+  place-content: center;
+  border: 1.6px solid;
+  width: 1.19em;
+  height: 1.15em;
+  border-radius: 55% 47% 50% 44%;
+  font-size: 0.84em;
+  transform: rotate(-7deg);
+  line-height: 1;
+}
+.campus-opening .campus-label[data-place="vln"] span {
+  border-radius: 43% 55% 41% 56%;
+  transform: rotate(4deg);
+}
+.campus-opening .campus-guide path {
+  filter: drop-shadow(0 0 1px var(--background));
+}
+.campus-opening .campus-guide circle {
+  opacity: 0;
+}
 .campus-label[data-place="point-clouds"] {
   left: 4%;
   top: -5px;
@@ -134,7 +174,7 @@
 }
 .campus-label:is(:hover, :focus-visible, .visiting),
 .campus-guide .visiting {
-  color: #eb6604;
+  color: var(--focus);
   text-decoration: none;
 }
 .campus-guide .visiting {
@@ -147,7 +187,7 @@
   height: 36px;
   display: flex;
   align-items: center;
-  color: #5c6880;
+  color: var(--muted);
 }
 .campus-actions {
   right: 4%;
@@ -163,7 +203,7 @@
 }
 .campus-actions button:is(:hover, :focus-visible, [aria-pressed="true"]) {
   color: var(--accent);
-  background: #eff4ff;
+  background: #e7efee;
 }
 .campus-actions svg {
   width: 18px;
@@ -213,26 +253,54 @@ body:has(.campus-large) {
   overflow: hidden;
 }
 .campus-intro {
-  margin-top: clamp(24px, 2.5vw, 42px);
+  padding-top: clamp(18px, 1.8vw, 28px);
+  margin-top: 8px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 1em;
+  align-items: baseline;
 }
 .campus-intro h1 {
-  font-size: clamp(36px, 3.72vw, 54px);
-  line-height: 1.07;
-  max-width: 18.7em;
-  text-wrap: balance;
+  grid-column: 1/-1;
+  font-size: clamp(23px, 2.46vw, 33px);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+}
+.campus-intro h1 span {
+  position: relative;
+  white-space: nowrap;
+}
+.campus-intro h1 span::after {
+  content: "";
+  position: absolute;
+  inset: auto -0.06em 0;
+  height: 0.16em;
+  border-top: 2px solid #b45631;
+  border-radius: 50%;
+  transform: rotate(-1deg);
+}
+.night .campus-intro h1 span::after {
+  border-color: #edb761;
 }
 .campus-intro > p {
-  font-size: clamp(17px, 1.47vw, 21px);
-  margin-top: 12px;
-  line-height: 1.46;
+  font-size: clamp(15px, 1.26vw, 18px);
+  line-height: 1.5;
 }
 .campus-links {
   display: flex;
-  gap: clamp(14px, 2vw, 30px);
-  width: max-content;
-  font-size: clamp(15px, 1.27vw, 18px);
-  font-weight: 500;
-  margin-top: 17px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(16px, 1.65vw, 26px);
+  font-size: clamp(14px, 1.13vw, 16px);
+}
+.campus-links a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+}
+.campus-links a:hover {
+  text-decoration-color: currentColor;
 }
 .campus-tools {
   transition: color 0.25s;
@@ -249,21 +317,15 @@ body:has(.campus-large) {
 .night .campus-guide circle {
   stroke: #15213b;
 }
-@media (min-width: 1000px) and (max-height: 940px) {
-  .campus:not(.campus-large) .campus-view {
-    max-height: max(370px, calc(100svh - 296px));
+@media (min-width: 960px) {
+  .campus-opening .campus:not(.campus-large) .campus-view {
+    max-height: max(365px, calc(100svh - 248px));
   }
+}
+@media (max-width: 1110px) {
   .campus-intro {
-    margin-top: 22px;
-  }
-  .campus-intro h1 {
-    font-size: clamp(36px, min(3.72vw, 5.65svh), 52px);
-  }
-  .campus-intro > p {
-    margin-top: 8px;
-  }
-  .campus-links {
-    margin-top: 12px;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 @media (pointer: coarse) {
@@ -325,16 +387,29 @@ body:has(.campus-large) {
   .campus-actions button {
     width: 34px;
   }
+  .campus-opening .campus-label {
+    font-size: clamp(14px, 4.56vw, 19px);
+  }
+  .campus-opening .campus-guide {
+    stroke-width: 1.15;
+  }
+  .campus-intro {
+    margin-top: 16px;
+    padding-top: 21px;
+    gap: 15px;
+  }
   .campus-intro h1 {
-    font-size: clamp(29px, 7.6vw, 38px);
-    line-height: 1.12;
+    font-size: clamp(23px, 6.9vw, 29px);
+    text-wrap: balance;
   }
   .campus-intro > p {
     font-size: 16px;
   }
   .campus-links {
-    font-size: 14px;
-    gap: 14px;
+    gap: 6px 20px;
+  }
+  .campus-links a:first-child {
+    flex-basis: 100%;
   }
 }
 @media (max-width: 370px) {
@@ -350,16 +425,20 @@ body:has(.campus-large) {
     min-height: 240px;
   }
   .campus-intro {
-    margin-top: 14px;
-  }
-  .campus-links {
-    margin-top: 10px;
+    margin-top: 5px;
+    padding-top: 10px;
+    gap: 7px;
   }
 }
 .campus [hidden] {
   display: none !important;
 }
 
+@media (orientation: landscape) {
+  .campus-large .campus-label[data-place="point-clouds"] {
+    top: max(8px, 2.5%);
+  }
+}
 @media (orientation: portrait) {
   .campus-large .campus-label[data-place="point-clouds"] {
     top: auto;

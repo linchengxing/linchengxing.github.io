@@ -3,7 +3,7 @@ import { group, box, cyl, oval, beam, contact, white, navy, blue, silver, batch,
 import { height } from "./paths.js";
 
 const ink = 0x0b1932,
-  ceramic = 0xf8fbff;
+  ceramic = 0xfff3d8;
 const shell = (g, color, x, y, z, w, h, d, radius) => box(g, color, x, y, z, w, h, d, radius, 4);
 const rx = 0.392,
   ry = 0.34,
@@ -68,7 +68,7 @@ function makeHead(torso) {
   stroke(head, 0, -0.063, 0.047, -0.027, 0.012);
   for (const side of [-1, 1]) {
     cyl(helmet, navy, side * 0.373, -0.008, -0.006, 0.121, 0.079, 48).rotation.z = Math.PI / 2;
-    cyl(helmet, blue, side * 0.411, -0.008, -0.006, 0.106, 0.038, 48).rotation.z = Math.PI / 2;
+    cyl(helmet, 0xef6a29, side * 0.411, -0.008, -0.006, 0.106, 0.038, 48).rotation.z = Math.PI / 2;
     oval(helmet, ceramic, side * 0.428, -0.008, -0.006, 0.015, 0.066, 0.066);
     const x = side * 0.125;
     const eye = group(open, x, 0.008, faceZ(x, 0.008) + 0.002);
@@ -82,9 +82,9 @@ function makeHead(torso) {
     cheek.rotation.y = side * 0.55;
     cheek.rotation.x = 0.25;
   }
-  cyl(helmet, blue, -0.055, 0.325, -0.044, 0.052, 0.046, 24);
+  cyl(helmet, 0xef6a29, -0.055, 0.325, -0.044, 0.052, 0.046, 24);
   beam(antenna, navy, [0, 0, 0], [0, 0.132, 0], 0.014, 16);
-  oval(antenna, 0xffad25, 0, 0.154, 0, 0.052);
+  oval(antenna, 0xef5728, 0, 0.154, 0, 0.052);
   batch(antenna);
   batch(helmet);
   return function expression(phase, motion, time, wave) {
@@ -112,7 +112,7 @@ export function createRobot(scene) {
   shell(chest, ceramic, 0, 0.274, 0, 0.452, 0.388, 0.353, 0.148);
   shell(chest, blue, 0, 0.306, 0.176, 0.137, 0.041, 0.017, 0.008);
   cyl(chest, ink, 0, 0.451, 0, 0.115, 0.081, 32);
-  shell(chest, 0x143ec4, 0, 0.257, -0.204, 0.35, 0.363, 0.187, 0.068);
+  shell(chest, 0xc04f2b, 0, 0.257, -0.204, 0.35, 0.363, 0.187, 0.068);
   shell(chest, blue, 0, 0.255, -0.303, 0.27, 0.253, 0.077, 0.036);
   box(chest, white, 0, 0.291, -0.343, 0.119, 0.025, 0.012);
   batch(chest);
@@ -121,7 +121,7 @@ export function createRobot(scene) {
     length = 0.217;
   const limbs = [-1, 1].map((side) => {
     const arm = group(torso, side * 0.273, 0.348, 0);
-    oval(arm, blue, 0, -0.023, 0, 0.097, 0.106, 0.108);
+    oval(arm, 0xf39f30, 0, -0.023, 0, 0.097, 0.106, 0.108);
     cyl(arm, navy, 0, -0.139, 0, 0.059, 0.174, 28);
     oval(arm, ink, 0, -0.204, 0, 0.069);
     beam(arm, ceramic, [0, -0.205, 0], [0, -0.369, 0.068], 0.079, 32);

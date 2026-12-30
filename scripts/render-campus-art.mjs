@@ -34,7 +34,10 @@ async function render() {
   const { createRobot } = await import("./robot.js");
   const { createExhibits } = await import("./exhibits.js");
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
-  renderer.setSize(1280, 960);
+  const { illustration } = await import("./illustration.js");
+  const draw = illustration(renderer);
+  renderer.setPixelRatio(2);
+  renderer.setSize(640, 480);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   const sky = new T.HemisphereLight(0xecf2ff, 0xe6ddea, 1.74);
@@ -76,7 +79,7 @@ async function render() {
       h = w * 0.75;
     Object.assign(camera, { left: x - w / 2, right: x + w / 2, top: y + h / 2, bottom: y - h / 2 });
     camera.updateProjectionMatrix();
-    renderer.render(scene, camera);
+    draw(scene, camera);
     ctx.clearRect(0, 0, 640, 480);
     ctx.drawImage(renderer.domElement, 0, 0, 640, 480);
     files[name] = canvas.toDataURL("image/webp", 0.96);
@@ -96,8 +99,8 @@ async function render() {
     const garden = group(g, x, 0, z);
     garden.scale.setScalar(s);
     bed(garden, 0, 0, 0.64, 0.66, 0.14, 92);
-    rock(garden, 0x6a982e, -0.084, 0.26, 0.033, 0.176, 0.16, 0.171);
-    rock(garden, 0x93c437, 0.04, 0.25, -0.13, 0.165, 0.18, 0.142);
+    rock(garden, 0x648359, -0.084, 0.26, 0.033, 0.176, 0.16, 0.171);
+    rock(garden, 0x88a266, 0.04, 0.25, -0.13, 0.165, 0.18, 0.142);
   }
 
   const study = plinth();

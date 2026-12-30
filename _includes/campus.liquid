@@ -23,7 +23,7 @@
             {% endif %}
           {% endfor %}
         {% else %}
-          <a class="campus-label" data-place="{{ topic.id }}" href="#{{ topic.id }}" aria-label="Walk to the {{ topic.object }} and view {{ topic.title }} research">0{{ forloop.index }}&nbsp; {{ topic.title }}</a>
+          <a class="campus-label" data-place="{{ topic.id }}" href="#{{ topic.id }}" aria-label="Walk to the {{ topic.object }} and view {{ topic.title }} research"><span>{{ forloop.index }}</span> {{ topic.title }}</a>
         {% endif %}
       {% endfor %}
       {% if include.deck %}

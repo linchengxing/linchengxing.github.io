@@ -1,9 +1,9 @@
 /* The web deck uses the same typography, ink, links and artwork as the home page. */
 .slides-page {
-  --serif: Georgia, "Times New Roman", "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", "Songti SC", STSong, "Noto Serif CJK SC", serif;
   --bar: clamp(52px, 7.5svh, 78px);
   --deck: min(92vw, 1640px, max(850px, (100svh - 2 * var(--bar)) / 0.54));
-  --wash: #f0f5ff;
+  --wash: #e6eeec;
   font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   min-height: 100svh;
   background: var(--background);
@@ -1151,7 +1151,11 @@
     display: flex;
     align-items: baseline;
     gap: 0.72em;
-    font: 500 clamp(14px, 1.42cqw, 23px) / 1.1 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+    font:
+      500 clamp(14px, 1.42cqw, 23px) / 1.1 "Helvetica Neue",
+      Arial,
+      "PingFang SC",
+      sans-serif;
   }
   .deck-campus .campus-label span {
     font: 0.86em var(--mono);

@@ -1,4 +1,5 @@
 import * as T from "./three.module.min.js";
+import { illustration } from "./illustration.js";
 import { group, batch } from "./shapes.js";
 import { grounds } from "./grounds.js";
 import { createBreeze } from "./breeze.js";
@@ -23,6 +24,7 @@ if (context) init();
 
 function init() {
   const renderer = new T.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
+  const draw = illustration(renderer);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -33,7 +35,11 @@ function init() {
     live = group(scene);
   const { trees, plants, lantern } = grounds(frozen);
   const breeze = createBreeze(scene, live, trees, plants);
-  labBuilding(frozen);
+  const monitors = [
+    document.querySelector(inDeck ? "#deformpic .clean-figure img" : "#point-clouds .paper-preview img"),
+    document.querySelector(inDeck ? "#playnavigation .clean-figure img" : "#playnavigation .paper-preview img"),
+  ];
+  const setLabClock = labBuilding(frozen, monitors, invalidate);
   const shop = storeBuilding(frozen, live);
   for (const d of shop.doors) batch(d);
   batch(frozen);
@@ -42,9 +48,9 @@ function init() {
   robot.root.traverse((o) => {
     o.castShadow = false;
   });
-  const sky = new T.HemisphereLight(0xecf2ff, 0xe6ddea, 1.74);
-  const sun = new T.DirectionalLight(0xfff1de, 1.68);
-  sun.position.set(-5.4, 11, 4.5);
+  const sky = new T.HemisphereLight(0xd4e3f3, 0xffdbbf, 1.9);
+  const sun = new T.DirectionalLight(0xffebcb, 2.22);
+  sun.position.set(-5.9, 9.6, 4.6);
   sun.castShadow = true;
   const shadowSize = Math.min(renderer.capabilities.maxTextureSize, matchMedia("(pointer: coarse)").matches ? 2048 : 3072);
   sun.shadow.mapSize.set(shadowSize, shadowSize);
@@ -52,7 +58,7 @@ function init() {
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias = -0.00012;
   sun.shadow.normalBias = 0.012;
-  const rim = new T.DirectionalLight(0xd8e6ff, 0.58);
+  const rim = new T.DirectionalLight(0xb0dafc, 0.58);
   rim.position.set(6, 5, -5);
   scene.add(sky, sun, rim);
   const lamps = [
@@ -78,14 +84,14 @@ function init() {
           ? "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
           : "M21 14A9 9 0 0 1 10 3 9 9 0 1 0 21 14Z",
       );
-    sky.color.setHex(night ? 0x829bff : 0xecf2ff);
-    sky.intensity = night ? 0.96 : 1.74;
-    sun.color.setHex(night ? 0x86a6ff : 0xfff1de);
-    sun.intensity = night ? 0.78 : 1.68;
+    sky.color.setHex(night ? 0x829bff : 0xd4e3f3);
+    sky.intensity = night ? 0.96 : 1.9;
+    sun.color.setHex(night ? 0x86a6ff : 0xffebcb);
+    sun.intensity = night ? 0.78 : 2.22;
     rim.intensity = night ? 0.29 : 0.58;
     lamps.forEach((l, i) => (l.intensity = night ? [10, 7, 2.65][i] : 0));
     lantern.color.setHex(night ? 0xffdf9c : 0xf5f8ff);
-    shop.glazing.color.setHex(night ? 0xffcb76 : 0xb9d2db);
+    shop.glazing.color.setHex(night ? 0xffcb76 : 0xaec4bf);
     invalidate();
   }
 
@@ -103,10 +109,8 @@ function init() {
     });
     item.link.onmouseenter = () => hover(item);
     item.link.onmouseleave = () => hover(null);
-    if (inDeck) {
-      item.link.onfocus = () => hover(item);
-      item.link.onblur = () => hover(null);
-    }
+    item.link.onfocus = () => hover(item);
+    item.link.onblur = () => hover(null);
   }
   let destination = null,
     hovered = null,
@@ -151,13 +155,15 @@ function init() {
     [0.55, 4.36, -5.3],
   ];
   const startYaw = Math.PI * 0.25,
-    startPitch = 0.421;
+    startPitch = 0.487;
   let w = 0,
     h = 0,
     yaw = startYaw,
     pitch = startPitch,
     zoom = 1,
     expanded = false;
+  const shift = new T.Vector2();
+  const lift = () => (w <= 600 ? 22 : 14);
   const clamp = T.MathUtils.clamp;
   const marker = el.querySelector(".campus-target");
   // Project the reachable endpoint, including the actual tread height on stairs.
@@ -179,10 +185,9 @@ function init() {
     if (!show) return;
     positionMarker();
     if (reduce.matches) return;
-    marker.querySelector(".target-pulse").animate(
-      { transform: ["scale(0.55)", "scale(2.25)"], opacity: [1, 0] },
-      { duration: 620, easing: "ease-out" }
-    );
+    marker
+      .querySelector(".target-pulse")
+      .animate({ transform: ["scale(0.55)", "scale(2.25)"], opacity: [1, 0] }, { duration: 620, easing: "ease-out" });
     marker.querySelector("svg").animate({ translate: ["0 -10px", "0 2px", "0 0"] }, { duration: 320, easing: "ease-out" });
   }
   function finishMarker() {
@@ -192,6 +197,23 @@ function init() {
     fade.onfinish = () => {
       if (walk === route) marker.hidden = true;
     };
+  }
+  // Keep the pen strokes clear of the objects even after an orbit or zoom.
+  function annotation(startX, startY, x, y, gap) {
+    const dx = x - startX,
+      dy = y - startY;
+    const length = Math.hypot(dx, dy);
+    if (length < 12) return "";
+    const bend = Math.min(length * 0.27, 65) * (dx * dy < 0 ? -1 : 1);
+    const midX = startX + dx * 0.5 + (dy * bend) / length;
+    const midY = startY + dy * 0.5 - (dx * bend) / length;
+    const theta = Math.atan2(y - midY, x - midX);
+    const inset = Math.min(length * 0.4, gap);
+    const tipX = x - inset * Math.cos(theta),
+      tipY = y - inset * Math.sin(theta);
+    const head = Math.min(w < 600 ? 6 : 10, length * 0.22);
+    const wing = (a) => [tipX - head * Math.cos(a), tipY - head * Math.sin(a)].join(" ");
+    return `M${startX} ${startY} Q${midX} ${midY} ${tipX} ${tipY} M${wing(theta - 0.41)} L${tipX} ${tipY} ${wing(theta + 0.39)}`;
   }
   function orient() {
     if (!w || !h) return;
@@ -203,8 +225,8 @@ function init() {
     const cover = inDeck && openingPanel.hidden;
     const usable = Math.max(1, h - (cover ? 0 : expanded ? 130 : w <= 600 ? 111 : w < 900 ? 78 : 64));
     const scale = zoom * Math.min((w * 0.945) / (max.x - min.x), usable / (max.y - min.y + 0.28));
-    const cx = (min.x + max.x) * 0.5,
-      cy = (min.y + max.y) * 0.5 - (cover ? 0 : w <= 600 ? 22 : 14) / scale;
+    const cx = (min.x + max.x) * 0.5 + (shift.x * w) / scale,
+      cy = (min.y + max.y) * 0.5 - (cover ? 0 : lift() + shift.y * h) / scale;
     camera.left = cx - w / (2 * scale);
     camera.right = cx + w / (2 * scale);
     camera.top = cy + h / (2 * scale);
@@ -229,14 +251,23 @@ function init() {
       // Leave the controller buttons visible even on a narrow phone.
       const endX = clamp(x + (isPad ? Math.sign((left + right) / 2 - x) * Math.max(5, scale * 0.2) : 0), 3, w - 3);
       const endY = clamp(y, 3, h - 3);
-      const origin = clamp(endX, left, right);
-      const above = endY < (rect.top - frame.top) * sy && endX >= left - 8 && endX <= right + 8;
-      item.link.classList.toggle("connect-above", above);
-      const lineY = ((above ? rect.top : rect.bottom) - frame.top) * sy + (above ? 0.7 : -0.7);
       const group = item.callout;
-      group
-        .querySelector("path")
-        .setAttribute("d", "M" + origin + " " + lineY + " H" + (origin + (endX - origin) * 0.23) + " L" + endX + " " + endY);
+      const path = group.querySelector("path");
+      const top = (rect.top - frame.top) * sy,
+        bottom = (rect.bottom - frame.top) * sy;
+      if (inDeck) {
+        const origin = clamp(endX, left, right);
+        const above = endY < top && endX >= left - 8 && endX <= right + 8;
+        item.link.classList.toggle("connect-above", above);
+        const lineY = above ? top + 0.7 : bottom - 0.7;
+        path.setAttribute("d", `M${origin} ${lineY} H${origin + (endX - origin) * 0.23} L${endX} ${endY}`);
+      } else {
+        const side = x > right + 24 ? 1 : x < left - 24 ? -1 : 0;
+        const fromX = side ? (side > 0 ? right : left) + 8 * side : clamp(x, left + 16, right - 16);
+        const fromY = side ? (top + bottom) * 0.5 : y < top ? top : bottom;
+        const gap = Math.max(7, scale * (isPad ? 0.31 : 0.67));
+        path.setAttribute("d", annotation(fromX, fromY, x, y, gap));
+      }
       const dot = group.querySelector("circle");
       dot.setAttribute("r", isPad ? 2 : w < 600 ? 2.25 : 3);
       dot.setAttribute("cx", endX);
@@ -247,9 +278,23 @@ function init() {
   }
   let portraitMode = false;
   let pendingSize = null;
+  // Keep the detail under the pointer or between the fingertips in place.
+  // Store the crop offset in units of the viewport, independent of DPR.
+  function magnify(next, clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const x = (clientX - rect.left) / rect.width - 0.5;
+    const y = (clientY - rect.top) / rect.height - 0.5 + lift() / h;
+    const ratio = next / zoom;
+    const limit = Math.max(0, next - 1) / 2;
+    shift.x = clamp((x + shift.x) * ratio - x, -limit, limit);
+    shift.y = clamp((y + shift.y) * ratio - y, -limit, limit);
+    zoom = next;
+    orient();
+  }
   function defaultView() {
     yaw = portraitMode ? -0.64 : startYaw;
     pitch = portraitMode ? 1 : startPitch;
+    shift.set(0, 0);
     zoom = 1;
   }
   function resize() {
@@ -414,6 +459,13 @@ function init() {
     }
   }
 
+  // A single redraw per minute also updates the clock in reduced-motion mode.
+  function tick() {
+    const now = new Date();
+    setLabClock(now);
+    invalidate();
+    setTimeout(tick, 60000 - (now.getTime() % 60000));
+  }
   let visible = true,
     pending = false,
     lost = false,
@@ -450,7 +502,7 @@ function init() {
       renderer.setDrawingBufferSize(...pendingSize);
       pendingSize = null;
     }
-    renderer.render(scene, camera);
+    draw(scene, camera, night);
     if (!fallback.hidden) fallback.hidden = true;
     if (ambient || !paused) invalidate();
   }
@@ -512,12 +564,14 @@ function init() {
     "touchmove",
     (e) => {
       if (!pinch || !expanded || e.touches.length !== 2) return;
-      zoom = clamp((pinch.zoom * span(e.touches)) / Math.max(1, pinch.span), 0.82, 1.7);
-      orient();
+      const [a, b] = e.touches;
+      const next = clamp((pinch.zoom * span(e.touches)) / Math.max(1, pinch.span), 0.82, 2.3);
+      magnify(next, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
     },
     { passive: true },
   );
   canvas.addEventListener("touchend", () => (pinch = null));
+  canvas.addEventListener("touchcancel", () => (pinch = null));
   canvas.addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId, yaw, pitch, moved: false };
@@ -546,8 +600,7 @@ function init() {
     (e) => {
       if (!expanded) return;
       e.preventDefault();
-      zoom = clamp(zoom * Math.exp(-e.deltaY * 0.002), 0.9, 1.55);
-      orient();
+      magnify(clamp(zoom * Math.exp(-e.deltaY * 0.002), 0.9, 2.3), e.clientX, e.clientY);
     },
     { passive: false },
   );
@@ -589,16 +642,14 @@ function init() {
     action.setAttribute("aria-pressed", String(expanded));
     action.title = expanded ? "Exit enlarged view (Esc)" : "Expand model";
     action.setAttribute("aria-label", action.title);
-    action
-      .querySelector("path")
-      .setAttribute("d", expanded ? "M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" : "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
+    action.querySelector("path").setAttribute("d", expanded ? "M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" : "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
     for (let current = el; current !== document.body; current = current.parentElement) {
       for (const sibling of current.parentElement.children) {
         if (sibling !== current && !["SCRIPT", "LINK"].includes(sibling.tagName)) sibling.inert = expanded;
       }
     }
     if (!expanded) defaultView();
-    zoom = 1;
+    pinch = null;
     resize();
   }
   window.addEventListener("keydown", (e) => {
@@ -657,5 +708,7 @@ function init() {
   controls.hidden = canvas.hidden = false;
   resize();
   reset();
+  tick();
+  document.fonts.ready.then(orient);
   new ResizeObserver(resize).observe(view);
 }
