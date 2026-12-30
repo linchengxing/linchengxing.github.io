@@ -119,9 +119,11 @@ function dog(g) {
     height: 0.685,
     radius: 0.68,
     animate(t, active) {
-      head.rotation.y = Math.sin(t * 1.81) * (active ? 0.37 : 0.1);
-      head.rotation.z = active ? 0.24 : 0.04 * Math.sin(t);
-      tail.rotation.y = Math.sin(t * (active ? 14 : 4.7)) * (active ? 0.74 : 0.2);
+      const perk = active ? 1 : T.MathUtils.smoothstep(Math.sin(t * 1.07 - 1), 0.25, 1);
+      head.rotation.y = 0.13 * Math.sin(t * 1.81) - 0.31 * perk;
+      head.rotation.z = 0.045 * Math.sin(t) + 0.23 * perk;
+      head.rotation.x = 0.046 * Math.cos(t * 2.71) - 0.14 * perk;
+      tail.rotation.y = 0.21 * Math.sin(t * 4.7) + 0.64 * perk * Math.sin(t * 12);
     },
   };
 }

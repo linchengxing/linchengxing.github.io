@@ -88,10 +88,13 @@ function makeHead(torso) {
   batch(antenna);
   batch(helmet);
   return function expression(phase, motion, time, wave) {
-    head.rotation.y = (1 - wave) * (-0.12 * Math.sin(phase) * motion + (1 - motion) * 0.32 * Math.sin(time * 1.66));
-    head.rotation.x = -0.128 + 0.043 * Math.cos(time * 2.75) - wave * 0.16;
-    head.rotation.z = 0.032 * Math.sin(phase) * motion - wave * 0.165;
-    antenna.rotation.z = 0.26 + 0.18 * motion * Math.sin(phase - 0.8) + 0.12 * wave * Math.cos(time * 10);
+    const idle = (1 - motion) * (1 - wave);
+    // Pause briefly at the ends of a glance, with the antenna following the turn.
+    const glance = Math.tanh(2 * Math.sin(time * 0.95 - 1.96) + 0.62 * Math.sin(time * 1.81));
+    head.rotation.y = -0.12 * Math.sin(phase) * motion + idle * 0.31 * glance;
+    head.rotation.x = -0.145 + 0.031 * Math.cos(time * 2.75) - wave * 0.16 - idle * 0.053 * Math.cos(time * 1.19);
+    head.rotation.z = 0.032 * Math.sin(phase) * motion - wave * 0.165 + idle * 0.085 * glance;
+    antenna.rotation.z = 0.26 + motion * 0.18 * Math.sin(phase - 0.8) + wave * 0.12 * Math.cos(time * 10) + idle * 0.09 * Math.sin(time * 1.9 - 0.38);
     happy.visible = wave > 0.2;
     open.visible = !happy.visible;
     const blink = Math.min(1, Math.abs((time % 4.6) - 0.11) / 0.085);
@@ -146,10 +149,13 @@ export function createRobot(scene) {
     const ground = height(x, z);
     root.position.set(x, ground, z);
     root.rotation.y = angle;
-    const hipY = 0.5 + motion * 0.027 * Math.cos(phase * 2);
-    torso.position.y = hipY + 0.009 * Math.sin(time * 3);
+    const idle = (1 - motion) * (1 - wave);
+    const breath = idle * Math.sin(time * 2.37);
+    const hipY = 0.5 + motion * 0.027 * Math.cos(phase * 2) + 0.012 * breath;
+    torso.position.y = hipY + 0.009 * Math.sin(time * 2.37 - 0.38);
     torso.rotation.x = 0.065 * motion;
     torso.rotation.y = Math.sin(phase) * 0.083 * motion;
+    torso.rotation.z = 0.021 * idle * Math.sin(time * 1.46);
     expression(phase, motion, time, wave);
     for (const { side, arm, hip, knee, foot } of limbs) {
       const step = phase + (side < 0 ? Math.PI : 0);
@@ -170,8 +176,8 @@ export function createRobot(scene) {
       knee.position.z = length * hip.scale.y * Math.sin(swivel + bend);
       knee.rotation.x = -swivel + bend;
       foot.position.set(side * span, ankleY, stride);
-      arm.rotation.x = motion * 0.64 * Math.cos(step);
-      arm.rotation.z = side * (0.14 + (side === 1 ? wave * (2.15 + 0.36 * Math.sin(time * 12)) : 0));
+      arm.rotation.x = motion * 0.64 * Math.cos(step) - 0.046 * breath;
+      arm.rotation.z = side * (0.14 + 0.039 * breath + (side === 1 ? wave * (2.15 + 0.36 * Math.sin(time * 12)) : 0));
     }
     shadow.position.set(x, height(x, z, true) + 0.017, z);
   }
