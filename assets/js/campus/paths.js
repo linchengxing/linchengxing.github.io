@@ -68,8 +68,8 @@ const solids = [
   [-1.91, 0.21, 0.52, 1.4], // bench
   [-5.96, 3.51, -4.43, 4.93],
   ...Object.values(exhibits).map((item) => item.bounds),
-  [1.9, -2.7, 2.92, -1.37],
-  [5.26, -2.68, 6.78, -1.05], // vending machine and flowerpot
+  [1.9, -2.7, 3.01, -1.44], // outdoor record bins
+  [5.26, -2.68, 6.78, -1.05], // flowerpot
   [3.85, 2.79, 5.36, 4],
   [5.53, 0.91, 6.7, 2.2],
 ];

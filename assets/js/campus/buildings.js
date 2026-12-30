@@ -2,6 +2,7 @@ import * as T from "./three.module.min.js";
 import { mesh, box, beam, cyl, ring, group, rock, oval, contact, white, silver, navy, wood, blue } from "./shapes.js";
 import { vine } from "./grounds.js";
 import { deskDiscs } from "./discs.js";
+import { shopDisplays } from "./record-shop.js";
 import { terrace, exhibits } from "./paths.js";
 
 const wall = 0xf6efe2,
@@ -274,56 +275,25 @@ function bike(g) {
   box(b, navy, -0.31, 0.012, -0.195, 0.065, 0.024, 0.038);
   contact(b, 0, 0, 0, 2.27, 0.57);
 }
-const bottleColors = [0xff7041, 0x3886db, 0xffcb40, 0xe74339, 0x80bf67, 0xfff5ce, 0x63caff];
-function vending(g) {
-  const v = group(g, 2.17, 0, -2.26);
-  box(v, 0xdf5530, 0, 0.91, 0, 1.03, 1.82, 0.77, 0.04);
-  box(v, glow(0xc2e8ff), 0, 1.27, 0.39, 0.85, 0.83, 0.03);
-  for (let i = 0; i < 3; i++) {
-    box(v, white, 0, 0.89 + i * 0.26, 0.428, 0.8, 0.045, 0.076);
-    for (let j = 0; j < 5; j++) cyl(v, bottleColors[(j + 3 * i) % 7], (j - 2) * 0.145, 1.0025 + i * 0.26, 0.431, 0.055, 0.18, 8);
-  }
-  box(v, navy, 0.25, 0.664, 0.39, 0.23, 0.22, 0.037);
-  box(v, 0xf7b900, 0.24, 0.73, 0.413, 0.12, 0.032, 0.014);
-  box(v, 0xb74c2c, 0, 0.31, 0.39, 0.69, 0.24, 0.046);
-  box(v, silver, 0, 0.34, 0.42, 0.61, 0.1, 0.018);
-  contact(v, 0, 0, 0, 1.72, 1.36);
-}
-function coffeeSign(g) {
-  const s = group(g, 6.29, 1.98, -3.22);
-  s.rotation.y = Math.PI / 2;
-  box(s, 0x1c615f, 0, 0, 0, 0.76, 0.87, 0.12, 0.046);
-  cyl(s, white, -0.021, -0.089, 0.062, 0.125, 0.18, 14, 1.33);
-  ring(s, white, 0.116, -0.076, 0.084, 0.073, 0.016);
-  box(s, white, 0, -0.202, 0.077, 0.412, 0.027, 0.04);
-  for (const x of [-0.09, 0, 0.09]) {
-    beam(s, white, [x, 0.055, 0.065], [x + 0.03, 0.129, 0.065], 0.012);
-    beam(s, white, [x + 0.03, 0.129, 0.065], [x, 0.21, 0.065], 0.012);
-  }
-}
 export function storeBuilding(g, live) {
-  // Shelves sit behind the shopfront so the view changes as the camera turns.
-  box(g, wall, 3.98, 1.52, -4.53, 4.56, 3.04, 3.43, 0.025);
+  // Set the central bay back from the windows to leave room for the counter.
+  box(g, wall, 4.075, 1.1, -4.9475, 1.23, 2.2, 2.595);
   const glazing = glow(0xaec4bf);
-  box(g, glazing, 4.01, 1.12, -2.8, 4.12, 2.2, 0.06);
-  for (const x of [2.88, 5.35]) {
-    box(g, 0x907252, x, 0.136, -2.691, 1.06, 0.272, 0.163);
-    for (const side of [-1, 1]) box(g, wood, x + side * 0.55, 1.055, -2.691, 0.04, 2.11, 0.163);
-    for (let i = 0; i < 5; i++) {
-      const shelfY = 0.3 + i * 0.37;
-      box(g, wood, x, shelfY, -2.691, 1.06, 0.056, 0.163);
-      for (let j = 0; j < 6; j++) {
-        box(g, bottleColors[(i * 4 + j * 11) % 7], x + (j - 2.5) * 0.16, shelfY + 0.028 + 0.12, -2.69, 0.134, 0.24, 0.12);
-      }
-    }
+  for (const [outer, jamb] of [
+    [1.7, 3.46],
+    [6.26, 4.69],
+  ]) {
+    const side = Math.sign(jamb - outer);
+    const width = Math.abs(jamb - outer);
+    box(g, wall, (outer + jamb) / 2, 1.52, -4.53, width, 3.04, 3.43);
+    box(g, glazing, (outer + jamb + side * 0.23) / 2, 1.12, -2.8, width - 0.23, 2.2, 0.06);
   }
+  box(g, wall, 4.075, 2.62, -4.53, 1.23, 0.84, 3.43);
+  const record = shopDisplays(g, live, glazing);
   for (const x of [2.08, 3.46, 4.69, 5.99]) {
     box(g, graphite, x, 1.1, -2.564, 0.054, 2.2, 0.055);
   }
   for (const x of [2.77, 5.34]) box(g, pane, x, 1.13, -2.574, 1.28, 2.16, 0.028);
-  // A darker recess is visible between the two sliding panels.
-  box(g, 0x40506b, 4.075, 1.02, -2.762, 1.16, 2.04, 0.018);
-  box(g, 0xac8760, 4.075, 0.3, -2.737, 1.16, 0.6, 0.037);
   const doors = [];
   for (const side of [-1, 1]) {
     const d = group(live, 4.075 + side * 0.298, 0, -2.525);
@@ -355,21 +325,6 @@ export function storeBuilding(g, live) {
   ivy.rotation.y = Math.PI / 2;
   vine(ivy, 0, 0, 0, 1.28);
   rock(g, 0x6c9e20, 6.13, 3.25, -5.81, 0.28, 0.15, 0.34);
-  // A campus noticeboard, tucked behind the parked bicycle.
-  const notices = group(g, 6.291, 1.71, -4.82);
-  notices.rotation.y = Math.PI / 2;
-  box(notices, wood, 0, 0, 0, 1.74, 1.114, 0.084);
-  box(notices, 0x3a5952, 0, 0, 0.056, 1.616, 0.988, 0.053);
-  for (let i = 0; i < 3; i++) {
-    const print = group(notices, 0.502 * (i - 1), i === 1 ? 0.026 : -0.03, 0.097);
-    print.rotation.z = 0.077 * Math.cos(i * 3.5);
-    box(print, white, 0, 0, 0, 0.436, 0.724, 0.019);
-    box(print, [0xe7ae55, 0xe05a3a, 0x317e82][i], 0, 0.038, 0.013, 0.366, 0.389, 0.01);
-    for (let k = 0; k < 2; k++) box(print, navy, 0, -0.217 - 0.057 * k, 0.012, 0.32 - 0.069 * k, 0.019, 0.012);
-    box(print, 0xe5d4ad, 0, 0.35, 0.019, 0.16, 0.086, 0.014);
-  }
-  coffeeSign(g);
-  vending(g);
   bike(g);
   cyl(g, white, 5.94, 0.26, -2.23, 0.22, 0.52, 10, 1.24);
   for (let i = 0; i < 8; i++) {
@@ -378,5 +333,5 @@ export function storeBuilding(g, live) {
     l.rotation.z = -Math.sin(a) * 0.77;
     l.rotation.x = Math.cos(a) * 0.77;
   }
-  return { doors, glazing };
+  return { doors, glazing, record };
 }

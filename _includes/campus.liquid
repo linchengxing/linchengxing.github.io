@@ -2,7 +2,7 @@
 {% if include.deck and page.lang == 'zh-CN' %}{% assign map_zh = true %}{% endif %}
 <figure class="campus{% if include.deck %} deck-campus{% endif %}" aria-label="{% if map_zh %}互动研究地图{% else %}Interactive robot navigation model{% endif %}">
   <div class="campus-view">
-    <img class="campus-fallback" src="{{ '/assets/img/campus.webp' | relative_url }}" alt="A miniature lab with a point cloud hologram and a courtyard with a robot dog and a game controller." fetchpriority="high">
+    <img class="campus-fallback" src="{{ '/assets/img/campus.webp' | relative_url }}" alt="{% if map_zh %}实验室和游戏光碟、唱片小店之间的庭院里，有全息点云、机器狗和游戏手柄。{% else %}A miniature lab with a holographic point cloud faces a game and record shop across a courtyard with a robot dog and a controller.{% endif %}" fetchpriority="high">
     <canvas aria-label="{% if map_zh %}点击全息投影、机器狗或手柄，进入对应幻灯片。拖动可旋转视角。{% elsif include.deck %}Select the hologram, robot dog or controller to open a slide. Drag to rotate.{% else %}Select the hologram, robot dog or game controller to walk to the corresponding research. Click the floor to walk freely. Drag to orbit, or use the arrow keys to rotate and Enter to change destination.{% endif %}" tabindex="0" hidden></canvas>
     <div class="campus-tools" hidden>
       <span class="campus-target" aria-hidden="true" hidden>

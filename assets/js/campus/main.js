@@ -41,7 +41,7 @@ function init() {
   ];
   const setLabClock = labBuilding(frozen, monitors, invalidate);
   const shop = storeBuilding(frozen, live);
-  for (const d of shop.doors) batch(d);
+  for (const part of [...shop.doors, shop.record]) batch(part);
   batch(frozen);
   const robot = createRobot(scene);
   const stations = createExhibits(scene);
@@ -388,6 +388,7 @@ function init() {
       segment = next.length - 1;
       motion = 0;
       paused = true;
+      if (goal === store) heading = Math.PI;
       status.textContent = zh ? "已到达" : "Arrived.";
       finishMarker();
       if (item) {
@@ -416,8 +417,8 @@ function init() {
     if (paused) return;
     if (wait > 0) {
       wait -= dt;
-      if (destination) {
-        const angle = Math.atan2(destination.center[0] - pos[0], destination.center[1] - pos[1]);
+      if (destination || distance(pos, store) < 0.1) {
+        const angle = destination ? Math.atan2(destination.center[0] - pos[0], destination.center[1] - pos[1]) : Math.PI;
         heading += Math.atan2(Math.sin(angle - heading), Math.cos(angle - heading)) * Math.min(1, dt * 13);
       }
       if (wait <= 0 && segment >= walk.length - 1) {
@@ -496,6 +497,8 @@ function init() {
     const opening = distance(pos, store) < 1.05 ? 1 : 0;
     door = reduce.matches ? opening : T.MathUtils.damp(door, opening, 6, dt);
     shop.doors.forEach((d, i) => (d.position.x = 4.075 + (i ? 1 : -1) * (0.298 + 0.56 * door)));
+    // A 33⅓ rpm LP. The garden clock also respects reduced motion.
+    shop.record.rotation.z = -clock * ((10 * Math.PI) / 9);
     breeze(clock, night, ambient);
     for (const item of stations) item.animate(clock, item === (hovered || destination));
     if (pendingSize) {
@@ -545,7 +548,8 @@ function init() {
     }
     const { x, y, z } = hit.point;
     if (x < -2.5 && y > 1.22) go(lab);
-    else if (x >= 1.54 && z < -2.25 && y > 0.36) go(store);
+    // The outdoor record bins sit in front of the glass doors.
+    else if (x >= 1.54 && z < -1.83 && y > 0.36) go(store);
     else go([x, z]);
   }
   let drag = null;
