@@ -8,6 +8,9 @@ import { createRobot } from "./robot.js";
 import { outward, homeward, lab, store, perimeter, navigate, distance, mix, height } from "./paths.js";
 
 const el = document.querySelector(".campus");
+const inDeck = el.classList.contains("deck-campus");
+const zh = inDeck && document.documentElement.lang.startsWith("zh");
+const openingPanel = inDeck ? document.getElementById("overview") : el.closest(".campus-opening");
 const canvas = el.querySelector("canvas");
 const view = el.querySelector(".campus-view");
 const fallback = el.querySelector(".campus-fallback");
@@ -87,10 +90,12 @@ function init() {
   }
 
   const guide = el.querySelector(".campus-guide");
+  const caption = inDeck && openingPanel.querySelector(".slide-subtitle");
+  const introduction = caption && caption.textContent;
   for (const item of stations) {
     item.link = el.querySelector('[data-place="' + item.id + '"]');
     item.callout = guide.children[Array.from(el.querySelectorAll(".campus-label")).indexOf(item.link)];
-    item.section = document.getElementById(item.id);
+    item.section = document.getElementById(item.link.hash.slice(1));
     item.link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -98,13 +103,19 @@ function init() {
     });
     item.link.onmouseenter = () => hover(item);
     item.link.onmouseleave = () => hover(null);
+    if (inDeck) {
+      item.link.onfocus = () => hover(item);
+      item.link.onblur = () => hover(null);
+    }
   }
   let destination = null,
     hovered = null,
     travelSpeed = 1.09;
   function highlight() {
+    const selected = destination || hovered;
+    if (caption) caption.textContent = selected ? selected.link.title : introduction;
     for (const item of stations) {
-      const active = item === (hovered || destination);
+      const active = item === (inDeck ? selected : hovered || destination);
       item.link.classList.toggle("visiting", active);
       item.callout.classList.toggle("visiting", active);
     }
@@ -121,8 +132,8 @@ function init() {
     destination = null;
     if (expanded) expand();
     highlight();
-    status.textContent = "Arrived at " + item.link.textContent + ".";
-    location.hash = item.id;
+    status.textContent = zh ? "到达" + item.link.textContent : "Arrived at " + item.link.textContent + ".";
+    location.hash = item.link.hash;
   }
   // Fit the silhouette in camera space. The floor and roof extremes change
   // with yaw, and the scene must leave space for controls on narrow screens.
@@ -189,10 +200,11 @@ function init() {
     camera.updateMatrixWorld();
     const points = envelope.map((p) => new T.Vector3(...p).applyMatrix4(camera.matrixWorldInverse));
     const { min, max } = new T.Box3().setFromPoints(points);
-    const usable = h - (expanded ? 130 : w <= 600 ? 111 : w < 900 ? 78 : 64);
+    const cover = inDeck && openingPanel.hidden;
+    const usable = Math.max(1, h - (cover ? 0 : expanded ? 130 : w <= 600 ? 111 : w < 900 ? 78 : 64));
     const scale = zoom * Math.min((w * 0.945) / (max.x - min.x), usable / (max.y - min.y + 0.28));
     const cx = (min.x + max.x) * 0.5,
-      cy = (min.y + max.y) * 0.5 - (w <= 600 ? 22 : 14) / scale;
+      cy = (min.y + max.y) * 0.5 - (cover ? 0 : w <= 600 ? 22 : 14) / scale;
     camera.left = cx - w / (2 * scale);
     camera.right = cx + w / (2 * scale);
     camera.top = cy + h / (2 * scale);
@@ -200,6 +212,9 @@ function init() {
     camera.updateProjectionMatrix();
     positionMarker();
     const frame = view.getBoundingClientRect();
+    // The cover zooms into the map. Project labels in the canvas's own coordinates.
+    const sx = frame.width ? w / frame.width : 1;
+    const sy = frame.height ? h / frame.height : 1;
     for (const item of stations) {
       const rect = item.link.getBoundingClientRect(),
         p = item.anchor.clone().project(camera);
@@ -208,16 +223,16 @@ function init() {
       item.screen.set(x, y);
       item.resize?.(scale);
       item.hitPixels = Math.max(16, scale * item.radius);
-      const left = rect.left - frame.left,
-        right = rect.right - frame.left;
+      const left = (rect.left - frame.left) * sx,
+        right = (rect.right - frame.left) * sx;
       const isPad = item.id === "playnavigation";
       // Leave the controller buttons visible even on a narrow phone.
       const endX = clamp(x + (isPad ? Math.sign((left + right) / 2 - x) * Math.max(5, scale * 0.2) : 0), 3, w - 3);
       const endY = clamp(y, 3, h - 3);
       const origin = clamp(endX, left, right);
-      const above = endY < rect.top - frame.top && endX >= left - 8 && endX <= right + 8;
+      const above = endY < (rect.top - frame.top) * sy && endX >= left - 8 && endX <= right + 8;
       item.link.classList.toggle("connect-above", above);
-      const lineY = (above ? rect.top + 0.7 : rect.bottom - 0.7) - frame.top;
+      const lineY = ((above ? rect.top : rect.bottom) - frame.top) * sy + (above ? 0.7 : -0.7);
       const group = item.callout;
       group
         .querySelector("path")
@@ -231,6 +246,7 @@ function init() {
     invalidate();
   }
   let portraitMode = false;
+  let pendingSize = null;
   function defaultView() {
     yaw = portraitMode ? -0.64 : startYaw;
     pitch = portraitMode ? 1 : startPitch;
@@ -249,7 +265,8 @@ function init() {
     const density = clamp(window.devicePixelRatio * 1.4, 2, 3);
     const budget = matchMedia("(pointer: coarse)").matches ? 3100000 : 5400000;
     const ratio = Math.min(density, Math.sqrt(budget / (w * h)), renderer.capabilities.maxTextureSize / Math.max(w, h));
-    renderer.setDrawingBufferSize(w, h, ratio);
+    // Resizing a canvas clears it. Apply the new dimensions on the draw frame.
+    pendingSize = [w, h, ratio];
     orient();
   }
 
@@ -266,7 +283,7 @@ function init() {
     wave = 0,
     clock = 1;
   function updatePlay() {
-    const label = paused ? "Resume walk" : "Pause walk";
+    const label = zh ? (paused ? "继续行走" : "暂停行走") : paused ? "Resume walk" : "Pause walk";
     button("play").setAttribute("aria-label", label);
     button("play").title = label;
     button("play")
@@ -303,6 +320,7 @@ function init() {
     orient();
   }
   function go(goal, item = null) {
+    if (inDeck && item && destination === item && !paused) return;
     const next = navigate(pos, goal);
     if (next.length < 2) return;
     automatic = false;
@@ -316,15 +334,16 @@ function init() {
       // Fetch the selected figures during the walk, before they enter the viewport.
       for (const img of item.section.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
       const length = next.slice(1).reduce((len, p, i) => len + distance(next[i], p), 0);
-      travelSpeed = clamp(length / 2.3, 1.38, 3.75);
+      travelSpeed = inDeck ? clamp(length / 1.45, 1.9, 5.2) : clamp(length / 2.3, 1.38, 3.75);
     }
     status.textContent = item ? "Walking to " + item.link.textContent + "." : "Walking to the selected point.";
+    if (zh) status.textContent = item ? "正在前往" + item.link.textContent : "正在前往选中位置";
     if (reduce.matches) {
       pos = next.at(-1);
       segment = next.length - 1;
       motion = 0;
       paused = true;
-      status.textContent = "Arrived.";
+      status.textContent = zh ? "已到达" : "Arrived.";
       finishMarker();
       if (item) {
         heading = Math.atan2(item.center[0] - pos[0], item.center[1] - pos[1]);
@@ -387,9 +406,9 @@ function init() {
       }
     }
     if (segment === walk.length - 1) {
-      wait = automatic ? 2.65 : destination ? 0.55 : 0.24;
+      wait = automatic ? 2.65 : destination && !inDeck ? 0.55 : 0.24;
       if (!automatic && !destination) {
-        status.textContent = "Arrived. Select another point or resume the walk.";
+        status.textContent = zh ? "已到达，可选择下一个位置" : "Arrived. Select another point or resume the walk.";
         finishMarker();
       }
     }
@@ -427,6 +446,10 @@ function init() {
     shop.doors.forEach((d, i) => (d.position.x = 4.075 + (i ? 1 : -1) * (0.298 + 0.56 * door)));
     breeze(clock, night, ambient);
     for (const item of stations) item.animate(clock, item === (hovered || destination));
+    if (pendingSize) {
+      renderer.setDrawingBufferSize(...pendingSize);
+      pendingSize = null;
+    }
     renderer.render(scene, camera);
     if (!fallback.hidden) fallback.hidden = true;
     if (ambient || !paused) invalidate();
@@ -436,12 +459,12 @@ function init() {
   const ray = new T.Raycaster();
   function objectAt(e) {
     const rect = canvas.getBoundingClientRect();
-    const pt = new T.Vector2(e.clientX - rect.left, e.clientY - rect.top);
+    const pt = new T.Vector2(((e.clientX - rect.left) * w) / rect.width, ((e.clientY - rect.top) * h) / rect.height);
     return stations.find((item) => item.screen.distanceTo(pt) < item.hitPixels) || null;
   }
   function pick(e) {
     const r = canvas.getBoundingClientRect();
-    ray.setFromCamera(new T.Vector2(((e.clientX - r.left) / w) * 2 - 1, 1 - ((e.clientY - r.top) / h) * 2), camera);
+    ray.setFromCamera(new T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
     const nearby = objectAt(e);
     if (nearby) {
       go(nearby.stop, nearby);
@@ -529,6 +552,8 @@ function init() {
     { passive: false },
   );
   canvas.addEventListener("keydown", (e) => {
+    // Presentation remotes send arrows and space, even when the model has focus.
+    if (inDeck) return;
     switch (e.key) {
       case "ArrowLeft":
         yaw = expanded ? yaw - 0.12 : Math.max(startYaw - 0.69, yaw - 0.12);
@@ -584,20 +609,19 @@ function init() {
   button("time").onclick = () => lighting(!night);
   button("expand").onclick = expand;
 
-  const openingPanel = el.closest(".campus-opening");
   new MutationObserver(() => {
     if (openingPanel.hidden) {
       if (expanded) expand();
       // A manual section change supersedes any unfinished trip to an exhibit.
-      if (destination) reset();
+      if (destination || (inDeck && el.closest(".cover-model"))) reset();
       hover(null);
-    } else {
-      resize();
     }
+    if (!openingPanel.hidden || inDeck) resize();
   }).observe(openingPanel, { attributeFilter: ["hidden"] });
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver((entries) => {
+    // Moving the same canvas between cover and map can queue exit and entry together.
+    visible = entries[entries.length - 1].isIntersecting;
     previous = 0;
     invalidate();
   }).observe(el);
