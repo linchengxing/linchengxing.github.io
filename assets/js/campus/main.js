@@ -619,8 +619,9 @@ function init() {
     if (!openingPanel.hidden || inDeck) resize();
   }).observe(openingPanel, { attributeFilter: ["hidden"] });
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver((entries) => {
+    // Moving the same canvas between cover and map can queue exit and entry together.
+    visible = entries[entries.length - 1].isIntersecting;
     previous = 0;
     invalidate();
   }).observe(el);

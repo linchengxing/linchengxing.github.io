@@ -5,6 +5,7 @@
   const previous = document.querySelector('#slide-previous');
   const next = document.querySelector('#slide-next');
   const count = document.querySelector('#slide-count');
+  const hint = document.querySelector('.deck-hint');
   const language = document.querySelector('#slides-language');
   const fullscreen = document.querySelector('#slides-fullscreen');
   const stage = document.querySelector('.deck-shell');
@@ -56,6 +57,7 @@
     });
     previous.disabled = current === 0;
     next.disabled = current === slides.length - 1;
+    if (hint) hint.hidden = next.disabled;
     if (guide) guide.style.left = (100 * (current + 0.5) / slides.length) + '%';
     count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     if (language) language.hash = slides[current].id;
@@ -68,6 +70,14 @@
 
   previous.addEventListener('click', () => show(current - 1, true));
   next.addEventListener('click', () => show(current + 1, true));
+  // Keep the model, figure viewer and presentation controls independent of click-to-advance.
+  document.body.addEventListener('click', event => {
+    if (next.disabled || event.defaultPrevented || event.button !== 0 || event.detail > 1) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest('a, button, .deck-header, .deck-footer, .deck-campus, .booktabs-wrap, dialog')) return;
+    if (!window.getSelection().isCollapsed) return;
+    show(current + 1, true);
+  });
   links.forEach((link, index) => link.addEventListener('click', event => {
     event.preventDefault();
     show(index, true);
