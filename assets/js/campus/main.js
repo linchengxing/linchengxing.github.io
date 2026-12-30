@@ -272,7 +272,10 @@ function init() {
       dot.setAttribute("r", isPad ? 2 : w < 600 ? 2.25 : 3);
       dot.setAttribute("cx", endX);
       dot.setAttribute("cy", endY);
-      group.style.display = x < 0 || x > w || y < 0 || y > h ? "none" : "";
+      const offscreen = x < 0 || x > w || y < 0 || y > h;
+      group.style.display = offscreen ? "none" : "";
+      // Keep close-ups clear. Visibility preserves the label's anchor on re-entry.
+      item.link.style.visibility = expanded && !inDeck && offscreen ? "hidden" : "";
     }
     invalidate();
   }

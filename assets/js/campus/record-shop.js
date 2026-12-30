@@ -1,4 +1,5 @@
 import * as T from "./three.module.min.js";
+import { jacketSheet, spacing } from "./sleeves.js";
 import { beam, box, contact, cyl, group, mesh, navy, ring, silver, white, wood } from "./shapes.js";
 
 const walnut = 0x774528,
@@ -39,65 +40,6 @@ function hangingSign(g) {
     if (side < 0) lp.rotation.y = Math.PI;
     for (const r of [0.5, 0.73, 0.91]) ring(lp, 0x364252, 0, 0, 0.042, r, 0.009);
   }
-}
-
-// Three pocket-size prints in the bottom right window. Just blocks of ink
-// and colour, with the lower edges tucked behind the lip of the shelf.
-function cornerSleeves(frame) {
-  const sheet = document.createElement("canvas");
-  sheet.width = 384;
-  sheet.height = 128;
-  const ink = sheet.getContext("2d");
-  const swatch = (color, x, y, width, height) => {
-    ink.fillStyle = color;
-    ink.fillRect(x, y, width, height);
-  };
-  const dab = (color, x, y, w, h, a = 0) => {
-    ink.fillStyle = color;
-    ink.beginPath();
-    ink.ellipse(x, y, w, h, a, 0, Math.PI * 2);
-    ink.fill();
-  };
-  // Pulp, Different Class. A cream border, tree canopy and confetti.
-  swatch("#182021", 0, 0, 128, 128);
-  swatch("#dad4bb", 51, 6, 26, 6);
-  swatch("#d3c9ad", 10, 21, 108, 96);
-  swatch("#12211d", 12, 23, 104, 91);
-  for (let j = 0; j < 10; j++) {
-    dab(j % 2 ? "#264035" : "#315044", 20 + 9.5 * j, 34, 8, 6 + (j % 4));
-    const c = ["#b78639", "#3f3b30", "#526364", "#d0c6ac", "#242d2f", "#f6ecd1", "#a07028", "#543a25", "#c8b299", "#c6c1ae"][j];
-    swatch(c, 22 + 8 * j, 77 + (j % 3) * 2, 8, 28);
-    dab("#ddd4c3", 26 + 8 * j, 74 + (j % 3) * 2, 3, 3);
-  }
-  dab("#f8eedc", 65, 96, 8, 14, 0.26);
-  // Scary Monsters (and Super Creeps). Russet and charcoal on ivory.
-  ink.translate(128, 0);
-  swatch("#eee5cf", 0, 0, 128, 128);
-  swatch("#785a49", 53, 7, 63, 3);
-  dab("#4b4142", 71, 33, 15, 19, 0.21);
-  dab("#383035", 79, 83, 20, 34, -0.29);
-  for (let j = 0; j < 8; j++) {
-    dab("#564b49", 77 + Math.sin(j * 1.2) * 7, 23 + j * 12, 14, 10, -0.5);
-    dab("#b5562c", 30 + 17 * Math.cos(j * 0.62), 38 - 13 * Math.sin(j * 0.62), 7, 13, -j * 0.61);
-    dab("#b8c4c8", 10 + 6 * j, 92 + Math.cos(j) * 9, 6, 21, -0.7);
-  }
-  dab("#984335", 27, 59, 7, 2);
-  dab("#a39288", 105, 65, 5, 19, 0.73);
-  // Blur, 13. A dark cap of paint over a tilted field of vermilion.
-  ink.translate(128, 0);
-  swatch("#a5683d", 0, 0, 128, 128);
-  dab("#623834", 46, 36, 29, 34, 0.56);
-  dab("#332638", 54, 24, 22, 20);
-  dab("#503646", 31, 80, 12, 54, -0.28);
-  dab("#bc4326", 71, 96, 41, 65, -0.22);
-  dab("#da622e", 70, 89, 32, 51, -0.18);
-  dab("#bd4931", 85, 51, 16, 12);
-  const map = new T.CanvasTexture(sheet);
-  map.colorSpace = T.SRGBColorSpace;
-  map.anisotropy = 4;
-  // One texture and draw call for the three jackets.
-  mesh(frame, new T.PlaneGeometry(0.942, 0.314), new T.MeshLambertMaterial({ map }), 0, 0.467, 0.129);
-  for (const x of [-0.157, 0.157]) box(frame, walnut, x, 0.467, 0.133, 0.009, 0.314, 0.01);
 }
 
 function bins(g) {
@@ -144,13 +86,7 @@ function windows(g) {
     box(frame, teal, 0, 0.13, 0.077, 1.27, 0.26, 0.154);
     for (const side of [-1, 1]) box(frame, walnut, side * 0.587, 1.14, 0.08, 0.063, 1.77, 0.16);
     for (const y of [0.31, 0.73, 1.15, 1.78]) box(frame, wood, 0, y - 0.028, 0.084, 1.12, 0.056, 0.168);
-    if (right) {
-      cornerSleeves(frame);
-      box(frame, walnut, 0, 0.345, 0.158, 1.12, 0.07, 0.024);
-      spines(frame, -0.53, 0.73, 16, 0.322, 3);
-    } else {
-      for (let i = 0; i < 2; i++) spines(frame, -0.52, 0.31 + 0.42 * i, 16, 0.29, 2 + i);
-    }
+    for (let i = 0; i < 2; i++) spines(frame, -0.52, 0.31 + 0.42 * i, 16, right ? 0.322 : 0.29, 2 + i);
     // A disc slipped halfway out of its sleeve.
     const size = right ? 0.465 : 0.352;
     disc(frame, 0.144, 1.15 + size / 2, 0.061, size / 2, !right);
@@ -160,23 +96,39 @@ function windows(g) {
   }
 }
 
-function gameDisplay(g, glazing) {
-  const bay = group(g, 6.26, 1.795, -4.98);
-  bay.rotation.y = Math.PI / 2;
-  box(bay, teal, 0, 0, 0.02, 1.73, 1.23, 0.06, 0.02);
-  box(bay, glazing, 0, 0, 0.062, 1.574, 1.041, 0.024);
-  for (const s of [-1, 1]) {
-    box(bay, wood, s * 0.82, 0, 0.107, 0.078, 1.19, 0.214);
-    box(bay, wood, 0, s * 0.56, 0.107, 1.59, 0.076, 0.214);
+// Face the courtyard past the sliding doors. Each jacket rests on its own
+// cardboard backing. One cutout texture prints all three without a glass tint.
+function jacketShelf(bay) {
+  const size = 0.572;
+  const row = group(bay, 0, -0.691, 0.226);
+  row.rotation.x = -0.06;
+  for (const i of [-1, 0, 1]) {
+    box(row, 0xf0dabb, i * size * (1 + spacing), size / 2, 0, size, size, 0.032);
   }
-  // Two stacks of game cases and a small, old-fashioned pad above them.
-  const shelf = group(bay, 0, 0, 0.07);
-  spines(shelf, -0.724, -0.521, 14, 0.262, 4);
-  for (let j = 0; j < 4; j++) box(shelf, paper[1 + j], 0.498, -0.489 + j * 0.064, 0.066, 0.406, 0.06, 0.124);
-  box(bay, walnut, 0, -0.2, 0.139, 1.578, 0.064, 0.168);
-  box(bay, teal, -0.267, 0.131, 0.082, 1.025, 0.591, 0.016);
-  const pad = group(bay, -0.271, 0.042, 0.145);
-  pad.scale.setScalar(0.91);
+  const map = new T.CanvasTexture(jacketSheet());
+  map.colorSpace = T.SRGBColorSpace;
+  map.anisotropy = 4;
+  const print = new T.MeshLambertMaterial({ map, alphaTest: 0.5, emissiveMap: map, emissive: 0x87817c });
+  const strip = new T.PlaneGeometry(size * (3 + 2 * spacing), size);
+  mesh(row, strip, print, 0, size / 2, 0.017);
+  box(bay, brass, 0, -0.686, 0.251, 1.886, 0.017, 0.018);
+}
+
+function sideDisplay(g, glazing) {
+  const bay = group(g, 6.26, 1.85, -4.97);
+  bay.rotation.y = Math.PI / 2;
+  box(bay, teal, 0, 0, 0.021, 2.05, 1.545, 0.06, 0.02);
+  box(bay, glazing, 0, 0.356, 0.06, 1.886, 0.678, 0.02);
+  for (const s of [-1, 1]) {
+    box(bay, wood, s * 0.984, 0, 0.126, 0.082, 1.545, 0.252);
+    box(bay, wood, 0, s * 0.732, 0.126, 1.886, 0.08, 0.252);
+  }
+  box(bay, walnut, 0, -0.015, 0.125, 1.886, 0.064, 0.25);
+  jacketShelf(bay);
+  // Leave the upper shelf for the game discs.
+  const shelf = group(bay, 0, 0.017, 0);
+  box(shelf, teal, -0.346, 0.285, 0.079, 1.19, 0.57, 0.018);
+  const pad = group(shelf, -0.332, 0.231, 0.159);
   box(pad, white, 0, 0, 0, 0.49, 0.39, 0.101);
   for (const x of [-0.235, 0.235]) face(pad, white, x, 0, 0, 0.231, 0.103);
   box(pad, navy, -0.234, 0, 0.061, 0.236, 0.08, 0.02);
@@ -184,9 +136,9 @@ function gameDisplay(g, glazing) {
   face(pad, teal, 0.178, -0.049, 0.06, 0.057, 0.025);
   face(pad, orange, 0.304, 0.049, 0.06, 0.057, 0.025);
   box(pad, silver, 0, -0.068, 0.056, 0.094, 0.029, 0.014);
-  box(bay, blueCase, 0.505, 0.124, 0.103, 0.47, 0.584, 0.05, 0.012);
-  box(bay, white, 0.505, 0.354, 0.13, 0.47, 0.063, 0.01);
-  disc(bay, 0.505, 0.081, 0.147, 0.201, true);
+  box(shelf, blueCase, 0.555, 0.292, 0.129, 0.47, 0.584, 0.05, 0.012);
+  box(shelf, white, 0.555, 0.522, 0.156, 0.47, 0.063, 0.01);
+  disc(shelf, 0.555, 0.249, 0.173, 0.201, true);
 }
 
 // Looking past the opening doors reveals the listening counter. Only
@@ -223,6 +175,6 @@ export function shopDisplays(g, live, glazing) {
   hangingSign(g);
   windows(g);
   bins(g);
-  gameDisplay(g, glazing);
+  sideDisplay(g, glazing);
   return counter(g, live, glazing);
 }
