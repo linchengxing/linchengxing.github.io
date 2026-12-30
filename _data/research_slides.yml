@@ -172,7 +172,7 @@ pages:
         - caption: Pretraining time vs. accuracy on ModelNet40 & ScanObjectNN
 
   - id: pony-distill
-    art: experience
+    art: robotaxi
     cols: "1.35fr 0.85fr"
     image: /assets/img/research-slides/ponyai-sequential-distillation.svg
     width: 640
@@ -535,6 +535,7 @@ pages:
       caption: Fixed Game Engine, role-separated Designer–Playtester co-evolution (private hypotheses & stale-asset pruning), and evolution tree T on E_train
 
   - id: melior-n
+    art: wayfinding
     cols: "1.32fr 0.95fr"
     image: /assets/img/research-slides/melior-n-arch.svg
     width: 650
@@ -576,6 +577,7 @@ pages:
       columns: ["Mode", "Format", "Semantics"]
 
   - id: x-nav-training
+    art: wayfinding
     cols: "1.45fr 1fr"
     images:
       - src: /assets/img/research-slides/x-nav-data-pipeline.svg
@@ -602,6 +604,7 @@ pages:
         - caption: MELIOR-N SFT mixture (73.79% nav, 26.21% VQA)
 
   - id: x-nav-sim
+    art: wayfinding
     table:
       - name: NaVILA
         meta: RSS'25
@@ -648,6 +651,7 @@ pages:
       columns: ["Method", "NE↓", "OSR↑", "SR↑", "SPL↑", "NE↓", "SR↑", "SPL↑", "nDTW↑"]
 
   - id: deployment
+    art: wayfinding
     image: /assets/img/research-slides/x-nav-mission.jpg
     width: 1866
     height: 1068

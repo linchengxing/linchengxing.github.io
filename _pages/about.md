@@ -56,62 +56,40 @@ campus: true
   </div>
 </section>
 
-<section class="content-section profile-block" id="experience" aria-labelledby="experience-heading">
-  <div class="section-heading">
-    <h2 id="experience-heading">Experience</h2>
-    <img class="section-art" src="{{ '/assets/img/campus/experience.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
-  </div>
-  <div class="timeline">
-    <article class="timeline-entry affiliation-entry">
-      <p class="timeline-date">Apr 2026 &ndash; Nov 2026</p>
-      <div class="affiliation">
-        <span class="affiliation-logo"><img src="{{ '/assets/img/affiliations/agibot.png' | relative_url }}" alt="" width="152" height="152" loading="lazy"></span>
-        <div class="affiliation-details">
-          <h3>Agibot</h3>
-          <p>Research Intern</p>
-        </div>
-      </div>
-    </article>
-    <article class="timeline-entry affiliation-entry">
-      <p class="timeline-date">Oct 2024 &ndash; Apr 2025</p>
-      <div class="affiliation">
-        <span class="affiliation-logo"><img src="{{ '/assets/img/affiliations/pony.png' | relative_url }}" alt="" width="152" height="152" loading="lazy"></span>
-        <div class="affiliation-details">
-          <h3>Pony.ai</h3>
-          <p>Research Intern</p>
-        </div>
-      </div>
-    </article>
-  </div>
+<section class="content-section profile-block history" id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  <article class="history-entry">
+    <img class="history-art" src="{{ '/assets/img/campus/wayfinding.webp' | relative_url }}" width="640" height="480" alt="" loading="lazy">
+    <img class="affiliation-logo" src="{{ '/assets/img/affiliations/agibot.png' | relative_url }}" width="152" height="152" alt="" loading="lazy">
+    <h3>AgiBot</h3>
+    <p class="history-meta">Research Intern <span><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-11">Nov 2026</time></span></p>
+    <p class="history-note">I helped train and deploy <a href="{{ '/slides/#x-nav-training' | relative_url }}">X-Nav</a>, a vision-language navigation system for the Lingxi X2 humanoid.</p>
+  </article>
+  <article class="history-entry">
+    <img class="history-art" src="{{ '/assets/img/campus/robotaxi.webp' | relative_url }}" width="640" height="480" alt="" loading="lazy">
+    <img class="affiliation-logo pony" src="{{ '/assets/img/affiliations/pony.png' | relative_url }}" width="152" height="152" alt="" loading="lazy">
+    <h3>Pony.ai</h3>
+    <p class="history-meta">Research Intern <span><time datetime="2024-10">Oct 2024</time> – <time datetime="2025-04">Apr 2025</time></span></p>
+    <p class="history-note">I worked on <a href="{{ '/slides/#pony-distill' | relative_url }}">vision models for autonomous driving</a>, from pretraining on 10M+ images to distilling ViT-B into ViT-Tiny.</p>
+  </article>
 </section>
 
-<section class="content-section profile-block" id="education" aria-labelledby="education-heading">
-  <div class="section-heading">
-    <h2 id="education-heading">Education</h2>
-    <img class="section-art" src="{{ '/assets/img/campus/education.webp' | relative_url }}" alt="" width="640" height="480" loading="lazy">
-  </div>
-  <div class="timeline">
-    <article class="timeline-entry affiliation-entry">
-      <p class="timeline-date">Sep 2025 &ndash; Present</p>
-      <div class="affiliation">
-        <span class="affiliation-logo"><img src="{{ '/assets/img/affiliations/uestc.png' | relative_url }}" alt="" width="152" height="152" loading="lazy"></span>
-        <div class="affiliation-details">
-          <h3>University of Electronic Science and Technology of China</h3>
-          <p>Master's student in Computer Technology <span class="text-separator">·</span> Rank: 2/81</p>
-        </div>
-      </div>
-    </article>
-    <article class="timeline-entry affiliation-entry">
-      <p class="timeline-date">Sep 2021 &ndash; Jun 2025</p>
-      <div class="affiliation">
-        <span class="affiliation-logo"><img src="{{ '/assets/img/affiliations/gdut.png' | relative_url }}" alt="" width="152" height="152" loading="lazy"></span>
-        <div class="affiliation-details">
-          <h3>Guangdong University of Technology</h3>
-          <p>Bachelor's degree in Computer Science and Technology <span class="text-separator">·</span> Advisor: Ruichu Cai</p>
-        </div>
-      </div>
-    </article>
-  </div>
+<section class="content-section profile-block history" id="education" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education</h2>
+  <article class="history-entry">
+    <img class="history-art" src="{{ '/assets/img/campus/experience.webp' | relative_url }}" width="640" height="480" alt="" loading="lazy">
+    <img class="affiliation-logo seal" src="{{ '/assets/img/affiliations/uestc.png' | relative_url }}" width="152" height="152" alt="" loading="lazy">
+    <h3>University of Electronic Science and Technology of China</h3>
+    <p class="history-meta">M.S. in Computer Technology <span><time datetime="2025-09">Sep 2025</time> – Present</span></p>
+    <p class="history-note">I’m advised by Wen Li and Lixin Duan and rank 2nd in a class of 81.</p>
+  </article>
+  <article class="history-entry">
+    <img class="history-art" src="{{ '/assets/img/campus/education.webp' | relative_url }}" width="640" height="480" alt="" loading="lazy">
+    <img class="affiliation-logo seal" src="{{ '/assets/img/affiliations/gdut.png' | relative_url }}" width="152" height="152" alt="" loading="lazy">
+    <h3>Guangdong University of Technology</h3>
+    <p class="history-meta">B.Eng. in Computer Science and Technology <span><time datetime="2021-09">Sep 2021</time> – <time datetime="2025-06">Jun 2025</time></span></p>
+    <p class="history-note">I studied <a href="#point-clouds">self-supervised learning for 3D point clouds</a> under the supervision of Ruichu Cai.</p>
+  </article>
 </section>
 
 <section class="content-section profile-block" id="awards" aria-labelledby="awards-heading">

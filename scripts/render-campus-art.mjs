@@ -28,7 +28,7 @@ try {
 
 async function render() {
   const T = await import("./three.module.min.js");
-  const { group, mesh, box, beam, cyl, oval, ring, rock, contact, navy, blue, white, wood } = await import("./shapes.js");
+  const { group, mesh, box, beam, cyl, oval, ring, rock, contact, navy, blue, white, wood, silver } = await import("./shapes.js");
   const { bed } = await import("./grounds.js");
   const { desk } = await import("./buildings.js");
   const { createRobot } = await import("./robot.js");
@@ -132,6 +132,104 @@ async function render() {
     }
     photograph(item.id, g, 0.76, item.id === "playnavigation" ? 0.6 : 0.44);
   }
+
+  // The internship illustrations share the campus materials, camera and paper.
+  // A wayfinding post by the tactile paving on the robot's walk.
+  const junction = plinth();
+  for (let i = -2; i <= 2; i++) {
+    const tile = group(junction, i * 0.406, 0.009, 0.66);
+    box(tile, 0xe0a74d, 0, 0, 0, 0.395, 0.018, 0.2);
+    for (let j = -1; j <= 1; j++) box(tile, 0xf6c66a, 0, 0.012, j * 0.049, 0.325, 0.015, 0.02);
+  }
+  const pole = group(junction, 0.54, 0, -0.59);
+  cyl(pole, silver, 0, 0.035, 0, 0.131, 0.07, 12);
+  cyl(pole, navy, 0, 0.78, 0, 0.044, 1.56, 12);
+  for (const [level, angle, side, color] of [
+    [1.39, 0.16, 1, 0x276776],
+    [1.09, 0.95, -1, 0xb4532e],
+  ]) {
+    const sign = group(pole, 0, level, 0);
+    sign.rotation.y = angle;
+    box(sign, color, 0, 0, 0.074, 0.88, 0.239, 0.058, 0.016);
+    box(sign, white, 0, 0, 0.11, 0.53, 0.032, 0.014);
+    for (const end of [-1, 1]) box(sign, white, side * 0.224, end * 0.035, 0.11, 0.121, 0.032, 0.014).rotation.z = -end * side * 0.72;
+  }
+  plant(junction, -0.79, 0.289, 0.74);
+  createRobot(junction).pose([-0.14, 0.18], 1.18, 0.12, 0.9, 1.5, 0);
+  photograph("wayfinding", junction, 0.72, 0.385);
+
+  // A small autonomous test vehicle with a roof sensor and a marked lane.
+  const street = plinth();
+  box(street, 0x647480, 0.165, 0.004, 0, 1.812, 0.009, 1.955);
+  for (let j = -2; j <= 2; j++) box(street, white, 0.912, 0.01, j * 0.387, 0.043, 0.01, 0.206);
+  box(street, 0xf0bc65, -0.615, 0.01, 0, 0.034, 0.009, 1.946);
+  for (let j = -2; j <= 2; j++) box(street, 0xd3cec5, -0.899, 0.049, j * 0.389, 0.35, 0.098, 0.38, 0.007);
+  const tree = group(street, -0.898, 0.1, 0.062);
+  cyl(tree, wood, 0, 0.4, 0, 0.055, 0.8, 9, 0.7);
+  for (const [x, y, z, r, c] of [
+    [0, 0.913, 0, 0.315, 0x719254],
+    [-0.121, 0.928, 0.111, 0.217, 0x84a94e],
+    [0.072, 1.137, 0.057, 0.213, 0x9eb865],
+    [-0.08, 1.09, -0.112, 0.18, 0x97ae55],
+  ]) {
+    rock(tree, c, x, y, z, r, r * 1.1, r, 1);
+  }
+  for (const z of [0.52, 0.88]) {
+    const post = group(street, -0.893, 0.1, z);
+    cyl(post, white, 0, 0.168, 0, 0.041, 0.336);
+    cyl(post, 0xe5a544, 0, 0.243, 0, 0.043, 0.071);
+  }
+  const car = group(street, 0.129, 0.009, 0.02);
+  const glass = 0x1e3947,
+    trim = 0x163243,
+    paint = 0xf8f7ea,
+    livery = 0x199d9f;
+  contact(car, 0, 0, 0, 1.39, 2.31, 0.57);
+  box(car, trim, 0, 0.203, 0, 0.779, 0.201, 1.724, 0.08, 3);
+  box(car, paint, 0, 0.312, 0, 0.812, 0.299, 1.81, 0.105, 3);
+  // Sloping laminated glass, wider at the waist.
+  const panes = new T.BoxGeometry(0.742, 0.28, 1.308);
+  const pts = panes.attributes.position;
+  for (let j = 0; j < pts.count; j++) {
+    if (pts.getY(j) > 0) {
+      pts.setX(j, pts.getX(j) * 0.847);
+      pts.setZ(j, pts.getZ(j) * 0.659 - 0.054);
+    }
+  }
+  panes.computeVertexNormals();
+  mesh(car, panes, glass, 0, 0.556, -0.088);
+  box(car, paint, 0, 0.703, -0.142, 0.651, 0.065, 0.923, 0.031, 3);
+  for (const side of [1, -1]) {
+    for (const end of [-1, 1]) beam(car, paint, [side * 0.371, 0.416, end * 0.654 - 0.088], [side * 0.315, 0.694, end * 0.431 - 0.142], 0.021);
+    beam(car, trim, [side * 0.372, 0.416, -0.11], [side * 0.316, 0.696, -0.127], 0.022);
+    box(car, livery, side * 0.406, 0.298, 0, 0.011, 0.081, 0.786);
+    box(car, blue, side * 0.407, 0.298, -0.25, 0.011, 0.081, 0.202);
+    box(car, trim, side * 0.416, 0.494, 0.326, 0.132, 0.061, 0.073, 0.022);
+    box(car, glass, side * 0.237, 0.359, 0.89, 0.222, 0.067, 0.038, 0.012);
+    box(car, 0xffdea2, side * 0.237, 0.362, 0.912, 0.19, 0.035, 0.012);
+    for (const z of [-0.57, 0.57]) {
+      const wheel = group(car, side * 0.396, 0.169, z);
+      for (const [color, offset, r, depth] of [
+        [0x19252d, 0, 0.169, 0.104],
+        [silver, 0.055, 0.113, 0.009],
+        [trim, 0.061, 0.078, 0.01],
+        [white, 0.071, 0.032, 0.012],
+      ]) {
+        cyl(wheel, color, side * offset, 0, 0, r, depth, 24).rotation.z = Math.PI / 2;
+      }
+    }
+  }
+  box(car, trim, 0, 0.251, 0.905, 0.39, 0.068, 0.015);
+  box(car, white, 0, 0.25, 0.915, 0.158, 0.054, 0.011);
+  box(car, navy, 0, 0.758, -0.084, 0.574, 0.056, 0.245, 0.027);
+  for (const [color, y, r, h] of [
+    [paint, 0.818, 0.14, 0.064],
+    [glass, 0.898, 0.11, 0.096],
+    [paint, 0.964, 0.121, 0.036],
+  ])
+    cyl(car, color, 0, y, -0.084, r, h, 24);
+  for (const side of [-1, 1]) cyl(car, livery, side * 0.231, 0.812, -0.084, 0.047, 0.054, 16);
+  photograph("robotaxi", street, 0.968, 0.433);
 
   const work = plinth();
   const furniture = group(work);

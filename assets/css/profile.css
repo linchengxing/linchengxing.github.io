@@ -50,6 +50,7 @@ body {
   --nav-gap: clamp(16px, 1.9vw, 28px);
   --background: #fbfaf5;
   --page-bg: var(--background);
+  --figure-paper: var(--background);
   --ink: #222f37;
   --body: #2c383f;
   --accent: #225778;
@@ -72,6 +73,7 @@ body.night {
   color-scheme: dark;
   --background: #19252f;
   --page-bg: var(--background);
+  --figure-paper: #e5ece9;
   --ink: #faf8ef;
   --body: #dfe6f6;
   --muted: #b7c6dd;
@@ -456,8 +458,7 @@ h2 {
 .interest h3 {
   flex: 0 0 29%;
 }
-.interest p,
-.affiliation-details p {
+.interest p {
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.58;
@@ -627,13 +628,32 @@ h2 {
   gap: 18px;
   margin-top: 12px;
 }
+/* A local paper colour lets each plot meet the page without a white matte.
+   Darken limits only channels brighter than the paper. No thresholding
+   of labels, thin lines or highlights in the original research files. */
+.clean-figure > a,
+.paper-preview,
+.viewer-image {
+  isolation: isolate;
+  background-color: var(--figure-paper);
+}
+/* Keep the logo backdrop with the entry during section transitions. */
+.cover-entry,
+.history-entry {
+  background-color: var(--background);
+}
+.clean-figure img,
+.paper-preview img,
+.viewer-image img,
+.cover-logo,
+.affiliation-logo {
+  mix-blend-mode: darken;
+}
 .paper-preview {
   position: relative;
   display: grid;
   place-items: center;
   cursor: zoom-in;
-  background: #fff;
-  border: 1px solid var(--rule);
   padding: 6px;
   aspect-ratio: 1.66;
 }
@@ -655,10 +675,10 @@ h2 {
   stroke-width: 1.7;
   fill: none;
   padding: 4px;
-  background: white;
+  background: var(--figure-paper);
 }
-.paper-preview:is(:hover, :focus-visible) {
-  border-color: var(--accent);
+.paper-preview:hover {
+  outline: 1px solid var(--accent);
 }
 .paper-preview:is(:hover, :focus-visible) svg {
   opacity: 1;
@@ -702,7 +722,6 @@ body:has(.figure-viewer[open]) {
   font-size: 28px;
 }
 .viewer-image {
-  background: white;
   border-top: 1px solid var(--rule);
   padding: 16px;
 }
@@ -736,30 +755,148 @@ body:has(.figure-viewer[open]) {
 .timeline-date {
   flex: none;
 }
-.affiliation {
-  display: flex;
-  align-items: center;
-  gap: 18px;
+/* Place dates with the role so long university names can use the full line. */
+.page-content > .history {
+  display: block;
+  max-width: 1050px;
+}
+.routed .page-content > .history {
+  padding-block: clamp(4px, 2vh, 24px);
+}
+.history::before {
+  display: none;
+}
+.history h2 {
+  font-size: clamp(39px, 3.7vw, 54px);
+  margin-bottom: 0.35em;
+}
+.history-entry {
+  --mark: clamp(40px, 4vw, 55px);
+  display: grid;
+  grid-template-columns: var(--mark) minmax(0, 1fr) 23%;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  align-items: start;
+  column-gap: clamp(18px, 2vw, 32px);
+  padding-block: clamp(18px, 2.2vw, 31px);
+  border-top: 1px solid var(--rule);
+}
+.history-entry:last-child {
+  padding-bottom: 0;
+}
+.history-art {
+  grid-area: 1 / 3 / -1;
+  align-self: center;
+  width: 100%;
 }
 .affiliation-logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 54px;
-  height: 54px;
-  background: white;
-  padding: 3px;
+  grid-area: 2 / 1 / 5;
+  width: var(--mark);
 }
 .night .affiliation-logo {
-  border-radius: 6px;
+  mix-blend-mode: normal;
 }
-.affiliation-details p {
-  font-size: 15px;
-  margin-top: 6px;
+/* This mark is printed on white. Let the white drop out against dark ink. */
+.night .affiliation-logo.pony {
+  filter: invert(1) hue-rotate(180deg) brightness(1.9);
+  mix-blend-mode: screen;
 }
-.text-separator {
-  color: var(--subtle-ink);
-  margin: 0 3px;
+.affiliation-logo.seal {
+  clip-path: circle(47.3%);
+}
+.history h3 {
+  grid-area: 2 / 2;
+  font: 570 clamp(26px, 2.39vw, 34px) / 1.12 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.019em;
+  text-wrap: balance;
+}
+.history-meta {
+  grid-area: 3 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12em 0.8em;
+  margin-top: 7px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.45;
+  font-weight: 555;
+  letter-spacing: -0.012em;
+}
+.history-meta span {
+  font-size: 0.87em;
+  font-weight: 475;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.history-meta span::before {
+  content: "·";
+  margin-right: 0.8em;
+}
+.history-note {
+  grid-area: 4 / 2;
+  max-width: 60ch;
+  margin-top: 13px;
+  font-size: clamp(16px, 1.24vw, 17.5px);
+  letter-spacing: -0.006em;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.history-note a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.history-note a:hover {
+  text-decoration-color: currentColor;
+}
+@media (max-width: 980px) {
+  .history-entry {
+    grid-template-columns: var(--mark) minmax(0, 1fr) 21%;
+    column-gap: 16px;
+  }
+  .history-meta {
+    flex-direction: column;
+  }
+  .history-meta span::before {
+    content: none;
+  }
+}
+@media (max-width: 680px) {
+  .history h2 {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+  .history-entry {
+    --mark: 36px;
+    grid-template-columns: var(--mark) minmax(0, 1fr) clamp(88px, 25vw, 138px);
+    grid-template-rows: auto auto auto;
+    padding-block: 22px;
+    column-gap: 12px;
+  }
+  .history-entry h3 {
+    grid-area: 1 / 2 / auto / -1;
+    font-size: clamp(23px, 5.9vw, 28px);
+    align-self: center;
+  }
+  .affiliation-logo {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+  .history-meta {
+    grid-area: 2 / 1 / auto / 3;
+    margin-block: 13px;
+    align-self: center;
+  }
+  .history-note {
+    grid-area: 3 / 1 / auto / -1;
+    margin-top: 3px;
+    font-size: 15px;
+  }
+  .history-art {
+    grid-area: 2 / 3;
+    margin-block: 5px;
+  }
 }
 .awards-list h3 {
   font-size: clamp(18px, 1.5vw, 22px);
@@ -804,23 +941,6 @@ body:has(.figure-viewer[open]) {
   }
   .interest p {
     margin-top: 5px;
-  }
-  .affiliation-entry {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 6px 16px;
-  }
-  .affiliation {
-    display: contents;
-  }
-  .affiliation-logo {
-    width: 48px;
-    height: 48px;
-    grid-area: 1/1/3/2;
-  }
-  .affiliation-details,
-  .affiliation-entry .timeline-date {
-    grid-column: 2;
   }
   .paper-entry {
     grid-template-columns: minmax(0, 1fr) 33%;
@@ -976,9 +1096,6 @@ body:has(.figure-viewer[open]) {
   }
   .timeline-entry {
     gap: 6px 14px;
-  }
-  .affiliation-details p {
-    font-size: 14px;
   }
   .site-footer-inner {
     padding: 20px 8px 30px;
