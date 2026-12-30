@@ -7,11 +7,7 @@
     <meta name="description" content="{{ site.description | strip_html | strip | escape }}">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
-    {% if site.icon.size <= 4 %}
-      <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>">
-    {% elsif site.icon != blank %}
-      <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
-    {% endif %}
+    {% include favicon.liquid %}
     <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
     {% if page.campus %}<link rel="stylesheet" href="{{ '/assets/css/campus.css' | relative_url }}">{% endif %}
   </head>
