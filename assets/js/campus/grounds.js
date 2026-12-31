@@ -15,7 +15,7 @@ export function vine(g, x, y, z, s = 1) {
     for (let j = 0; j < strand; j++) {
       const leaf = rock(
         g,
-        j % 2 ? 0x7baf33 : 0x498528,
+        j % 2 ? 0x62905a : 0x285b45,
         x + (i - 1.5) * 0.112 * s,
         y - j * 0.093 * s,
         z + 0.02 * s * j,
@@ -61,17 +61,28 @@ function tree(g, x, y, z, s) {
     beam(t, bark, a, b, r, 7);
   const leaves = group(t, 0, 2.5, 0);
   for (const [a, b, c, r, col] of [
-    [-0.95, 0.59, 0.53, 0.89, 0x81bd32],
-    [0.92, 0.55, 0.13, 0.87, 0x71ad22],
-    [0.34, 0.92, -0.66, 1.01, 0x8cc932],
-    [-0.31, 1.02, 0.1, 1.13, 0x8ac537],
-    [0.08, 0.51, 0.92, 0.72, 0x76b729],
-    [-0.12, 1.62, -0.24, 0.91, 0xa9d638],
-    [0.89, 0.18, -0.48, 0.54, 0x77ab20],
+    [-0.95, 0.59, 0.53, 0.89, 0x729862],
+    [0.92, 0.55, 0.13, 0.87, 0x638c59],
+    [0.34, 0.92, -0.66, 1.01, 0x98b864],
+    [-0.31, 1.02, 0.1, 1.13, 0x8fb969],
+    [0.08, 0.51, 0.92, 0.72, 0x579062],
+    [-0.12, 1.62, -0.24, 0.91, 0xb6cc78],
+    [0.89, 0.18, -0.48, 0.54, 0x457c6a],
   ]) {
     const l = canopy(leaves, col, a, b, c, r);
     l.rotation.x = a;
     l.rotation.z = b;
+    // Clusters overlap each main mass, with a lighter edge towards the sun.
+    const random = randomSequence(913 + Math.round(a * 59));
+    for (let i = 0; i < 12; i++) {
+      const angle = i * 2.4,
+        dy = 0.15 + random() * 1.17;
+      const dx = Math.cos(angle) * Math.sin(dy),
+        dz = Math.sin(angle) * Math.sin(dy);
+      const side = 0.18 + 0.24 * random();
+      const color = new T.Color(col).offsetHSL((random() - 0.5) * 0.045, 0.014, random() * 0.123 - 0.04);
+      rock(leaves, color, a + dx * r, b + Math.cos(dy) * r * 0.85, c + dz * r, side * r, side * r * 0.76, side * r);
+    }
   }
   contact(g, x, y, z, 1.55 * s, 1.5 * s, 0.37);
   return leaves;
@@ -90,10 +101,10 @@ function flowers(g, x, z, seed, w, d) {
     rock(g, 0xffba14, a, h + 0.02, b, 0.033);
   }
 }
-function bed(g, x, z, w, d, h, seed, plantTree = false) {
+export function bed(g, x, z, w, d, h, seed, plantTree = false) {
   const rand = randomSequence(seed);
   box(g, 0xe4ded1, x, h / 2, z, w, h, d, 0.024);
-  box(g, 0x99c23a, x, h, z, w - 0.14, 0.042, d - 0.14, 0.019);
+  box(g, 0x90b059, x, h, z, w - 0.14, 0.042, d - 0.14, 0.019);
   contact(g, x, 0, z, w * 1.65, d * 1.6, 0.27);
   const n = Math.round(w * d * 1.7);
   for (let i = 0; i < n; i++) {
@@ -101,7 +112,7 @@ function bed(g, x, z, w, d, h, seed, plantTree = false) {
       b = z + (rand() - 0.5) * (d - 0.38);
     if (plantTree && Math.hypot(a - x, b - z) < 0.53) continue;
     const r = 0.11 + rand() * 0.21;
-    const color = [0x5c9a32, 0x7eaf2a, 0xb4d734, 0xc2c6cc, 0x8d9eac][Math.floor(rand() * 5)];
+    const color = [0x437b56, 0x749c4a, 0xb3bd4d, 0xc2c6cc, 0x8d9eac][Math.floor(rand() * 5)];
     rock(g, color, a, h + r * 0.29, b, r * 1.14, r * 0.96, r);
     contact(g, a, h + 0.022, b, r * 3, r * 3);
   }
@@ -110,7 +121,7 @@ function bed(g, x, z, w, d, h, seed, plantTree = false) {
   const row = Math.min(d * 0.21, Math.max(0, (d - 0.56) / 2));
   flowers(stems, w * 0.23, row, seed + 1, w, d);
   if (w > 1.5) flowers(stems, -w * 0.29, row, seed + 62, w, d);
-  const greens = [0x40842b, 0x6caa26, 0xa1cd32];
+  const greens = [0x2b6c49, 0x499356, 0x83a65b];
   const tufts = Math.ceil(2 * (w + d));
   for (let i = 0; i < tufts; i++) {
     const a = ((i + rand()) / tufts - 0.5) * (w - 0.34);
@@ -139,7 +150,7 @@ function bench(g, x, z) {
 }
 function rail(g, a, b) {
   const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.05);
-  const color = 0x8495a8;
+  const color = 0x65777b;
   for (let i = 0; i <= n; i++) {
     const [x, y, z] = a.map((v, j) => v + ((b[j] - v) * i) / n);
     cyl(g, color, x, y + 0.36, z, 0.024, 0.77);
@@ -267,6 +278,21 @@ export function grounds(g) {
   ];
   const trees = [tree(g, 0.88, 0.45, -0.48, 0.98), tree(g, 0.76, 0.52, -4.91, 0.698)];
   bench(g, -0.69, 0.775);
+  const bag = group(g, -1.193, 0.52, 0.768);
+  bag.rotation.y = 0.214;
+  box(bag, 0xac512d, 0, 0.305, 0, 0.514, 0.616, 0.316, 0.088);
+  box(bag, 0xe59141, 0, 0.221, 0.178, 0.415, 0.296, 0.135, 0.049);
+  box(bag, 0x703f28, 0, 0.3, 0.247, 0.37, 0.025, 0.012);
+  for (const x of [-0.08, 0.08]) box(bag, 0x63392f, x, 0.641, 0, 0.034, 0.084, 0.039);
+  box(bag, 0x63392f, 0, 0.696, 0, 0.19, 0.039, 0.039);
+  const random = randomSequence(1144);
+  for (let i = 0; i < 19; i++) {
+    const x = -0.2 + random() * 3.65,
+      z = 1.15 + random() * 1.02;
+    const leaf = rock(g, i % 2 === 0 ? 0xd9922c : 0xb1a74e, x, 0.012, z, 0.069, 0.012, 0.034);
+    leaf.rotation.y = random() * 6.28;
+    leaf.castShadow = false;
+  }
   const lantern = new T.MeshBasicMaterial({ color: 0xf5f8ff });
   for (const [x, z] of posts) {
     cyl(g, 0xc1ccdd, x, 0.33, z, 0.1, 0.66, 16);
