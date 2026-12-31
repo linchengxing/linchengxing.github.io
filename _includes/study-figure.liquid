@@ -1,0 +1,14 @@
+{% assign work = include.study %}
+{% assign figure_text = work[language] %}
+{% assign source = include.preview.src | default: work.image | relative_url %}
+{% assign alt = figure_text.alt %}
+{% assign label = figure_text.caption %}
+{% if include.preview %}
+  {% assign alt = figure_text.preview_alt %}
+  {% assign label = alt %}
+{% endif %}
+<figure class="clean-figure">
+  <a href="{{ source }}" target="_blank" rel="noopener" aria-label="{{ work.name }} · {{ label | escape }}">
+    <img src="{{ source }}" width="{{ include.preview.width | default: work.width }}" height="{{ include.preview.height | default: work.height }}" alt="{{ alt | escape }}">
+  </a>
+</figure>

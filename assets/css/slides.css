@@ -341,13 +341,6 @@
 .arc-num {
   font-size: 1.38cqw;
 }
-.slide-part2-arc .arc-list a {
-  padding-block: 0.91cqw;
-}
-.slide-part2-arc .arc-content p {
-  margin-top: 0.34cqw;
-  font-size: 1.34cqw;
-}
 
 /* Keep the title and venue in a consistent position while figures use the remaining area. */
 .slide:not(.slide-overview, .slide-chapter) > .slide-header {
@@ -427,6 +420,73 @@
   flex: 1;
   display: flex;
   align-items: center;
+}
+
+/* Compare the studies on shared benchmarks. Each figure opens at its original scale. */
+.study-columns {
+  display: grid;
+  grid-template-columns: 1.12fr 0.86fr 1.02fr;
+  gap: 2.8cqw;
+}
+.study-columns article {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 1.1cqw;
+  font-size: 1.4cqw;
+}
+.study-columns header,
+.study-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--accent);
+}
+.study-columns h3 {
+  font: 560 2.18cqw/1.18 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.study-columns h3 a {
+  color: inherit;
+}
+.study-columns h3 span {
+  color: var(--accent);
+  font: 400 0.68em var(--sans);
+}
+.study-columns .clean-figure img {
+  height: 21.4cqw;
+}
+.study-columns article > p:lang(zh) {
+  text-wrap: balance;
+}
+.study-columns dl {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.6em;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.8cqw;
+  font-size: 1.25cqw;
+  color: var(--muted);
+}
+.study-columns dd {
+  color: var(--accent);
+  font-size: 1.35em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.study-footer {
+  margin-top: 1.3cqw;
+  color: var(--muted);
+  font-size: var(--caption);
+}
+.study-footer button {
+  color: var(--accent);
+  font-weight: 600;
+}
+.study-footer button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .clean-points li + li {
   margin-top: 1.35cqw;
@@ -555,6 +615,72 @@
   font-size: 0.84em;
   color: var(--muted);
   font-weight: 400;
+}
+.deck-appendix {
+  width: min(94vw, 540px);
+  max-height: 94dvh;
+  border: none;
+  padding: 0;
+  background: var(--background);
+  color: var(--body);
+}
+.deck-appendix::backdrop {
+  background: rgba(10, 21, 50, 0.62);
+}
+body:has(.deck-appendix[open]) {
+  overflow: hidden;
+}
+.deck-appendix .viewer-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--background);
+  border-bottom: 1px solid var(--rule);
+}
+.deck-appendix h2 {
+  font-size: clamp(19px, 3vw, 24px);
+}
+.study-details {
+  padding: 18px clamp(12px, 3vw, 24px);
+}
+.study-details .clean-figure {
+  margin-bottom: 14px;
+}
+.study-details .clean-figure img {
+  max-height: 290px;
+}
+.study-details .booktabs {
+  font-size: 16px;
+}
+.study-details .booktabs caption {
+  font-size: 1.1em;
+  padding-bottom: 8px;
+}
+.study-details :is(th, td) {
+  padding: 6px 5px;
+}
+.study-details p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (min-width: 1050px) {
+  .deck-appendix {
+    width: min(96vw, 1620px);
+  }
+  .study-tables {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .study-details {
+    padding: 18px min(1.25vw, 24px) 24px;
+  }
+  .study-details .clean-figure img {
+    height: min(20vw, 35dvh);
+  }
+  .study-details .booktabs {
+    font-size: min(1.16vw, 17px);
+  }
 }
 .booktabs-wide {
   font-size: 1.53cqw;
@@ -787,6 +913,7 @@
   .slide-overview .arc-list,
   .slide-chapter,
   .closing-grid,
+  .study-columns,
   .figure-pair,
   .figure-points-split,
   .figure-table-split,
@@ -907,6 +1034,9 @@
   .slide-header .slide-subtitle {
     grid-column: 1 / -1;
   }
+  .slide-vln-memory .slide-title-row h2 {
+    text-wrap: balance;
+  }
   .slide-body {
     padding-top: 26px;
   }
@@ -915,6 +1045,34 @@
   }
   .slide-body .clean-figure figcaption {
     margin-top: 10px;
+  }
+  .study-columns article {
+    font-size: var(--copy);
+    gap: 14px;
+  }
+  .study-columns article + article {
+    border-top: 1px solid var(--rule);
+    padding-top: 25px;
+  }
+  .study-columns h3 {
+    font-size: 24px;
+  }
+  .study-columns .clean-figure img {
+    height: auto;
+    max-width: 440px;
+  }
+  .study-columns dl {
+    font-size: 14px;
+    padding: 0;
+    border: none;
+  }
+  .study-footer {
+    margin-top: 18px;
+    gap: 8px;
+  }
+  .study-footer button {
+    flex: none;
+    min-height: 44px;
   }
   .slide-body .clean-points li + li {
     margin-top: 12px;
@@ -1049,6 +1207,12 @@
   }
 }
 @media screen and (max-width: 560px) {
+  .study-details .booktabs {
+    font-size: clamp(11px, 3.35vw, 14px);
+  }
+  .study-details :is(th, td) {
+    padding: 7px 2px;
+  }
   .slide:not(.slide-overview, .slide-chapter) > .slide-header {
     grid-template-columns: minmax(0, 1fr) clamp(62px, 20cqw, 78px);
   }
@@ -1244,7 +1408,7 @@
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
-  .slides-page :is(.deck-header, .deck-footer, .skip-link, dialog) {
+  .slides-page :is(.deck-header, .deck-footer, .skip-link, .study-footer button, dialog) {
     display: none !important;
   }
   .deck-shell,

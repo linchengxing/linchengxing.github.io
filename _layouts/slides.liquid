@@ -1,7 +1,7 @@
 {% assign is_zh = false %}{% if page.lang == 'zh-CN' %}{% assign is_zh = true %}{% endif %}
 {% assign language = page.lang | slice: 0, 2 %}
 {% assign slides = site.data.research_slides.pages %}
-{% assign appendix = site.data.research_slides.appendix[language] %}
+{% assign appendix = slides | where_exp: 'item', 'item.studies' | first %}
 <!doctype html>
 <html lang="{{ page.lang | default: 'en' }}">
   <head>
@@ -57,13 +57,20 @@
     {% include figure-viewer.liquid %}
     {% if appendix %}
     <dialog class="deck-appendix" id="navigation-appendix" aria-labelledby="appendix-title">
-      <header>
-        <h2 id="appendix-title">{{ appendix.title }}</h2>
-        <form method="dialog"><button type="submit" autofocus>{% if is_zh %}返回幻灯片{% else %}Back to slides{% endif %}</button></form>
+      <header class="viewer-heading">
+        <h2 id="appendix-title">R2R-CE &amp; RxR-CE · Val-Unseen</h2>
+        <form method="dialog"><button aria-label="{% if is_zh %}返回幻灯片{% else %}Back to slides{% endif %}" autofocus>×</button></form>
       </header>
-      {% for work in appendix.items %}
-        <div class="research-point"><h3>{{ work.title }}</h3><p>{{ work.text }}</p></div>
-      {% endfor %}
+      <div class="study-tables">
+        {% for slide in appendix.studies %}
+          {% assign copy = slide[language] %}
+          <div class="study-details">
+            {% include study-figure.liquid study=slide %}
+            <div class="booktabs-wrap">{% include slide-table.liquid %}</div>
+            <p>{{ copy.note }}</p>
+          </div>
+        {% endfor %}
+      </div>
     </dialog>
     {% endif %}
   </body>

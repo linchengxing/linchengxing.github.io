@@ -39,9 +39,14 @@
   let current = 0;
   function indexFromHash() {
     const id = location.hash.slice(1);
-    const index = slides.findIndex(slide => slide.id === id);
-    if (index >= 0) return index;
-    if (id && document.getElementById(id)) return current;
+    const target = id && document.getElementById(id);
+    if (target) {
+      // Old links to individual papers now lead to their shared slide.
+      const slide = target.closest('.slide');
+      if (!slide) return current;
+      if (target !== slide) history.replaceState(null, '', '#' + slide.id);
+      return slides.indexOf(slide);
+    }
     if (id) history.replaceState(null, '', '#' + slides[0].id);
     return 0;
   }
@@ -85,6 +90,9 @@
   window.addEventListener('hashchange', () => show(indexFromHash(), false));
   if (openAppendix && appendix) {
     openAppendix.addEventListener('click', () => appendix.showModal());
+    appendix.addEventListener('click', event => {
+      if (event.target === appendix) appendix.close();
+    });
   }
   document.addEventListener('keydown', event => {
     if (document.querySelector('dialog[open]')) return;

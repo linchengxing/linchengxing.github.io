@@ -146,7 +146,33 @@
       </header>
 
       <div class="slide-body">
-        {% if slide.banner %}
+        {% if slide.studies %}
+          <div class="study-columns">
+            {% for study in slide.studies %}
+              {% assign description = study[language] %}
+              {% comment %}Each study reports R2R-CE and RxR-CE success rates in its first two result columns.{% endcomment %}
+              {% assign result = study.table | where: 'highlight', true | first %}
+              <article id="{{ study.id }}" aria-labelledby="{{ study.id }}-title">
+                <header>
+                  <h3 id="{{ study.id }}-title">
+                    {% if study.link %}<a href="{{ study.link }}" target="_blank" rel="noopener">{{ study.name }} <span aria-hidden="true">↗</span></a>{% else %}{{ study.name }}{% endif %}
+                  </h3>
+                  <p>{{ description.question }}</p>
+                </header>
+                {% include study-figure.liquid study=study preview=study.preview %}
+                <p>{{ description.method }}</p>
+                <dl aria-label="{{ copy.metric | escape }}">
+                  <dt>R2R-CE</dt><dd>{{ result.cells[0] }}%</dd>
+                  <dt>RxR-CE</dt><dd>{{ result.cells[1] }}%</dd>
+                </dl>
+              </article>
+            {% endfor %}
+          </div>
+          <div class="study-footer">
+            <span>{{ copy.metric }}</span>
+            <button id="open-navigation-appendix" type="button" aria-haspopup="dialog" aria-controls="navigation-appendix">{{ copy.details }} <span aria-hidden="true">↗</span></button>
+          </div>
+        {% elsif slide.banner %}
           <div class="banner-split"{% if slide.banner_max_h or slide.secondary_max_h %} style="{% if slide.banner_max_h %}--banner-h: {{ slide.banner_max_h }};{% endif %}{% if slide.secondary_max_h %}--secondary-h: {{ slide.secondary_max_h }};{% endif %}"{% endif %}>
             <figure class="clean-figure banner-figure">
               <a href="{{ slide.banner.src | relative_url }}" target="_blank" rel="noopener" aria-label="{{ copy.banner_caption | default: copy.title | escape }}">
