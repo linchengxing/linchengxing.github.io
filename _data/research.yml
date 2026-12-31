@@ -79,10 +79,10 @@ submitted:
   - title: "MemNav: Event-Augmented Perceptual Memory for Vision-Language Navigation"
     topic: vln
     authors: "Jingyu Guo, Jiaxin Huang, Chengxing Lin, Sirui Chen, Xiaoyu Luo, Cheng Wen, Wankou Yang, Tongliang Liu, Shaoli Huang, Mingming Gong"
-    preview: "/assets/img/publication_preview/memnav.webp"
-    preview_alt: "MemNav retrieves earlier observations to identify the third potted plant in a hallway."
-    preview_width: 1494
-    preview_height: 945
+    preview: "/assets/img/research-slides/memnav-teaser.webp"
+    preview_alt: "Uniform sampling can miss brief encounters. MemNav stores key events and retrieves them when the agent needs them."
+    preview_width: 1434
+    preview_height: 1380
   - title: "PlayNavigation: Self-Evolving Game Harness for Agentic Vision-and-Language Navigation"
     topic: playnavigation
     authors: "Chengxing Lin, Ting Xie, Lixin Duan, Wen Li"
