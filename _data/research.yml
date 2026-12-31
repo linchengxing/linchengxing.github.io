@@ -43,14 +43,15 @@ published:
     preview_height: 2576
 
 reports:
-  - title: "X-Nav"
+  - title: "X-Nav Technical Report: Real-World Long-Horizon Indoor-to-Outdoor Navigation on a Humanoid Robot"
     topic: vln
     venue: "Technical report"
     role: "Core contributor"
     url: "https://arxiv.org/abs/2611.17598"
-    preview: "/assets/img/research-slides/x-nav-mission.jpg"
-    preview_width: 1866
-    preview_height: 1068
+    preview: "/assets/img/publication_preview/x-nav-teaser.webp"
+    preview_alt: "The Lingxi X2 navigates from an office lobby to a store. Below, the diagram shows the X-Nav data engine, MELIOR models and X-Navarch workflow."
+    preview_width: 2216
+    preview_height: 1120
 
 # Show the supplied bylines and figures. Omit review copies, submission IDs and venues.
 submitted:
