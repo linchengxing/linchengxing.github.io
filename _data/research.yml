@@ -57,10 +57,10 @@ submitted:
   - title: "TETRIS: Learning Generalizable Task Representations for Point Cloud In-Context Learning"
     topic: point-clouds
     authors: "Chengxing Lin, Hengfu Yu, Ting Xie, Jiayu Ren, Lixin Duan, Wen Li"
-    preview: "/assets/img/publication_preview/tetris.webp"
-    preview_alt: "Point cloud support pairs, queries and predicted shapes compared with ground truth."
-    preview_width: 1521
-    preview_height: 954
+    preview: "/assets/img/research-slides/tetris-pipeline.png"
+    preview_alt: "TETRIS encodes a task from a support pair and uses the resulting task tokens to predict the transformed query point cloud."
+    preview_width: 1282
+    preview_height: 783
   - title: "Test-Time Evolution of Parametric Memory for Vision-and-Language Navigation"
     topic: vln
     authors: "Xiaoyu Luo, Chengxing Lin, Jiaxin Huang, Jiale Liu, Jingyu Guo, Sirui Chen, Aolin Li, Shaoli Huang, Cheng-zhong Xu, Hui Kong"
